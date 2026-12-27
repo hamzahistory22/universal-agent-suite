@@ -1,0 +1,4 @@
+﻿*.pem
+*.license
+node_modules/
+.git/
