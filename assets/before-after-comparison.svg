@@ -29,7 +29,7 @@
   <g transform="translate(40, 40)">
     <rect width="520" height="550" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
     <!-- Header -->
-    <rect width="520" height="80" rx="12 12 0 0" fill="#ef4444"/>
+    <rect width="520" height="80" rx="12 12 0 0" fill="#64748B"/>
     <text x="260" y="45" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#fff" font-weight="bold">Without Probact</text>
     <!-- Description -->
     <text x="30" y="120" font-family="Arial, sans-serif" font-size="14" fill="#475569">Chaotic agent workflow</text>
@@ -51,22 +51,22 @@
   <g transform="translate(640, 40)">
     <rect width="520" height="550" rx="12" fill="#fff" stroke="#22c55e" stroke-width="1"/>
     <!-- Header -->
-    <rect width="520" height="80" rx="12 12 0 0" fill="#16a34a"/>
+    <rect width="520" height="80" rx="12 12 0 0" fill="#6366F1"/>
     <text x="260" y="45" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#fff" font-weight="bold">With Probact</text>
     <!-- Description -->
-    <text x="30" y="120" font-family="Arial, sans-serif" font-size="14" fill="#059669">Streamlined plugin suite</text>
-    <text x="30" y="150" font-family="Arial, sans-serif" font-size="14" fill="#059669">Lessons recorded and recalled</text>
-    <text x="30" y="180" font-family="Arial, sans-serif" font-size="14" fill="#059669">Token manager with auto modes</text>
-    <text x="30" y="210" font-family="Arial, sans-serif" font-size="14" fill="#059669">Focus guard arbitration</text>
-    <text x="30" y="240" font-family="Arial, sans-serif" font-size="14" fill="#059669">3-blind-judge packaging grade</text>
-    <text x="30" y="270" font-family="Arial, sans-serif" font-size="14" fill="#059669">Verified reward system</text>
-    <text x="30" y="300" font-family="Arial, sans-serif" font-size="14" fill="#059669">Ed25519 license gate</text>
-    <text x="30" y="330" font-family="Arial, sans-serif" font-size="14" fill="#059669">Smart orchestrator dashboard</text>
-    <text x="30" y="360" font-family="Arial, sans-serif" font-size="14" fill="#059669">13 plugins loaded</text>
-    <text x="30" y="390" font-family="Arial, sans-serif" font-size="14" fill="#059669">Sponsor spot wired (FUNDING.yml)</text>
-    <text x="30" y="420" font-family="Arial, sans-serif" font-size="14" fill="#059669">Restart OpenCode after install</text>
-    <text x="30" y="450" font-family="Arial, sans-serif" font-size="14" fill="#059669">PROBACT_INSTALL_OK verified</text>
-    <text x="30" y="480" font-family="Arial, sans-serif" font-size="14" fill="#059669">Beta year: until 2027-12-27</text>
+    <text x="30" y="120" font-family="Arial, sans-serif" font-size="14" fill="#4F46E5">Streamlined plugin suite</text>
+    <text x="30" y="150" font-family="Arial, sans-serif" font-size="14" fill="#4F46E5">Lessons recorded and recalled</text>
+    <text x="30" y="180" font-family="Arial, sans-serif" font-size="14" fill="#4F46E5">Token manager with auto modes</text>
+    <text x="30" y="210" font-family="Arial, sans-serif" font-size="14" fill="#4F46E5">Focus guard arbitration</text>
+    <text x="30" y="240" font-family="Arial, sans-serif" font-size="14" fill="#4F46E5">3-blind-judge packaging grade</text>
+    <text x="30" y="270" font-family="Arial, sans-serif" font-size="14" fill="#4F46E5">Verified reward system</text>
+    <text x="30" y="300" font-family="Arial, sans-serif" font-size="14" fill="#4F46E5">Ed25519 license gate</text>
+    <text x="30" y="330" font-family="Arial, sans-serif" font-size="14" fill="#4F46E5">Smart orchestrator dashboard</text>
+    <text x="30" y="360" font-family="Arial, sans-serif" font-size="14" fill="#4F46E5">13 plugins loaded</text>
+    <text x="30" y="390" font-family="Arial, sans-serif" font-size="14" fill="#4F46E5">Sponsor spot wired (FUNDING.yml)</text>
+    <text x="30" y="420" font-family="Arial, sans-serif" font-size="14" fill="#4F46E5">Restart OpenCode after install</text>
+    <text x="30" y="450" font-family="Arial, sans-serif" font-size="14" fill="#4F46E5">PROBACT_INSTALL_OK verified</text>
+    <text x="30" y="480" font-family="Arial, sans-serif" font-size="14" fill="#4F46E5">Beta year: until 2027-12-27</text>
   </g>
   
   <!-- Divider -->
