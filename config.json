@@ -1,5 +1,5 @@
 {
-  "version": "0.10.0-beta",
+  "version": "0.11.0-beta",
   "suite": "universal-agent-suite",
   "plugins": {
     "self-evolve": true,
@@ -12,6 +12,8 @@
     "focus-guard": true,
     "probact-guard": true,
     "token-manager": true,
-    "smart-orchestrator": true
+    "smart-orchestrator": true,
+    "skill-manager": true,
+    "video-maker": true
   }
 }

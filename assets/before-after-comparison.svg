@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="730" viewBox="0 0 1200 730" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="gradRight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="gradBotLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="gradBotRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.3" />
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="630" rx="15" fill="#ffffff"/>
+  
+  <!-- Left panel: Before -->
+  <g transform="translate(40, 40)">
+    <rect width="520" height="550" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+    <!-- Header -->
+    <rect width="520" height="80" rx="12 12 0 0" fill="#ef4444"/>
+    <text x="260" y="45" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#fff" font-weight="bold">Without Probact</text>
+    <!-- Description -->
+    <text x="30" y="120" font-family="Arial, sans-serif" font-size="14" fill="#475569">Chaotic agent workflow</text>
+    <text x="30" y="150" font-family="Arial, sans-serif" font-size="14" fill="#475569">Repeated mistakes without correction</text>
+    <text x="30" y="180" font-family="Arial, sans-serif" font-size="14" fill="#475569">No context management or token awareness</text>
+    <text x="30" y="210" font-family="Arial, sans-serif" font-size="14" fill="#475569">Tangled instructions diluting each other</text>
+    <text x="30" y="240" font-family="Arial, sans-serif" font-size="14" fill="#475569">No verification before claims</text>
+    <text x="30" y="270" font-family="Arial, sans-serif" font-size="14" fill="#475569">No license gate or protection</text>
+    <text x="30" y="300" font-family="Arial, sans-serif" font-size="14" fill="#475569">Hook grading: blind judges unavailable</text>
+    <text x="30" y="330" font-family="Arial, sans-serif" font-size="14" fill="#475569">Token bloat, no warnings</text>
+    <text x="30" y="360" font-family="Arial, sans-serif" font-size="14" fill="#475569">No focus guard arbitration</text>
+    <text x="30" y="390" font-family="Arial, sans-serif" font-size="14" fill="#475569">No reward system or streaks</text>
+    <text x="30" y="420" font-family="Arial, sans-serif" font-size="14" fill="#475569">Installation: manual, error-prone</text>
+    <text x="30" y="450" font-family="Arial, sans-serif" font-size="14" fill="#475569">Sponsor: no clear pathway</text>
+    <text x="30" y="480" font-family="Arial, sans-serif" font-size="14" fill="#475569">Status: unclear, no dashboard</text>
+  </g>
+  
+  <!-- Right panel: After -->
+  <g transform="translate(640, 40)">
+    <rect width="520" height="550" rx="12" fill="#fff" stroke="#22c55e" stroke-width="1"/>
+    <!-- Header -->
+    <rect width="520" height="80" rx="12 12 0 0" fill="#16a34a"/>
+    <text x="260" y="45" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#fff" font-weight="bold">With Probact</text>
+    <!-- Description -->
+    <text x="30" y="120" font-family="Arial, sans-serif" font-size="14" fill="#059669">Streamlined plugin suite</text>
+    <text x="30" y="150" font-family="Arial, sans-serif" font-size="14" fill="#059669">Lessons recorded and recalled</text>
+    <text x="30" y="180" font-family="Arial, sans-serif" font-size="14" fill="#059669">Token manager with auto modes</text>
+    <text x="30" y="210" font-family="Arial, sans-serif" font-size="14" fill="#059669">Focus guard arbitration</text>
+    <text x="30" y="240" font-family="Arial, sans-serif" font-size="14" fill="#059669">3-blind-judge packaging grade</text>
+    <text x="30" y="270" font-family="Arial, sans-serif" font-size="14" fill="#059669">Verified reward system</text>
+    <text x="30" y="300" font-family="Arial, sans-serif" font-size="14" fill="#059669">Ed25519 license gate</text>
+    <text x="30" y="330" font-family="Arial, sans-serif" font-size="14" fill="#059669">Smart orchestrator dashboard</text>
+    <text x="30" y="360" font-family="Arial, sans-serif" font-size="14" fill="#059669">13 plugins loaded</text>
+    <text x="30" y="390" font-family="Arial, sans-serif" font-size="14" fill="#059669">Sponsor spot wired (FUNDING.yml)</text>
+    <text x="30" y="420" font-family="Arial, sans-serif" font-size="14" fill="#059669">Restart OpenCode after install</text>
+    <text x="30" y="450" font-family="Arial, sans-serif" font-size="14" fill="#059669">PROBACT_INSTALL_OK verified</text>
+    <text x="30" y="480" font-family="Arial, sans-serif" font-size="14" fill="#059669">Beta year: until 2027-12-27</text>
+  </g>
+  
+  <!-- Divider -->
+  <line x1="620" y1="40" x2="620" y2="670" stroke="#cbd5e0" stroke-width="2"/>
+  
+  <!-- Tagline -->
+  <text x="600" y="690" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1e293b" font-weight="bold">Probact Suite — Beta v0.11.0-beta</text>
+  
+  <!-- Footer note -->
+  <text x="600" y="710" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#64748b">Free Beta year until 2027-12-27 · OpenCode V2 · 13 plugins</text>
+</svg>

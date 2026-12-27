@@ -1,19 +1,27 @@
 # Probact Suite — universal-agent-suite
 
-[![Beta](https://img.shields.io/badge/Beta-v0.10.0-orange)](#) [![Plugins](https://img.shields.io/badge/Plugins-11-blue)](#) [![License](https://img.shields.io/badge/License-Proprietary-red)](#license--the-free-beta-year) [![Free Beta year](https://img.shields.io/badge/Free_Beta_year-until_2027--12--27-green)](#license--the-free-beta-year) [![Platform](https://img.shields.io/badge/Platform-OpenCode_V2-lightgrey)](https://opencode.ai)
+[![Beta](https://img.shields.io/badge/Beta-v0.11.0-beta-orange)](#) [![Plugins](https://img.shields.io/badge/Plugins-13-blue)](#) [![License](https://img.shields.io/badge/License-Proprietary-red)](#license--the-free-beta-year) [![Free Beta year](https://img.shields.io/badge/Free_Beta_year-until_2027--12--27-green)](#license--the-free-beta-year) [![Platform](https://img.shields.io/badge/Platform-OpenCode_V2-lightgrey)](https://opencode.ai)
 [![Sponsor](https://img.shields.io/badge/Sponsor-Probact_on_GitHub-pink)](https://github.com/sponsors/hamzahistory22)
 
 **OpenCode with a memory, a fact-checker, and a conscience.**
 
-Probact is a local 11-plugin suite for OpenCode V2: it learns from your agent's mistakes, verifies paths and claims before they are stated, grades your video packaging before you film, warns you about context bloat — and asks for a reward only when the work is actually verified.
+Probact is a local 13-plugin suite for OpenCode V2: it learns from your agent's mistakes, verifies paths and claims before they are stated, grades your video packaging before you film, warns you about context bloat — and asks for a reward only when the work is actually verified.
 
-> Beta v0.10.0 — free for one year (until **2027-12-27**), then a signed PB1 license key activates it. See [License & the free Beta year](#license--the-free-beta-year).
+<img src="assets/social-preview.svg" alt="Probact Suite — 13 OpenCode V2 plugins" width="100%">
+
+<p><em>Hero banner (SVG). The image GitHub/X/LinkedIn actually show for shared repo links is set in repo Settings → General → Social preview — upload <code>assets/social-preview.png</code> there (GitHub uses that PNG, not a repo file).</em></p>
+
+> Beta v0.11.0-beta — free for one full year for **any use, including commercial/production** (until **2027-12-27**); from 2027-12-28 a signed PB1 license key activates it. See [License & the free Beta year](#license--the-free-beta-year) and [`LICENSE`](LICENSE).
 
 ---
 
 ## What is this?
 
 Probact Suite (`universal-agent-suite`) is a set of local [OpenCode](https://opencode.ai) V2 plugins that live in `~/.config/opencode/plugins/`. They patch nothing in OpenCode itself; each plugin adds tools, slash commands, and short context injections that make a coding/creator agent behave more carefully:
+
+<img src="assets/plugins-showcase.svg" alt="Probact Suite 13 plugins showcase" width="100%">
+
+<p><em>Plugin showcase — all 13 plugins illustrated in the README and repo landing.</em></p>
 
 - **It remembers** — mistakes and corrections become lessons/rules injected before similar work.
 - **It checks** — paths, files, and code snippets are verified before claims are made.
@@ -32,7 +40,42 @@ Probact Suite (`universal-agent-suite`) is a set of local [OpenCode](https://ope
 | Many plugins inject instructions at once | Guidance dilutes; the model follows whichever text came last | Focus Guard classifies the task and injects one short arbitration card (not A/B-proven — it is a priority statement, not a measurement) |
 | Every question gets the same effort | One-pass answers for trivial and hard questions alike | `/brainstorm` levels 1–4: fast one-pass → deep → 3-agent swarm → overdrive (level 4 only on your explicit order). You pick the cost |
 
-## The 11 plugins
+## Measured vs. not yet measured (honest stats)
+
+We publish **verified structural counts** today, and we do **not** invent improvement percentages. Any future percentage must come from the protocol below, with its sample size and date attached.
+
+**Verified in this build (2026-12-27):**
+
+| Fact | Value |
+|---|---|
+| Plugin folders shipped | 13 |
+| Tools exposed | 17 (plus `verify`) |
+| Slash commands | 13+ |
+| Protection layers | 3 (signed gate + obfuscation + LICENSE) |
+| Token Manager caps (settings, not measurements) | small 25,000 chars / medium 60,000 chars |
+| Free Beta window | until 2027-12-27 (any use, incl. commercial — see LICENSE) |
+| Build syntax checks | 13/13 plugins passed `node --check` at build time |
+
+**Not yet measured — no percentage claimed yet:**
+
+| Claim people usually want | Status | How it will be measured |
+|---|---|---|
+| Hallucination / error reduction % | Not yet measured | ≥30 real tasks, same model + version + task pack, with vs. without the suite; blind or objective checks; publish n, numerator/denominator, and date |
+| Coding improvement % | Not yet measured | Same A/B protocol on coding tasks |
+| Content-creation improvement % | Not yet measured | Same protocol on packaging tasks (blind-grader medians measure packaging *quality*, never reach) |
+| Token savings % | Not yet measured | `chars ÷ 4` is an uncalibrated estimate — direction only, never billed savings |
+
+If you run your own A/B and get real numbers, open an Issue with your method — maintainers would rather publish your measured row than a marketing guess.
+
+## Before / After
+
+<img src="assets/before-after-comparison.svg" alt="Before/After: AI agent repeats mistakes vs. Probact remembers and verifies" width="100%">
+
+<p><em>Left: without Probact — mistakes repeat, corrections forgotten, context bloats. Right: with Probact — lessons recorded, claims verified, context watched. SVG format for crisp rendering.</em></p>
+
+
+
+## The 13 plugins
 
 | Plugin | What it does | Benefit | Tools / Commands |
 |---|---|---|---|
@@ -47,6 +90,18 @@ Probact Suite (`universal-agent-suite`) is a set of local [OpenCode](https://ope
 | **probact-guard** | License gate + suite status; always available so activation help is reachable | One command tells you whether the suite even loaded | `probact_status` · `/probact` |
 | **token-manager** | Measures injected system-context size; warn-only budgets (mega/medium/small/auto/off) | Context awareness without drama — never deletes anything | `token_status` · `/token` |
 | **smart-orchestrator** | Read-only suite dashboard over `config.json`: enabled/disabled modules, folder presence, loaded states | See the whole suite's state in one command (no live toggling — reinstall + restart) | `suite_status` · `/suite` |
+| **skill-manager** | Read-only Skill Finder registry scanner: recommends the best installed skill for a task (with reasons); if a useful skill is missing it drafts a proposal — **never downloads anything itself** | The right skill, picked automatically, with propose-before-download safety | `skill_manager` · `/skills` |
+| **video-maker** | Shadow Video Maker (شادو): routes a video goal to the right installed style/skill — blocky 3D story, cartoon 2D-in-3D, Remotion motion graphics, Reels/Shorts, packaging grading, editing | One entry point for every video style we ship (planning/routing — rendering stays in the routed skills) | `shadow_video` · `/shadow` |
+
+## Works with your favorite agent
+
+Probact plugins are native **OpenCode V2** extensions — they use OpenCode V2 APIs (`ctx.session.hook`, `ctx.tool.transform`, `ctx.command.transform`, `ctx.session.create/generate`) and load only inside OpenCode. There is **no port** to Antigravity, Codex, or Claude Code, and none is claimed.
+
+That said, **any agent can install Probact onto OpenCode for you.** Claude Code, Codex, Antigravity, or another assistant can read [`INSTALL_FOR_AGENT.md`](INSTALL_FOR_AGENT.md), download this repo, run `install.ps1`, and verify the `PROBACT_INSTALL_OK` line — then you restart OpenCode and the 13 plugins are active. Probact spreads by being installable from any agent, not by being native to every agent.
+
+<img src="assets/how-it-works.svg" alt="How Probact Works: 9-step flow from install to dashboard" width="100%">
+
+<p><em>9-step flow diagram: Install → Load → Classify → Remember → Verify → Grade → Reward → Orchestrate → Dashboard. SVG format.</em></p>
 
 ## One-link install (recommended)
 
@@ -72,7 +127,7 @@ git clone https://github.com/hamzahistory22/universal-agent-suite.git probact
 cd .\probact
 Unblock-File .\install.ps1
 powershell -ExecutionPolicy Bypass -File .\install.ps1
-# expect: PROBACT_INSTALL_OK plugins=11 receipt=...
+# expect: PROBACT_INSTALL_OK plugins=13 receipt=...
 ```
 
 Then **fully restart OpenCode** (plugins load at boot — no exceptions).
@@ -106,7 +161,7 @@ Manual mode (`/token small` etc.) lasts **30 minutes**, then returns to auto. Th
 
 ## License & the free Beta year
 
-- The Beta is **free for one full year**: every plugin ships with a built-in signed Beta token valid until **2027-12-27**. No key file needed during the Beta year.
+- The Beta is **free for one full year for any use, including commercial and production use**: every plugin ships with a built-in signed Beta token valid until **2027-12-27**. No key file needed during the Beta year. (This is the binding wording — see [`LICENSE`](LICENSE).)
 - The gate checks, in order: environment variable `PROBACT_LICENSE_KEY` → file `~/.config/opencode/probact.license` → the built-in Beta token.
 - Tokens are `PB1.`-prefixed and Ed25519-signed; the public key is embedded, the private key never leaves the seller's machine.
 - After the Beta year, a paid PB1 key (perpetual or term) activates the suite; without a valid key the plugins disable themselves — except `probact-guard`, which stays up to show `/probact` help.
@@ -126,6 +181,8 @@ Probact is built and maintained by one developer. Sponsorship funds continued ma
 |---|---|---|
 | `/probact` | `probact_status` | probact-guard |
 | `/suite` | `suite_status` | smart-orchestrator |
+| `/skills` | `skill_manager` | skill-manager |
+| `/shadow` | `shadow_video` | video-maker |
 | `/token [mega\|medium\|small\|auto\|off]` | `token_status` | token-manager |
 | `/focus [code\|debug\|content\|analysis\|chat\|auto]` | `focus_guard_status` | focus-guard |
 | `/grade` | `grade_pack` | blind-grader |
@@ -142,9 +199,9 @@ After install + full restart, run:
 
 ```powershell
 Get-ChildItem "$HOME\.config\opencode\plugins" -Directory | Select-Object -ExpandProperty Name
-# expect to see all 11: blind-grader, creator-studio, focus-guard, probact-guard,
-# reward-system, self-evolve, selfhood, smart-orchestrator, super-brainstorm,
-# token-manager, veritas
+# expect to see all 13: blind-grader, creator-studio, focus-guard, probact-guard,
+# reward-system, self-evolve, selfhood, skill-manager, smart-orchestrator,
+# super-brainstorm, token-manager, veritas, video-maker
 ```
 
 Then call `probact_status`, `token_status`, and `suite_status` and confirm `loaded: true`. Status files live in `~/.config/opencode/self-improve/` (`.probact-guard-status.json`, `.token-manager-status.json`, `.smart-orchestrator-status.json`, …). If a status file shows `"toolCollision": true`, another plugin already owns that tool name — rename one of them.
@@ -160,7 +217,7 @@ Then call `probact_status`, `token_status`, and `suite_status` and confirm `load
 
 ## Uninstall & rollback
 
-The installer writes a receipt to `~/.config/opencode/self-improve/.probact-install-receipt.json` with the backup path (`backup-before-probact-<stamp>`) created before overwriting any existing plugin folder. To roll back, copy that backup back over `~/.config/opencode/plugins`. To uninstall completely, delete the 11 plugin folders (listed under Verification) and restart OpenCode.
+The installer writes a receipt to `~/.config/opencode/self-improve/.probact-install-receipt.json` with the backup path (`backup-before-probact-<stamp>`) created before overwriting any existing plugin folder. To roll back, copy that backup back over `~/.config/opencode/plugins`. To uninstall completely, delete the 13 plugin folders (listed under Verification) and restart OpenCode.
 
 ## Protection & honest limits
 
@@ -177,7 +234,7 @@ Honest limits, no marketing varnish:
 - Token estimates are `chars ÷ 4` — uncalibrated against any provider's tokenizer. Direction only.
 - Focus Guard arbitration and Token Manager warnings have **no A/B behavioral proof** yet; they are explicit priority/warning statements, not measured improvements.
 - Client-side gates are bypassable by a determined attacker; the gate + watermark + license raise the cost and make copies attributable — they do not make copying impossible.
-- This is **Beta v0.10**, not v1. Behavior may change; counts and fields in docs are kept in sync with the shipped build.
+- This is **Beta v0.11.0-beta**, not v1. Behavior may change; counts and fields in docs are kept in sync with the shipped build.
 
 ## Support
 
@@ -185,18 +242,41 @@ Honest limits, no marketing varnish:
 - **Status at a glance:** `/probact`, `/suite`, `/token` inside OpenCode.
 - There is no separate support email or community yet — Issues is the channel.
 
+## Spread / distribution (how this repo reaches people)
+
+Probact has no posting accounts and makes no invented reach claims. Spread happens through **repo-owned channels anyone can act on**, plus copy-ready text the owner can paste where they have accounts.
+
+### Channels that need no posting account (do today)
+1. **GitHub Topics** — paste these into the repo About panel (triggers GitHub search and topic pages):
+   `opencode, opencode-plugin, ai-agents, coding-agent, agent-memory, developer-tools, llm-tooling, productivity, content-creation, arabic`
+2. **GitHub Releases** — keep Releases enabled in About; tag `v0.11.0-beta` and write honest release notes (Beta, free year, honest limits).
+3. **GitHub Discussions** — enable Discussions; seed one "Show your Probact setup" thread so users spread it by example.
+4. **Social preview image** — upload `assets/social-preview.png` (1280×640) in repo **Settings → General → Social preview**. That PNG is what GitHub/X/LinkedIn display for shared links; a repo SVG file alone does *not* set it.
+5. **Awesome-list PRs** — the owner can open PRs to add this repo to relevant "awesome OpenCode plugins" / "AI agent tooling" lists.
+6. **INSTALL_FOR_AGENT.md** — the literal one-link install recipe; any agent (Claude Code, Codex, Antigravity, OpenCode) can execute it, so the suite spreads agent-to-agent without the AI posting anywhere.
+
+### Ready-to-paste copy angles (for the owner's own accounts)
+- *Hook:* "OpenCode with a memory, a fact-checker, and a conscience — 13 local plugins, free Beta year."
+- *Angle 1 (truth):* "No fake 'saves X%' claims. Probact grades its own packaging honestly — quality ≠ reach, and it says so."
+- *Angle 2 (install anywhere):* "Any agent can install Probact onto OpenCode for you via INSTALL_FOR_AGENT.md — no port needed."
+- *Angle 3 (license):* "Signed Ed25519 gate per plugin, obfuscated builds, proprietary LICENSE. Honest limits stated plainly."
+
+### Tags / hashtags
+#Probact #OpenCode #OpenCodePlugin #AIAgents #CodingAgent #AgentMemory #DeveloperTools #LLMTooling #Arabic #Beta #FreeUntil2027
+
 <details>
 <summary>ملخص بالعربية — Probact Suite (Beta)</summary>
 
-حزمة Probact مكوّنة من ١١ بلاغن محلي لـ OpenCode V2 تُثبّت بنسخ مجلداتها إلى `~/.config/opencode/plugins` ثم إعادة تشغيل OpenCode كاملة.
+حزمة Probact مكوّنة من ١٣ بلاغن محلي لـ OpenCode V2 تُثبّت بنسخ مجلداتها إلى `~/.config/opencode/plugins` ثم إعادة تشغيل OpenCode كاملة.
 
 - **التثبيت برابط واحد:** ألصق رابط الريبو + أمر التثبيت لأي Agent (النص الجاهز في `INSTALL_FOR_AGENT.md`) — Git clone ثم `install.ps1` ثم تحقق من سطر `PROBACT_INSTALL_OK` الحرفي.
 - **السؤال الوحيد عند التثبيت:** هل تفعّل Token Manager الآن أم تبقيه `auto`؟ الافتراضي auto ولا يُعاد السؤال.
-- **الرخصة:** Beta مجانية سنة كاملة حتى 2027-12-27 (توكن PB1 موقّع مدمج) — بعدها يحتاج المستخدم مفتاح PB1 مدفوعًا يُوضع في `~/.config/opencode/probact.license` أو متغير `PROBACT_LICENSE_KEY`.
+- **الرخصة:** Beta مجانية سنة كاملة **لأي استخدام بما فيه التجاري والإنتاجي** حتى 2027-12-27 (توكن PB1 موقّع مدمج — النص الملزم في `LICENSE`) — بعدها يحتاج المستخدم مفتاح PB1 مدفوعًا يُوضع في `~/.config/opencode/probact.license` أو متغير `PROBACT_LICENSE_KEY`.
 - **الحماية:** بوابة توقيع Ed25519 في كل بلاغن + تشويش كود + LICENSE تجارية — والتشويش احتكاك لا استحالة، كما هو موثّق بصراحة في `PROTECTION.md`.
 - **الإعدادات:** `config.json` في جذر الريبو يفعّل/يعطّل الوحدات عند التثبيت (`probact-guard` دائمًا)؛ التغيير = تعديل + إعادة تثبيت + إعادة تشغيل.
 - **السبونسر:** زر Sponsor يظهر بعد تفعيل GitHub Sponsors من المالك — التفاصيل في قسم Sponsor أعلاه.
-- البلاغنات: ذاكرة أخطاء + تحقق من الحقائق + شخصية ثابتة + وضع صانع محتوى + عصف ذهني بأربع مستويات + مكافآت صادقة + مقيّم تغليف أعمى + حارس تركيز + حارس رخصة + مدير توكنات + منسّق ذكي للقراءة فقط.
+- البلاغنات: ذاكرة أخطاء + تحقق من الحقائق + شخصية ثابتة + وضع صانع محتوى + عصف ذهني بأربع مستويات + مكافآت صادقة + مقيّم تغليف أعمى + حارس تركيز + حارس رخصة + مدير توكنات + منسّق ذكي للقراءة فقط + مدير مهارات يقترح قبل أي تحميل + صانع فيديو شادو يوجّهك لستايل الفيديو المناسب.
+- **الأرقام بصراحة:** لا ندّعي نسب تحسين مخترعة — الأعداد الموثّقة في قسم Measured أعلاه، ونسب التحسين «لسا ما انقاست» ببروتوكول A/B موثّق.
 
 </details>
 
@@ -214,7 +294,11 @@ Honest limits, no marketing varnish:
 | `LICENSE` | Proprietary commercial license + Beta-year clause |
 | `PROTECTION.md` | Protection layers, anti-extraction policy, honest limits |
 | `licensing/README-license-ar.md` | Arabic activation walkthrough |
-| `plugins/` | The 11 obfuscated, license-gated plugin builds |
+| `plugins/` | The 13 obfuscated, license-gated plugin builds |
+| `assets/social-preview.svg` + `assets/social-preview.png` | Social preview artwork — upload the PNG in Settings → General → Social preview (SVG alone does not set the preview) |
+| `assets/plugins-showcase.svg` | 13-plugin showcase illustration — all plugins in one view |
+| `assets/before-after-comparison.svg` | Before/After illustration — with vs. without Probact |
+| `assets/how-it-works.svg` | How Probact Works — 9-step flow from install to dashboard |
 
 ---
-*Probact Suite — Beta v0.10.0 · Free Beta year until 2027-12-27 · Maintained by [hamzahistory22](https://github.com/hamzahistory22) · [Sponsor](https://github.com/sponsors/hamzahistory22)*
+*Probact Suite — Beta v0.11.0-beta · Free Beta year until 2027-12-27 · Maintained by [hamzahistory22](https://github.com/hamzahistory22) · [Sponsor](https://github.com/sponsors/hamzahistory22)*

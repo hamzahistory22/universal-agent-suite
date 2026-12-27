@@ -1,0 +1,37 @@
+name: Bug Report
+description: Report a problem with the Probact Suite (Beta)
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do **not** paste license keys, private tokens, or personal data.
+  - type: input
+    id: version
+    attributes:
+      label: Probact Suite version
+      placeholder: "e.g. 0.11.0-beta"
+    validations:
+      required: true
+  - type: input
+    id: opencode-version
+    attributes:
+      label: OpenCode version and OS
+      placeholder: "e.g. OpenCode recent, Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, and what did you expect vs. what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (no secrets)
+      description: The literal PROBACT_INSTALL_OK line from install, and relevant status-file fields (loaded, toolCollision, lastError) from ~/.config/opencode/self-improve/.probact-guard-status.json etc. Never paste license keys.
+    validations:
+      required: false

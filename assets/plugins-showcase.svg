@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="1040" viewBox="0 0 1200 1040" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea" stop-opacity="1" />
+      <stop offset="100%" style="stop-color:#764ba2" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="gradBot" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f093fb" stop-opacity="1" />
+      <stop offset="100%" style="stop-color:#f5576c" stop-opacity="1" />
+    </linearGradient>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.15" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="1040" fill="#0f172a"/>
+
+  <!-- Title -->
+  <text x="600" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" fill="#ffffff" font-weight="bold">Probact Suite — 13 Plugins</text>
+  <text x="600" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#94a3b8">OpenCode V2 · Beta v0.11.0-beta · Free until 2027-12-27</text>
+
+  <!-- Plugin cards grid (3 columns) -->
+  <g id="plugins">
+    <!-- self-evolve -->
+    <rect x="40" y="100" width="340" height="130" rx="12" fill="white" stroke="#667eea" stroke-width="2"/>
+    <rect x="40" y="100" width="6" height="130" fill="#667eea"/>
+    <text x="70" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="32">🧠</text>
+    <text x="70" y="150" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" font-weight="bold">self-evolve</text>
+    <text x="70" y="170" font-family="Arial, sans-serif" font-size="11" fill="#64748b">Records lessons, mistakes, trigger-bound rules</text>
+
+    <!-- veritas -->
+    <rect x="400" y="100" width="340" height="130" rx="12" fill="white" stroke="#764ba2" stroke-width="2"/>
+    <rect x="400" y="100" width="6" height="130" fill="#764ba2"/>
+    <text x="430" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="32">✅</text>
+    <text x="430" y="150" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" font-weight="bold">veritas</text>
+    <text x="430" y="170" font-family="Arial, sans-serif" font-size="11" fill="#64748b">Accuracy guard: verified claims only</text>
+
+    <!-- selfhood -->
+    <rect x="760" y="100" width="340" height="130" rx="12" fill="white" stroke="#f093fb" stroke-width="2"/>
+    <rect x="760" y="100" width="6" height="130" fill="#f093fb"/>
+    <text x="790" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="32">👤</text>
+    <text x="790" y="150" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" font-weight="bold">selfhood</text>
+    <text x="790" y="170" font-family="Arial, sans-serif" font-size="11" fill="#64748b">Persistent persona: voice, opinions, taste</text>
+
+    <!-- creator-studio -->
+    <rect x="40" y="250" width="340" height="130" rx="12" fill="white" stroke="#f5576c" stroke-width="2"/>
+    <rect x="40" y="250" width="6" height="130" fill="#f5576c"/>
+    <text x="70" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="32">🎬</text>
+    <text x="70" y="300" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" font-weight="bold">creator-studio</text>
+    <text x="70" y="320" font-family="Arial, sans-serif" font-size="11" fill="#64748b">Hooks (0-3s), scripts, editing, packaging</text>
+
+    <!-- super-brainstorm -->
+    <rect x="400" y="250" width="340" height="130" rx="12" fill="white" stroke="#667eea" stroke-width="2"/>
+    <rect x="400" y="250" width="6" height="130" fill="#667eea"/>
+    <text x="430" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="32">🌪</text>
+    <text x="430" y="300" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" font-weight="bold">super-brainstorm</text>
+    <text x="430" y="320" font-family="Arial, sans-serif" font-size="11" fill="#64748b">Brainstorming levels 1-4, 3-agent swarm</text>
+
+    <!-- reward-system -->
+    <rect x="760" y="250" width="340" height="130" rx="12" fill="white" stroke="#764ba2" stroke-width="2"/>
+    <rect x="760" y="250" width="6" height="130" fill="#764ba2"/>
+    <text x="790" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="32">💰</text>
+    <text x="790" y="300" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" font-weight="bold">reward-system</text>
+    <text x="790" y="320" font-family="Arial, sans-serif" font-size="11" fill="#64748b">Honest 0-10 scoring with coins &amp; streaks</text>
+
+    <!-- blind-grader -->
+    <rect x="40" y="400" width="340" height="130" rx="12" fill="white" stroke="#f093fb" stroke-width="2"/>
+    <rect x="40" y="400" width="6" height="130" fill="#f093fb"/>
+    <text x="70" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="32">👨‍⚖️</text>
+    <text x="70" y="450" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" font-weight="bold">blind-grader</text>
+    <text x="70" y="470" font-family="Arial, sans-serif" font-size="11" fill="#64748b">3 blind judges, packaging pre-filming grade</text>
+
+    <!-- focus-guard -->
+    <rect x="400" y="400" width="340" height="130" rx="12" fill="white" stroke="#f5576c" stroke-width="2"/>
+    <rect x="400" y="400" width="6" height="130" fill="#f5576c"/>
+    <text x="430" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="32">🧭</text>
+    <text x="430" y="450" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" font-weight="bold">focus-guard</text>
+    <text x="430" y="470" font-family="Arial, sans-serif" font-size="11" fill="#64748b">Task classification, arbitration card</text>
+
+    <!-- probact-guard -->
+    <rect x="760" y="400" width="340" height="130" rx="12" fill="white" stroke="#667eea" stroke-width="2"/>
+    <rect x="760" y="400" width="6" height="130" fill="#667eea"/>
+    <text x="790" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="32">🔐</text>
+    <text x="790" y="450" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" font-weight="bold">probact-guard</text>
+    <text x="790" y="470" font-family="Arial, sans-serif" font-size="11" fill="#64748b">License gate + suite status</text>
+
+    <!-- token-manager -->
+    <rect x="40" y="550" width="340" height="130" rx="12" fill="white" stroke="#764ba2" stroke-width="2"/>
+    <rect x="40" y="550" width="6" height="130" fill="#764ba2"/>
+    <text x="70" y="580" text-anchor="middle" font-family="Arial, sans-serif" font-size="32">📊</text>
+    <text x="70" y="600" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" font-weight="bold">token-manager</text>
+    <text x="70" y="620" font-family="Arial, sans-serif" font-size="11" fill="#64748b">Context size estimation, warn-only budgets</text>
+
+    <!-- smart-orchestrator -->
+    <rect x="400" y="550" width="340" height="130" rx="12" fill="white" stroke="#f093fb" stroke-width="2"/>
+    <rect x="400" y="550" width="6" height="130" fill="#f093fb"/>
+    <text x="430" y="580" text-anchor="middle" font-family="Arial, sans-serif" font-size="32">📡</text>
+    <text x="430" y="600" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" font-weight="bold">smart-orchestrator</text>
+    <text x="430" y="620" font-family="Arial, sans-serif" font-size="11" fill="#64748b">Read-only suite dashboard, status at a glance</text>
+
+    <!-- skill-manager -->
+    <rect x="40" y="700" width="340" height="130" rx="12" fill="white" stroke="#667eea" stroke-width="2"/>
+    <rect x="40" y="700" width="6" height="130" fill="#667eea"/>
+    <text x="70" y="730" text-anchor="middle" font-family="Arial, sans-serif" font-size="32">🧩</text>
+    <text x="70" y="750" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" font-weight="bold">skill-manager</text>
+    <text x="70" y="770" font-family="Arial, sans-serif" font-size="11" fill="#64748b">Recommends installed skills; proposes before download</text>
+
+    <!-- video-maker -->
+    <rect x="400" y="700" width="340" height="130" rx="12" fill="white" stroke="#f5576c" stroke-width="2"/>
+    <rect x="400" y="700" width="6" height="130" fill="#f5576c"/>
+    <text x="430" y="730" text-anchor="middle" font-family="Arial, sans-serif" font-size="32">🎥</text>
+    <text x="430" y="750" font-family="Arial, sans-serif" font-size="14" fill="#1e293b" font-weight="bold">video-maker</text>
+    <text x="430" y="770" font-family="Arial, sans-serif" font-size="11" fill="#64748b">Shadow Video Maker: routes every video style to its skill</text>
+
+    <!-- summary card -->
+    <rect x="760" y="700" width="340" height="130" rx="12" fill="#1e293b" stroke="#f6e05e" stroke-width="2"/>
+    <text x="790" y="745" font-family="Arial, sans-serif" font-size="26" fill="#ffffff" font-weight="bold">13 plugins · 1 suite</text>
+    <text x="790" y="780" font-family="Arial, sans-serif" font-size="13" fill="#94a3b8">Beta — free for any use until 2027-12-27</text>
+    <text x="790" y="805" font-family="Arial, sans-serif" font-size="13" fill="#94a3b8">Signed PB1 license gate in every plugin</text>
+  </g>
+
+  <!-- Bottom info -->
+  <text x="600" y="880" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#94a3b8">
+    All plugins install via: powershell -ExecutionPolicy Bypass -File .\install.ps1
+  </text>
+  <text x="600" y="905" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#94a3b8">
+    Verify: Get-ChildItem "$HOME\.config\opencode\plugins" | Select-Object -ExpandProperty Name
+  </text>
+
+  <!-- Compatibility note -->
+  <g transform="translate(0, 930)">
+    <text x="600" y="20" font-family="Arial, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">
+      Native: OpenCode V2 · Any agent can install it (Windows): Antigravity · Codex · Claude Code
+    </text>
+    <text x="600" y="35" font-family="Arial, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">
+      Install recipe: INSTALL_FOR_AGENT.md — one-link install to any agent
+    </text>
+  </g>
+</svg>

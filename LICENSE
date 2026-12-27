@@ -6,15 +6,15 @@ licensing component) is proprietary. Viewing the source-distributed
 (obfuscated) code does NOT grant any right to use, copy, modify,
 redistribute, sublicense, or resell it.
 
-Beta evaluation (this release):
+Beta (this release):
 - The Beta build includes a signed free license token valid for one
-  year (until 2027-12-27) for evaluation purposes only.
-- After expiry, or for any commercial/production use, a paid
-  commercial license is required.
+  full year (until 2027-12-27) for ANY use, including commercial
+  and production use. No payment is required before 2027-12-28.
+- From 2027-12-28, continued use requires a paid PB1 license key
+  (per customer, non-transferable).
 
 Requires a paid commercial license (per customer, non-transferable):
-- Any use after the included beta period.
-- Commercial or production use.
+- Any use on or after 2027-12-28.
 - Sharing, reselling, redistributing, or sublicensing the suite or
   any bundled plugin (or a modified copy), including offering it to
   third parties.
