@@ -1,0 +1,32 @@
+{
+  "name": "universal-agent-suite",
+  "version": "0.10.0-beta",
+  "private": true,
+  "description": "Probact Suite (Beta) — 11 local OpenCode plugins: self-learning, truth-grounding, focus guard, token manager, creator studio, brainstorming, packaging grader, license gate and more.",
+  "license": "UNLICENSED",
+  "author": "hamzahistory22",
+  "homepage": "https://github.com/hamzahistory22/universal-agent-suite",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hamzahistory22/universal-agent-suite.git"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "ai-agents",
+    "coding-agent",
+    "agent-memory",
+    "developer-tools",
+    "llm-tooling",
+    "productivity"
+  ],
+  "files": [
+    "plugins/",
+    "install.ps1",
+    "INSTALL_FOR_AGENT.md",
+    "README.md",
+    "LICENSE",
+    "PROTECTION.md",
+    "config.json"
+  ]
+}

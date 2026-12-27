@@ -24,11 +24,11 @@ Literal steps: (1) download the repo (git clone if git exists, else ZIP + extrac
    Unblock-File .\install.ps1
    powershell -ExecutionPolicy Bypass -File .\install.ps1
    ```
-   المثبّت ينسخ كل مجلدات `plugins\` إلى `~/.config/opencode/plugins\` مع نسخة احتياطية مؤرّخة من أي مجلد موجود مسبقًا.
+   المثبّت ينسخ مجلدات `plugins\` إلى `~/.config/opencode/plugins\` مع نسخة احتياطية مؤرّخة من أي مجلد موجود مسبقًا، ويحترم `config.json` في جذر الريبو (`false` = تخطّي نسخ ذلك البلاغن؛ `probact-guard` يُثبّت دائمًا).
 3. **التحقق الحرفي من النجاح:** ابحث في المخرجات عن السطر:
-   `PROBACT_INSTALL_OK plugins=10 receipt=<path>` — بدونه التثبيت فاشل مهما قال أي ملخّص.
+   `PROBACT_INSTALL_OK plugins=<N> receipt=<path>` (N = عدد البلاغنات المثبّتة بعد تطبيق `config.json` — الافتراضي 11) — بدونه التثبيت فاشل مهما قال أي ملخّص.
 4. **سؤال التثبيت الوحيد (Token Manager):** اسأل المستخدم مرة واحدة فقط: «هل تفعّل Token Manager الآن؟ (auto افتراضي / mega / medium / small / off)». الافتراضي **auto**، ولا تُعد السؤال مرة أخرى بعد اختيار المستخدم. إن اختار وضعًا، أخبره أن يكتبه بعد إعادة التشغيل `/token <mode>` (الأمر يعمل داخل جلسة OpenCode والوضع اليدوي يستمر 30 دقيقة).
-5. **بعد إعادة تشغيل OpenCode كاملة:** استدعِ أداتي `probact_status` و `token_status` وأظهر ناتجهما. ملفات الحالة: `~/.config/opencode/self-improve/.probact-guard-status.json` و `.token-manager-status.json` يجب أن تُظهر `loaded: true`.
+5. **بعد إعادة تشغيل OpenCode كاملة:** استدعِ أدوات `probact_status` و `token_status` و `suite_status` وأظهر ناتجها. ملفات الحالة: `~/.config/opencode/self-improve/.probact-guard-status.json` و `.token-manager-status.json` و `.smart-orchestrator-status.json` يجب أن تُظهر `loaded: true`.
 6. **أكواد الخروج:** `0` = نجاح (مع سطر `PROBACT_INSTALL_OK`). أي كود آخر = اعرض سطر الخطأ حرفيًا للمستخدم ولا تدّعِ النجاح.
 7. **الاسترجاع (Rollback):** الإيصال `~/.config/opencode/self-improve/.probact-install-receipt.json` فيه مسار النسخة الاحتياطية `backup-before-probact-<stamp>` — انسخه فوق البلاغنات للرجوع.
 

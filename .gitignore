@@ -1,4 +1,9 @@
 ﻿*.pem
 *.license
+*.key
+.env
+*.jsonl
+wallet.json
+reports/
 node_modules/
 .git/

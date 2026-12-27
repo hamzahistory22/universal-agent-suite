@@ -1,0 +1,17 @@
+{
+  "version": "0.10.0-beta",
+  "suite": "universal-agent-suite",
+  "plugins": {
+    "self-evolve": true,
+    "veritas": true,
+    "selfhood": true,
+    "creator-studio": true,
+    "super-brainstorm": true,
+    "reward-system": true,
+    "blind-grader": true,
+    "focus-guard": true,
+    "probact-guard": true,
+    "token-manager": true,
+    "smart-orchestrator": true
+  }
+}
