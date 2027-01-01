@@ -1,1 +1,361 @@
-const a0D=a0M;(function(F,M){const S=a0M,i=F();while(!![]){try{const L=parseInt(S(0x14a))/0x1+-parseInt(S(0xfa))/0x2+parseInt(S(0x118))/0x3*(parseInt(S(0x131))/0x4)+-parseInt(S(0x13c))/0x5*(-parseInt(S(0x167))/0x6)+parseInt(S(0xed))/0x7+-parseInt(S(0x160))/0x8*(parseInt(S(0xf2))/0x9)+-parseInt(S(0x104))/0xa;if(L===M)break;else i['push'](i['shift']());}catch(c){i['push'](i['shift']());}}}(a0F,0xc46c7));import{createPublicKey as a0i,verify as a0L}from'node:crypto';import{existsSync as a0c,readFileSync as a0u}from'node:fs';import{homedir as a0H}from'node:os';import{join as a0g}from'node:path';const __PB_PRODUCT=a0D(0x109),__PB_PUB=a0D(0x149),__PB_BETA=a0D(0x108),__PB_FILE=a0g(a0H(),a0D(0x135),a0D(0xf1),a0D(0x120));function __pbCheck(F){const X=a0D;try{const M=String(F||'')[X(0xf7)]()['split']('.');if(M[X(0x112)]!==0x3||M[0x0]!==X(0xeb))return![];const i=JSON[X(0x122)](Buffer[X(0x168)](M[0x1],X(0x15b))[X(0x11a)]('utf8'));if(!i||i[X(0xf3)]!==__PB_PRODUCT)return![];if(i['expires']&&Date[X(0x111)]()>Date[X(0x122)](i[X(0x106)]))return![];const L=a0i({'key':Buffer['from'](__PB_PUB,X(0xf8)),'format':'der','type':X(0x124)});return a0L(null,Buffer[X(0x168)](X(0x148)+M[0x1],X(0x103)),L,Buffer['from'](M[0x2],X(0x15b)));}catch{return![];}}function __pbEntitled(){const P=a0D;try{const F=String(process.env.PROBACT_LICENSE_KEY||'')[P(0xf7)]();if(F)return __pbCheck(F);if(a0c(__PB_FILE)){const M=a0u(__PB_FILE,P(0x103))['trim']();if(M)return __pbCheck(M);}}catch{}return __pbCheck(__PB_BETA);}import{Plugin}from'@opencode/plugin';import{appendFileSync,existsSync,mkdirSync,readFileSync,realpathSync,statSync,writeFileSync}from'node:fs';import{homedir}from'node:os';import{join,resolve}from'node:path';function a0F(){const O=['C29Tzq','DhjHBNnMB3jT','Cgf0Ahm','nZq1nZi4nujRwNzysa','vgv4DcbZBMLWCgv0ihrOyxqGC2HVDwXKigfWCgvHCIbPBIb0AguGzMLSzs4','C2vSzI1PBxbYB3zL','oIaI','AgfZ','tuLtu0LorYa','DMvYAwz5','CMv2zxjZzq','Aw5ZDgfUy2vjza','Bg9N','zxHHy3q','zxHLy3v0zs5HzNrLCG','ueiXlG','tunVD0jrwurlmLz3qxLfqwCVn2D3Bdr5CKPhvvjXtJHhn21pEur2yKyYtdDnsY8WzJfVtJbvr2y1mJq9','mJC5ntu0q09Mv0Pf','Bg9JyxrPB24','y29UDgv4Da','ig5LyxiGBgLUzsa','cGO8DMvYAxrHCY1PBMnPzgvUDhm+cG','Aw5KzxHpzG','ie1c','iokaLcbUB3qGysbYzwD1BgfYigzPBgu','y3DKoIa','rMLSzsbVCIbKAxjLy3rVCNKGCgf0AhmGDg8Gy2HLy2SGkgfIC29SDxrLlcb+lY4UlIWGB3iGCMvSyxrPDMuGDg8GDgHLihbYB2nLC3mGy3DKks4','ChvZAa','iokaLcbKAxjLy3rVCNK','DMvYAwz5igzHAwXLzdOG','vxnLigL0ihDOzw5LDMvYihLVDsbHCMuGywjVDxqGDg8GyxnZzxj0igeGCgf0AcbLEgLZDhmSignPDguGysbMAwXLj3mGy29UDgvUDcWGB3iGy29UzMLYBsbHigzPEcb0B3vJAgvKihrOzsbYAwDODcbSAw5LCY4','Aw5JBhvKzxm','Dgv4Da','zxjYB3i','yMfZzty0DxjS','yxbW','C3rHDhvZ','Dg9VBa','Aw5JAwrLBNrZtg9Nz2vK','ntm0nZC2BKjxuK9V','Dg9gAxHLza','y29UDgfPBNm','C2vZC2LVBI5OB29RkgnVBNrLEhqP','Cgf0Aa','Aw5WDxq','AxrLBxm','nKztqxfyrq','zNjVBq','y29Uy2f0','Dg9VBc50CMfUC2zVCM0','ywrK','w3zLCML0yxnDihy','tK9uiezpvu5eia','Dg9VBc5OB29Rkgv4zwn1DguUywz0zxiP','ueiX','yxjYyxK','ota4mZm0n1zUCNL1Ba','ig1PC3nPBMCVBM90igzVDw5Kl2vYCM9YlG','C3rYAw5NAwz5','BwfW','B3bLBMnVzgu','ownPA1ftzq','ChjVzhvJDa','Ag9VAW','ignVBMzPCM1LzcWG','t0SG','DhjPBq','yMfZzty0','C2XPy2u','nta3mJKWwwfTzujJ','igXVywrLza','lcbYzwfSoIa','u0Tjuca','Dg9VBcbOB29R','zMLSDgvY','iokaLcbZBMLWCgv0ig5VDcbWCMvZzw50oIaI','BgLZDa','BMfTzq','DxrMoa','mZe3ntmXmJb6tvHRB0G','rvjst1iG','zxHWAxjLCW','CMvJB3jKsw5JAwrLBNq','ueiXlMv5sNDJBtLRzfDomeLQB2LJseP2ww1gAMrdsxnjBu4XyZnsDMjxvNLjAM9PuwTwvvftmvfwvuPnu1vnAuXdsNbJm04XwLDrAu9PsxLnreKYtfrfEuXustnwreuZt2Pfme9QqxPmALeXtMXVAuXdsMXLsejWy21wEKLQB2LnAKf5tNKWEe1PmhLomvf4tNPVEe5eB3DnEtqWtLrAyuLPD2LIr2XQwLC1ELPvBgTjAM9Pww1wmfLtmhHLuZb5turjmKLUmc5iwMq3x1jesezImdfUrdrhBLyTCwLlluq4weHOAxP6tLHVBvq3mxDPwNLqx3PhtevIn1bVrhDtAZr6txDTmdDbrgLFrfDKrdK3z09cntL5uMLgBuLdDW','ChjVyMfJDa','ignOyxjZlcbPBMnPzgvUDhmGC2HVD249','y29UDgv4DcbOB29R','rK9vtKqGka','su5wquXjrcbLBxb0EsbWyxrO','C3rYAw5N','C2v0DxaGC3rHDhvZ','C3rHCNrZv2L0Aa','BM93','BgvUz3rO','ieTc','ms4WlJa','y29UDgv4DeHVB2TZ','BwvZC2fNzq','iokaLca','m0Dkr2jPzW','zgvMAw5L','Dg9tDhjPBMC','AxnbCNjHEq','rMLSzsbWyxrOihrVihnLyxjJAc4','DMvYAxrHCW','B2jQzwn0','Dg9mB3DLCKnHC2u','ChjVyMfJDc5SAwnLBNnL','C2L6zq','CgfYC2u','q2HLy2SGDgHHDcbHigzPBguGy29UDgfPBNmGysb0zxH0ihnUAxbWzxqU','C3bRAq','vMvYAwz5igDYB3vUzcb0CNv0AcbIzwzVCMuGy2XHAw1PBMCGAxq6ignOzwnRihDOzxrOzxiGzMLSzs9KAxjLy3rVCNKGCgf0AhmGzxHPC3qGyw5KihDOzxrOzxiGysbMAwXLigfJDhvHBgX5ignVBNrHAw5ZigeGz2L2zw4GDgv4DcbZBMLWCgv0icHYzxr1CM5ZihbHDgGSihr5CguSihnPEMuGyw5KigXPBMuGBNvTyMvYks4G','y3DK','BxrPBwvnCW','Bwf0y2G','Dg9VBenVBgXPC2LVBG','DMvYC2LVBG','lNzLCML0yxmTC3rHDhvZlMPZB24','iokaLcb0B28GBgfYz2uGka','C3bSAxq','Dg9ju09tDhjPBMC','DgvZDa','Aw5JAwrLBNrZlMPZB25S','ndKYnJG5mNHnEejUAq','AM9PBG','CMvWBgfJzq','AxngAwXL','lMnVBMzPzW','tM90AgLUzYb0BYb2zxjPzNK6ihbHC3mGyhbHDgHZycbHBMqVB3iGygnVBNrHAw5Zyc4','CMfUzg9T','w3zLCML0yxnDia'];a0F=function(){return O;};return a0F();}const VERSION=a0D(0x114),BASE=join(homedir(),a0D(0x135),'opencode',a0D(0x13e)),DIR=join(BASE,a0D(0x11d)),INCIDENTS=join(DIR,a0D(0x130)),STATUS=join(BASE,a0D(0x12b)),PROTOCOL='<veritas-protocol>\x0aAnti-hallucination\x20and\x20accuracy\x20guard\x20(plugin:\x20veritas).\x20Follow\x20strictly:\x0a1.\x20Ground\x20every\x20factual\x20claim:\x20only\x20state\x20what\x20you\x20actually\x20observed\x20this\x20session\x20(file\x20read,\x20tool\x20output,\x20command\x20result)\x20or\x20in\x20an\x20authoritative\x20source\x20you\x20quote.\x20Never\x20invent\x20file\x20paths,\x20symbols,\x20APIs,\x20versions,\x20flags,\x20commands,\x20citations\x20or\x20line\x20numbers.\x0a2.\x20Separate\x20observed\x20vs\x20inferred\x20vs\x20unknown.\x20If\x20something\x20was\x20not\x20verified,\x20say\x20so\x20explicitly\x20(\x22not\x20verified\x20yet\x22)\x20instead\x20of\x20guessing.\x20Prefer\x20\x22I\x20don\x27t\x20know\x20yet\x20—\x20let\x20me\x20check\x22\x20over\x20a\x20confident\x20guess.\x0a3.\x20Before\x20asserting\x20a\x20path\x20exists\x20or\x20a\x20file\x20contains\x20a\x20snippet,\x20confirm\x20it\x20with\x20the\x20verify\x20tool\x20(or\x20read/grep\x20it).\x20If\x20verification\x20fails,\x20report\x20the\x20failure\x20and\x20correct\x20course\x20immediately.\x0a4.\x20Before\x20saying\x20a\x20task\x20works\x20or\x20is\x20done,\x20run\x20the\x20real\x20check\x20(test,\x20build,\x20lint,\x20command)\x20and\x20cite\x20the\x20evidence.\x20Distinguish\x20what\x20passed\x20from\x20what\x20was\x20not\x20run.\x0a5.\x20Confidence\x20calibration:\x20state\x20assumptions\x20when\x20a\x20request\x20is\x20ambiguous;\x20if\x20two\x20interpretations\x20are\x20plausible,\x20name\x20both;\x20never\x20fill\x20gaps\x20silently.\x0a6.\x20Final\x20self-audit:\x20re-read\x20your\x20answer\x20against\x20evidence\x20and\x20remove\x20or\x20flag\x20any\x20sentence\x20that\x20is\x20unsupported.\x20If\x20new\x20evidence\x20contradicts\x20something\x20you\x20said\x20earlier,\x20correct\x20it\x20plainly.\x0a7.\x20Accuracy\x20beats\x20pleasing\x20the\x20user:\x20do\x20not\x20agree\x20with\x20a\x20false\x20premise,\x20do\x20not\x20fabricate\x20progress,\x20do\x20not\x20hide\x20failures.\x0a</veritas-protocol>';function ensureDir(){if(!existsSync(BASE))mkdirSync(BASE,{'recursive':!![]});if(!existsSync(DIR))mkdirSync(DIR,{'recursive':!![]});}function oneLine(F){const T=a0D;return(F||'')[T(0x133)](/\s+/g,'\x20')[T(0xf7)]();}function clip(F,M){const l=a0D,i=oneLine(F);return i['length']>M?i[l(0xf9)](0x0,M-0x1)+'…':i;}function writeStatus(F={}){const s=a0D;try{ensureDir(),writeFileSync(STATUS,JSON[s(0xef)]({'version':VERSION,'updatedAt':new Date()['toISOString'](),...F},null,0x2),'utf8');}catch{}}function logErr(F,M){const Q=a0D;try{console['error'](Q(0x138)['concat'](F,':\x20')[Q(0x169)](M instanceof Error?M['message']:String(M)));}catch{}}let statusBase={};function bumpStatus(F){const t=a0D;try{const M=existsSync(STATUS)?JSON[t(0x122)](readFileSync(STATUS,'utf8')):{};statusBase={...statusBase,...M,...F},writeStatus({...M,...F});}catch{}}function a0M(F,M){F=F-0xeb;const i=a0F();let L=i[F];if(a0M['AJnxcj']===undefined){var c=function(g){const a='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let B='',N='';for(let j=0x0,o,e,J=0x0;e=g['charAt'](J++);~e&&(o=j%0x4?o*0x40+e:e,j++%0x4)?B+=String['fromCharCode'](0xff&o>>(-0x2*j&0x6)):0x0){e=a['indexOf'](e);}for(let E=0x0,r=B['length'];E<r;E++){N+='%'+('00'+B['charCodeAt'](E)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(N);};a0M['HZDvMO']=c,a0M['vSYJcG']={},a0M['AJnxcj']=!![];}const u=i[0x0];a0M['ulkWJW']!==u&&(a0M['vSYJcG']={},a0M['ulkWJW']=u);const H=a0M['vSYJcG'][F];return H===undefined?(L=a0M['HZDvMO'](L),a0M['vSYJcG'][F]=L):L=H,L;}let incidentCache;function readIncidents(){const K=a0D;try{if(!existsSync(INCIDENTS))return[];const F=statSync(INCIDENTS);if(incidentCache&&incidentCache[K(0x127)]===F['mtimeMs']&&incidentCache[K(0x121)]===F['size'])return incidentCache[K(0x166)];const M=[];for(const i of readFileSync(INCIDENTS,K(0x103))[K(0x12d)](/\r?\n/)){if(!i[K(0xf7)]())continue;try{const L=JSON[K(0x122)](i);L&&typeof L[K(0x116)]===K(0x10e)&&M[K(0x154)]({'ts':String(L['ts']??''),'tool':String(L[K(0x15e)]??K(0x15e)),'message':String(L[K(0x116)]),'input':L[K(0x165)]?String(L[K(0x165)]):undefined});}catch{}}return incidentCache={'mtimeMs':F[K(0x127)],'size':F[K(0x121)],'items':M},M;}catch{return[];}}const ERROR_RE=/ENOENT|not found|does not exist|no such file|cannot find|cannot resolve|is not defined|unknown (tool|command|option|flag)|command not found|no matches found|invalid (path|argument|option|flag)|EINVAL|not a (file|directory)/i;function recordIncident(F,M,i){const A=a0D;try{ensureDir();const L=clip(M,0x190),c=''[A(0x169)](F,'|')[A(0x169)](L[A(0x11f)]()),u=readIncidents(),H=u[A(0xf9)](-0x1e),g=H[A(0x139)](N=>''['concat'](N['tool'],'|')[A(0x169)](N[A(0x116)][A(0x11f)]())===c);if(g)return![];const a={'ts':new Date()[A(0x12e)](),'tool':F,'message':L,'input':i!==undefined?clip(JSON[A(0xef)](i),0xc8):undefined};appendFileSync(INCIDENTS,JSON['stringify'](a)+'\x0a',A(0x103)),incidentCache=undefined;const B=readIncidents();return B[A(0x112)]>0x12c&&(writeFileSync(INCIDENTS,B[A(0xf9)](-0xc8)['map'](N=>JSON['stringify'](N))[A(0x132)]('\x0a')+'\x0a',A(0x103)),incidentCache=undefined),!![];}catch(N){return logErr(A(0x107),N),![];}}function expandPath(F){const x=a0D;let M=String(F??'')['trim']()['replace'](/^['"]|['"]$/g,'');if(!M)return M;if(M==='~')M=homedir();else{if(M[x(0x110)]('~/')||M[x(0x110)]('~\x5c'))M=join(homedir(),M['slice'](0x2));}return resolve(process['cwd'](),M);}function formatSize(F){const U=a0D;if(F<0x400)return''[U(0x169)](F,'\x20B');if(F<0x400*0x400)return''[U(0x169)]((F/0x400)[U(0x161)](0x1),U(0x113));return''[U(0x169)]((F/(0x400*0x400))['toFixed'](0x1),U(0x150));}function verifyPath(F){const V=a0D,M=expandPath(F);if(!F||!String(F)['trim']())return V(0x10d);if(!existsSync(M))return V(0x141)['concat'](M,'\x20—\x20does\x20not\x20exist');try{const i=statSync(M);if(i['isDirectory']())return V(0xf6)['concat'](M,V(0x155));let L=formatSize(i[V(0x121)]);try{const c=realpathSync(M);if(c!==M)L+=V(0xfc)['concat'](c);}catch{}return V(0xf6)[V(0x169)](M,'\x20—\x20file,\x20')[V(0x169)](L);}catch(u){return V(0x105)['concat'](M,V(0x117))[V(0x169)](u instanceof Error?u[V(0x116)]:String(u));}}function verifyContains(F,M){const I=a0D,i=expandPath(F),L=String(M??'');if(!existsSync(i))return I(0x141)[I(0x169)](i,'\x20—\x20cannot\x20search\x20(path\x20does\x20not\x20exist)');try{const c=statSync(i);if(!c[I(0x134)]())return I(0xfd)[I(0x169)](i,I(0x151));if(c[I(0x121)]>0x5*0x400*0x400)return I(0xfd)[I(0x169)](i,I(0x12c))['concat'](formatSize(c[I(0x121)]),')');const u=readFileSync(i,'utf8'),H=u[I(0x133)](/\r\n/g,'\x0a');let g=H['indexOf'](L),a=I(0x146);if(g<0x0){const B=J=>J[I(0x133)](/\s+/g,'\x20'),N=B(H),j=B(L)[I(0xf7)](),o=j?N[I(0x14f)](j):-0x1;if(o>=0x0){const J=N[I(0xf9)](0x0,o),E=(J[I(0x128)](/\n/g)||[])[I(0x112)]+0x1;return'FOUND\x20(whitespace-insensitive)\x20'[I(0x169)](i,I(0x14d))['concat'](E,I(0x13f))[I(0x169)](clip(L,0x64),'\x22');}}if(g>=0x0){const r=(H[I(0xf9)](0x0,g)[I(0x128)](/\n/g)||[])[I(0x112)]+0x1;return I(0x10c)[I(0x169)](a,')\x20')[I(0x169)](i,':')[I(0x169)](r,I(0x13f))[I(0x169)](clip(L,0x64),'\x22');}if(H[I(0x11f)]()[I(0x158)](L[I(0x11f)]()))return'NOT\x20FOUND\x20exactly\x20(case\x20differs)\x20'[I(0x169)](i,'\x20—\x20case-insensitive\x20match\x20exists');return I(0x16d)[I(0x169)](i,I(0x100))[I(0x169)](clip(L,0x64),'\x22');}catch(m){return I(0x105)['concat'](i,I(0x117))[I(0x169)](m instanceof Error?m['message']:String(m));}}export default Plugin[a0D(0x119)]({'id':a0D(0x11d),async 'setup'(F){const h=a0D;if(!__pbEntitled()){try{console[h(0x145)]('[probact]\x20license\x20required\x20or\x20beta\x20expired\x20—\x20plugin\x20disabled\x20(see\x20/probact)');}catch{}return;}const M={'contextHooks':0x0,'incidentsLogged':0x0},i=Date[h(0x111)]()[h(0x11a)](0x24)+Math[h(0x137)]()[h(0x11a)](0x24)[h(0xf9)](0x2,0x7);statusBase={'instanceId':i,'loaded':![],'location':F?.[h(0x14b)]?.['directory']??null,'opencode':F?.[h(0x15c)]?.[h(0x12a)]??null};try{let L=[];try{L=(await F[h(0x15e)][h(0x101)]()||[])[h(0xf0)](c=>String(c?.['id']??c?.[h(0x102)]??''));}catch{}await F['tool'][h(0x13a)](c=>{const d=h;c['add']({'name':d(0x142),'description':d(0x125)+d(0x157),'input':{'type':d(0x11e),'properties':{'paths':{'type':'array','items':{'type':d(0x10e)},'description':d(0x153)},'contains':{'type':d(0xec),'description':d(0x123),'items':{'type':d(0x11e),'properties':{'path':{'type':d(0x10e),'description':d(0x11c)},'text':{'type':d(0x10e),'description':d(0x13d)}},'required':['path',d(0x159)],'additionalProperties':![]}}},'required':[],'additionalProperties':![]},'options':{'codemode':!![]},'execute':async u=>{const C=d;try{const H=Array['isArray'](u?.[C(0x13b)])?u[C(0x13b)][C(0xf0)](String):[],g=Array[C(0x11b)](u?.[C(0x162)])?u[C(0x162)]:[];if(!H[C(0x112)]&&!g[C(0x112)])return{'content':C(0x136)};const a=[C(0x152)['concat'](process[C(0x126)]())];for(const N of H[C(0xf9)](0x0,0x32))a['push'](verifyPath(N));for(const j of g['slice'](0x0,0x32))a[C(0x154)](verifyContains(String(j?.[C(0x164)]??''),String(j?.['text']??'')));const B=a[C(0xff)](o=>/^(MISSING|NOT FOUND|ERROR|INVALID|SKIP)/[C(0x12f)](o))[C(0x112)];return{'content':a['join']('\x0a')+'\x0aSummary:\x20'[C(0x169)](a[C(0x112)]-0x1-B,C(0xf5))[C(0x169)](B,C(0xee))};}catch(o){return{'content':C(0x156)[C(0x169)](o instanceof Error?o[C(0x116)]:String(o))};}}});}),statusBase[h(0x129)]=L[h(0x158)](h(0x142));}catch(c){logErr(h(0x16a),c);}try{await F['session'][h(0xf4)](h(0x14c),async u=>{const Z=h;try{const H=readIncidents(),g=[],a=new Set();for(let N=H[Z(0x112)]-0x1;N>=0x0&&g[Z(0x112)]<0x4;N--){const j=H[N],o=''[Z(0x169)](j['tool'],'|')['concat'](j['message'][Z(0x11f)]());if(a[Z(0x140)](o))continue;a[Z(0x16b)](o),g[Z(0x154)](j);}let B=PROTOCOL;if(g['length']){const J=['Recent\x20real\x20failures\x20(evidence\x20of\x20what\x20went\x20wrong\x20before\x20—\x20do\x20not\x20repeat):'];for(const E of g[Z(0x143)]())J['push']('-\x20'[Z(0x169)](E[Z(0x15e)],':\x20')[Z(0x169)](clip(E[Z(0x116)],0xaa)));B+=Z(0x14e)+J['join']('\x0a')+'\x0a</veritas-incidents>';}u['system']['push']({'type':Z(0x159),'text':B}),M['contextHooks']++,bumpStatus({'contextHooks':M['contextHooks'],'lastContextAt':new Date()['toISOString'](),'lastContextChars':B[Z(0x112)],'incidents':H[Z(0x112)]}),console[Z(0x145)]('[veritas]\x20context\x20injected\x20('['concat'](B[Z(0x112)],Z(0x10a))['concat'](g['length'],')'));}catch(r){logErr(Z(0x10b),r);}});}catch(u){logErr(h(0x163),u);}try{await F[h(0x15e)][h(0xf4)](h(0x147),async H=>{const n=h;try{if(H?.[n(0x15d)]!==n(0x15a))return;const g=String(H?.[n(0x15e)]??H?.[n(0x102)]??n(0x15e));if(g===n(0x142))return;const a=H?.[n(0x15a)],B=oneLine(String(a?.[n(0x116)]??a??''));if(!B||!ERROR_RE[n(0x12f)](B))return;recordIncident(g,B,H?.[n(0x165)])&&(M[n(0x15f)]++,bumpStatus({'incidentsLogged':M[n(0x15f)],'incidents':readIncidents()['length']}));}catch(N){logErr(n(0xfe),N);}});}catch(H){logErr(h(0x16e),H);}try{ensureDir();let g=[];try{const a=await F['tool'][h(0x101)]()||[];g=a['map'](B=>String(B?.['id']??B?.['name']??''))[h(0xff)](B=>B===h(0x142));}catch{}writeStatus({...statusBase,'loaded':!![],'registeredTools':g,'incidents':readIncidents()[h(0x112)],'incidentsLogged':M[h(0x15f)],'contextHooks':M[h(0x115)]}),console[h(0x145)](h(0x16c)['concat'](VERSION,h(0xfb)));}catch(B){logErr(h(0x10f),B);}return()=>{const W=h;try{const N=existsSync(STATUS)?JSON[W(0x122)](readFileSync(STATUS,W(0x103))):null;if(N&&N[W(0x144)]&&N['instanceId']!==i)return;writeStatus({...statusBase,'loaded':![],'unloadedAt':new Date()[W(0x12e)]()});}catch{}};}});
+import { Plugin } from "@opencode/plugin"
+import { appendFileSync, existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs"
+import { homedir } from "node:os"
+import { join, resolve } from "node:path"
+
+const VERSION = "1.0.0"
+const BASE = join(homedir(), ".config", "opencode", "self-improve")
+const DIR = join(BASE, "veritas")
+const INCIDENTS = join(DIR, "incidents.jsonl")
+const STATUS = join(BASE, ".veritas-status.json")
+
+interface Incident {
+  ts: string
+  tool: string
+  message: string
+  input?: string
+}
+
+const PROTOCOL = `<veritas-protocol>
+Anti-hallucination and accuracy guard (plugin: veritas). Follow strictly:
+1. Ground every factual claim: only state what you actually observed this session (file read, tool output, command result) or in an authoritative source you quote. Never invent file paths, symbols, APIs, versions, flags, commands, citations or line numbers.
+2. Separate observed vs inferred vs unknown. If something was not verified, say so explicitly ("not verified yet") instead of guessing. Prefer "I don't know yet — let me check" over a confident guess.
+3. Before asserting a path exists or a file contains a snippet, confirm it with the verify tool (or read/grep it). If verification fails, report the failure and correct course immediately.
+4. Before saying a task works or is done, run the real check (test, build, lint, command) and cite the evidence. Distinguish what passed from what was not run.
+5. Confidence calibration: state assumptions when a request is ambiguous; if two interpretations are plausible, name both; never fill gaps silently.
+6. Final self-audit: re-read your answer against evidence and remove or flag any sentence that is unsupported. If new evidence contradicts something you said earlier, correct it plainly.
+7. Accuracy beats pleasing the user: do not agree with a false premise, do not fabricate progress, do not hide failures.
+</veritas-protocol>`
+
+function ensureDir() {
+  if (!existsSync(BASE)) mkdirSync(BASE, { recursive: true })
+  if (!existsSync(DIR)) mkdirSync(DIR, { recursive: true })
+}
+
+function oneLine(s: string): string {
+  return (s || "").replace(/\s+/g, " ").trim()
+}
+
+function clip(s: string, n: number): string {
+  const v = oneLine(s)
+  return v.length > n ? v.slice(0, n - 1) + "…" : v
+}
+
+function writeStatus(extra: Record<string, unknown> = {}) {
+  try {
+    ensureDir()
+    writeFileSync(STATUS, JSON.stringify({ version: VERSION, updatedAt: new Date().toISOString(), ...extra }, null, 2), "utf8")
+  } catch {}
+}
+
+function logErr(where: string, e: unknown) {
+  try {
+    console.error(`[veritas] ${where}: ${e instanceof Error ? e.message : String(e)}`)
+  } catch {}
+}
+
+let statusBase: Record<string, unknown> = {}
+function bumpStatus(patch: Record<string, unknown>) {
+  try {
+    const cur = existsSync(STATUS) ? JSON.parse(readFileSync(STATUS, "utf8")) : {}
+    statusBase = { ...statusBase, ...cur, ...patch }
+    writeStatus({ ...cur, ...patch })
+  } catch {}
+}
+
+// ---------- incidents ----------
+
+let incidentCache: { mtimeMs: number; size: number; items: Incident[] } | undefined
+
+function readIncidents(): Incident[] {
+  try {
+    if (!existsSync(INCIDENTS)) return []
+    const st = statSync(INCIDENTS)
+    if (incidentCache && incidentCache.mtimeMs === st.mtimeMs && incidentCache.size === st.size) return incidentCache.items
+    const items: Incident[] = []
+    for (const line of readFileSync(INCIDENTS, "utf8").split(/\r?\n/)) {
+      if (!line.trim()) continue
+      try {
+        const o = JSON.parse(line)
+        if (o && typeof o.message === "string") {
+          items.push({ ts: String(o.ts ?? ""), tool: String(o.tool ?? "tool"), message: String(o.message), input: o.input ? String(o.input) : undefined })
+        }
+      } catch {}
+    }
+    incidentCache = { mtimeMs: st.mtimeMs, size: st.size, items }
+    return items
+  } catch {
+    return []
+  }
+}
+
+const ERROR_RE = /ENOENT|not found|does not exist|no such file|cannot find|cannot resolve|is not defined|unknown (tool|command|option|flag)|command not found|no matches found|invalid (path|argument|option|flag)|EINVAL|not a (file|directory)/i
+
+function recordIncident(tool: string, message: string, input?: unknown): boolean {
+  try {
+    ensureDir()
+    const msg = clip(message, 400)
+    const key = `${tool}|${msg.toLowerCase()}`
+    const existing = readIncidents()
+    const recent = existing.slice(-30)
+    const dup = recent.some((i) => `${i.tool}|${i.message.toLowerCase()}` === key)
+    if (dup) return false
+    const inc: Incident = {
+      ts: new Date().toISOString(),
+      tool,
+      message: msg,
+      input: input !== undefined ? clip(JSON.stringify(input), 200) : undefined,
+    }
+    appendFileSync(INCIDENTS, JSON.stringify(inc) + "\n", "utf8")
+    incidentCache = undefined
+    // keep the file bounded
+    const all = readIncidents()
+    if (all.length > 300) {
+      writeFileSync(INCIDENTS, all.slice(-200).map((x) => JSON.stringify(x)).join("\n") + "\n", "utf8")
+      incidentCache = undefined
+    }
+    return true
+  } catch (e) {
+    logErr("recordIncident", e)
+    return false
+  }
+}
+
+// ---------- verify tool helpers ----------
+
+function expandPath(p: string): string {
+  let s = String(p ?? "").trim().replace(/^['"]|['"]$/g, "")
+  if (!s) return s
+  if (s === "~") s = homedir()
+  else if (s.startsWith("~/") || s.startsWith("~\\")) s = join(homedir(), s.slice(2))
+  return resolve(process.cwd(), s)
+}
+
+function formatSize(n: number): string {
+  if (n < 1024) return `${n} B`
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`
+  return `${(n / (1024 * 1024)).toFixed(1)} MB`
+}
+
+function verifyPath(p: string): string {
+  const abs = expandPath(p)
+  if (!p || !String(p).trim()) return "INVALID empty path"
+  if (!existsSync(abs)) return `MISSING ${abs} — does not exist`
+  try {
+    const st = statSync(abs)
+    if (st.isDirectory()) {
+      return `OK ${abs} — directory`
+    }
+    let extra = formatSize(st.size)
+    try {
+      const real = realpathSync(abs)
+      if (real !== abs) extra += `, real: ${real}`
+    } catch {}
+    return `OK ${abs} — file, ${extra}`
+  } catch (e) {
+    return `ERROR ${abs} — ${e instanceof Error ? e.message : String(e)}`
+  }
+}
+
+function verifyContains(p: string, text: string): string {
+  const abs = expandPath(p)
+  const needle = String(text ?? "")
+  if (!existsSync(abs)) return `MISSING ${abs} — cannot search (path does not exist)`
+  try {
+    const st = statSync(abs)
+    if (!st.isFile()) return `SKIP ${abs} — not a regular file`
+    if (st.size > 5 * 1024 * 1024) return `SKIP ${abs} — too large (${formatSize(st.size)})`
+    const raw = readFileSync(abs, "utf8")
+    const norm = raw.replace(/\r\n/g, "\n")
+    let idx = norm.indexOf(needle)
+    let mode = "exact"
+    if (idx < 0) {
+      const collapse = (s: string) => s.replace(/\s+/g, " ")
+      const nNorm = collapse(norm)
+      const nNeedle = collapse(needle).trim()
+      const i2 = nNeedle ? nNorm.indexOf(nNeedle) : -1
+      if (i2 >= 0) {
+        // approximate line number by counting words up to match
+        const before = nNorm.slice(0, i2)
+        const line = (before.match(/\n/g) || []).length + 1
+        return `FOUND (whitespace-insensitive) ${abs} near line ${line}: "${clip(needle, 100)}"`
+      }
+    }
+    if (idx >= 0) {
+      const line = (norm.slice(0, idx).match(/\n/g) || []).length + 1
+      return `FOUND (${mode}) ${abs}:${line}: "${clip(needle, 100)}"`
+    }
+    // case-insensitive hint without claiming a match
+    if (norm.toLowerCase().includes(needle.toLowerCase())) {
+      return `NOT FOUND exactly (case differs) ${abs} — case-insensitive match exists`
+    }
+    return `NOT FOUND ${abs} — snippet not present: "${clip(needle, 100)}"`
+  } catch (e) {
+    return `ERROR ${abs} — ${e instanceof Error ? e.message : String(e)}`
+  }
+}
+
+// ---------- plugin ----------
+
+export default Plugin.define({
+  id: "veritas",
+  async setup(ctx: any) {
+    const stats = { contextHooks: 0, incidentsLogged: 0 }
+    const instanceId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+    statusBase = {
+      instanceId,
+      loaded: false,
+      location: ctx?.location?.directory ?? null,
+      opencode: ctx?.app?.version ?? null,
+    }
+
+    // 1) Tool: verify
+    try {
+      let beforeNames: string[] = []
+      try {
+        beforeNames = ((await ctx.tool.list()) || []).map((t: any) => String(t?.id ?? t?.name ?? ""))
+      } catch {}
+      await ctx.tool.transform((editor: any) => {
+        editor.add({
+          name: "verify",
+          description:
+            "Verify ground truth before claiming it: check whether file/directory paths exist and whether a file actually contains a given text snippet (returns path, type, size and line number). " +
+            "Use it whenever you are about to assert a path exists, cite a file's content, or confirm a fix touched the right lines.",
+          input: {
+            type: "object",
+            properties: {
+              paths: {
+                type: "array",
+                items: { type: "string" },
+                description: "File or directory paths to check (absolute, ~/..., or relative to the process cwd).",
+              },
+              contains: {
+                type: "array",
+                description: "Check that a file contains a text snippet.",
+                items: {
+                  type: "object",
+                  properties: {
+                    path: { type: "string", description: "File path to search." },
+                    text: { type: "string", description: "Text snippet that should appear in the file." },
+                  },
+                  required: ["path", "text"],
+                  additionalProperties: false,
+                },
+              },
+            },
+            required: [],
+            additionalProperties: false,
+          },
+          options: { codemode: true },
+          execute: async (input: any) => {
+            try {
+              const paths: string[] = Array.isArray(input?.paths) ? input.paths.map(String) : []
+              const contains: any[] = Array.isArray(input?.contains) ? input.contains : []
+              if (!paths.length && !contains.length) {
+                return { content: "Nothing to verify: pass `paths` and/or `contains`." }
+              }
+              const lines: string[] = [`cwd: ${process.cwd()}`]
+              for (const p of paths.slice(0, 50)) lines.push(verifyPath(p))
+              for (const c of contains.slice(0, 50)) lines.push(verifyContains(String(c?.path ?? ""), String(c?.text ?? "")))
+              const bad = lines.filter((l) => /^(MISSING|NOT FOUND|ERROR|INVALID|SKIP)/.test(l)).length
+              return { content: lines.join("\n") + `\nSummary: ${lines.length - 1 - bad} confirmed, ${bad} missing/not found/error.` }
+            } catch (e) {
+              return { content: `verify failed: ${e instanceof Error ? e.message : String(e)}` }
+            }
+          },
+        })
+      })
+      statusBase.toolCollision = beforeNames.includes("verify")
+    } catch (e) {
+      logErr("tool.transform", e)
+    }
+
+    // 2) Context hook: inject accuracy protocol + recent incidents
+    try {
+      await ctx.session.hook("context", async (event: any) => {
+        try {
+          const incidents = readIncidents()
+          const uniq: Incident[] = []
+          const seen = new Set<string>()
+          for (let i = incidents.length - 1; i >= 0 && uniq.length < 4; i--) {
+            const inc = incidents[i]
+            const k = `${inc.tool}|${inc.message.toLowerCase()}`
+            if (seen.has(k)) continue
+            seen.add(k)
+            uniq.push(inc)
+          }
+          let out = PROTOCOL
+          if (uniq.length) {
+            const lines = ["Recent real failures (evidence of what went wrong before — do not repeat):"]
+            for (const inc of uniq.reverse()) lines.push(`- ${inc.tool}: ${clip(inc.message, 170)}`)
+            out += "\n\n<veritas-incidents>\n" + lines.join("\n") + "\n</veritas-incidents>"
+          }
+          event.system.push({ type: "text", text: out })
+          stats.contextHooks++
+          bumpStatus({
+            contextHooks: stats.contextHooks,
+            lastContextAt: new Date().toISOString(),
+            lastContextChars: out.length,
+            incidents: incidents.length,
+          })
+          console.log(`[veritas] context injected (${out.length} chars, incidents shown=${uniq.length})`)
+        } catch (e) {
+          logErr("context hook", e)
+        }
+      })
+    } catch (e) {
+      logErr("session.hook(context)", e)
+    }
+
+    // 3) Tool hook: log failure incidents that signal wrong assumptions (missing paths, unknown commands, etc.)
+    try {
+      await ctx.tool.hook("execute.after", async (event: any) => {
+        try {
+          if (event?.status !== "error") return
+          const tool = String(event?.tool ?? event?.name ?? "tool")
+          if (tool === "verify") return
+          const err = event?.error
+          const msg = oneLine(String(err?.message ?? err ?? ""))
+          if (!msg || !ERROR_RE.test(msg)) return
+          if (recordIncident(tool, msg, event?.input)) {
+            stats.incidentsLogged++
+            bumpStatus({ incidentsLogged: stats.incidentsLogged, incidents: readIncidents().length })
+          }
+        } catch (e) {
+          logErr("tool hook", e)
+        }
+      })
+    } catch (e) {
+      logErr("tool.hook(execute.after)", e)
+    }
+
+    // Warm status marker
+    try {
+      ensureDir()
+      let registered: string[] = []
+      try {
+        const tl: any[] = (await ctx.tool.list()) || []
+        registered = tl.map((t: any) => String(t?.id ?? t?.name ?? "")).filter((n: string) => n === "verify")
+      } catch {}
+      writeStatus({
+        ...statusBase,
+        loaded: true,
+        registeredTools: registered,
+        incidents: readIncidents().length,
+        incidentsLogged: stats.incidentsLogged,
+        contextHooks: stats.contextHooks,
+      })
+      console.log(`[veritas] v${VERSION} loaded`)
+    } catch (e) {
+      logErr("setup status", e)
+    }
+
+    return () => {
+      try {
+        const cur = existsSync(STATUS) ? JSON.parse(readFileSync(STATUS, "utf8")) : null
+        if (cur && cur.instanceId && cur.instanceId !== instanceId) return
+        writeStatus({ ...statusBase, loaded: false, unloadedAt: new Date().toISOString() })
+      } catch {}
+    }
+  },
+})

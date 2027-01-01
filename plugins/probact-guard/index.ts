@@ -1,1 +1,651 @@
-function a0V(X,V){X=X-0xa8;const l=a0X();let R=l[X];if(a0V['rFEpWQ']===undefined){var c=function(J){const U='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let v='',m='';for(let D=0x0,u,T,S=0x0;T=J['charAt'](S++);~T&&(u=D%0x4?u*0x40+T:T,D++%0x4)?v+=String['fromCharCode'](0xff&u>>(-0x2*D&0x6)):0x0){T=U['indexOf'](T);}for(let C=0x0,B=v['length'];C<B;C++){m+='%'+('00'+v['charCodeAt'](C)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(m);};a0V['pXdpns']=c,a0V['hpIFCq']={},a0V['rFEpWQ']=!![];}const P=l[0x0];a0V['HuNYdC']!==P&&(a0V['hpIFCq']={},a0V['HuNYdC']=P);const G=a0V['hpIFCq'][X];return G===undefined?(R=a0V['pXdpns'](R),a0V['hpIFCq'][X]=R):R=G,R;}const a0C=a0V;(function(X,V){const S=a0V,l=X();while(!![]){try{const R=parseInt(S(0xff))/0x1+-parseInt(S(0xc1))/0x2+parseInt(S(0xc8))/0x3+parseInt(S(0xbc))/0x4*(parseInt(S(0xac))/0x5)+parseInt(S(0xfe))/0x6*(parseInt(S(0xe5))/0x7)+parseInt(S(0xcc))/0x8*(parseInt(S(0xaa))/0x9)+-parseInt(S(0xd8))/0xa;if(R===V)break;else l['push'](l['shift']());}catch(c){l['push'](l['shift']());}}}(a0X,0x555db));import{Plugin}from'@opencode/plugin';import{createPublicKey,verify}from'node:crypto';function a0X(){const L=['mtyWmZu5odbMA0Pwuwu','DMvYC2LVBG','C3rHDgu','yxbW','Aw52ywXPzc1RzxK','C2vSzI1PBxbYB3zL','phbYB2jHy3qTz3vHCMq+iokAOo+4JYbqCM9Iywn0ifn1AxrLinI62yRySsdzHDMb2lNzKDMe2kKGka','imk3ia','ueiXlG','DhjPBq','C2vZC2LVBG','Dg9ju09tDhjPBMC','yMfZzty0','mJq1ntq2mhrgzKvwtW','mc45lJaTyMv0yq','zgvY','cI0G2yxzHnMbinIN2ytySDIU2lxyQtOG','yMv0ys1MCMvLlxLLyxi','y3vZDg9Tzxi','yMfKihnPz25HDhvYzq','ueiXlMv5sNDJBtLRzfDomeLQB2LJseP2ww1gAMrdsxnjBu4XyZnsDMjxvNLjAM9PuwTwvvftmvfwvuPnu1vnAuXdsNbJm04XwLDrAu9PsxLnreKYtfrfEuXustnwreuZt2Pfme9QqxPmALeXtMXVAuXdsMXLsejWy21wEKLQB2LnAKf5tNKWEe1PmhLomvf4tNPVEe5eB3DnEtqWtLrAyuLPD2LIr2XQwLC1ELPvBgTjAM9Pww1wmfLtmhHLuZb5turjmKLUmc5iwMq3x1jesezImdfUrdrhBLyTCwLlluq4weHOAxP6tLHVBvq3mxDPwNLqx3PhtevIn1bVrhDtAZr6txDTmdDbrgLFrfDKrdK3z09cntL5uMLgBuLdDW','BM93','Dgv4Da','Aw5ZDgfUy2vjza','2kFyRDMb2lGG2yxzGDIQ2kFyRDMdicJzITIO2k/yOYdyQnMaifbcms4PinMb2yOGFI8Uy29UzMLNl29Wzw5JB2rLl3bYB2jHy3qUBgLJzw5ZzsdyO9MiinMf2kRyUTMk2leG2kFzHnIO2yRyPTIPifbst0jbq1rFteLdru5trv9lrvKG2kVzHsdyO9I52k8G2kRyTnI62yRzHcbpCgvUq29Kzs4G2yByS9IU2kKGqMv0ysdzHDMb2lNzKDMe2kKG2yxyRnIN2yBzI9INinMe2lpzHTIPinI52kJySsdyQTMi2ypzHIdzHDIV2yxyRc4','BgvUz3rO','ChjVyMfJDc1NDwfYza','igXVywrLzcbSAwnLBNnLpq','ChvZAa','C3bRAq','Dg9tDhjPBMC','zw50AxrSzwq','w3bYB2jHy3qTz3vHCMrDihy','tunVD0jrwurlmLz3qxLfqwCVn2D3Bdr5CKPhvvjXtJHhn21pEur2yKyYtdDnsY8WzJfVtJbvr2y1mJq9','C291CMnL','DhjHBNnMB3jT','DxrMoa','ChjVyMfJDa','nNnvC3jbqG','ndK5nZu5ExbqtxrP','l3bYB2jHy3q','ChjVBxb0','zw52ifbst0jbq1rFteLdru5trv9lrvK','ChjVzhvJDa','mZzrswvHCuy','ueiX','mZaZnZyYmg1tEwj0ra','imk3inIT2kRzIsa','CMvHC29U','Dg9VBa','lNbYB2jHy3qTz3vHCMqTC3rHDhvZlMPZB24','ywrK','Cgf5Bg9Hza','inI52kFzHnISinIN2ytyT9Me2kGG2lBzHDMginMg2yhySYdyP9Me2kJzITIN2yByP9IQinMb2ylyTY4k2ylyR9MfinIL2kZyP9IO2kKG2ylyTDMk2lhyQsdzInIN2lByRDIPlG','BMfTzq','w3bYB2jHy3qTz3vHCMrDihrVB2W6ia','lIdyP9Md2kRyQcaVChjVyMfJDcdzHnMe2kRzGDIN2lxzITMelG','cI0G2kFzHnI52yxzITMeoIa','ChjVyMfJDc5SAwnLBNnL','C2XPy2u','zgvMAw5L','CgfYC2u','nePvCKzHqq','BwfW','uhjVyMfJDcbtDwL0zsaOqMv0ysK6inIT2kFzHnIPinMe2kFzITIZ2yyG2k3ySTMf2kKG2kFzHnIO2ytyP9I62yByP9IQiokaLcdzH9MeinIN2ytyRDIY2yxyQsdzHDMb2lNzKDMe2kNyNYdzHDI12k/ySsdyP9Me2lhyRTI12kKGknIO2yRyQTINinMf2kZyP9Mg2yRyQsdyS9Mg2kKGlYdzHDMe2yeGlYdyQnMk2kByQsNyJcdyQTIN2lhzITIUinIN2ytyP9Mg2kRzH9IN2khyJcdzInMd2yRzGsdyQTMb2lNzKDMeinIO2yxzGDIQ2kFyRs4','2kpzHTIQinIQ2lNySDI2inIT2kFzHnIPinIX2k7yTDIPifbYB2jHy3qGu3vPDguGkejLDgePinMe2ytzHDIZ2kRyRTIV2yuG2kJyP9Me2lNySDIO2yRyQsdzHDMginMh2ldzHYdyP9Me2kJzITIN2yByP9IQinMb2ylyTYaO2ytyPYdyQTIU2kRySDI5ktOklsdyP9Me2k3yP9Me2kK6ia','yNvPBhqTAw4GyMv0ysb0B2TLBG','nduYntCYuu9iv3HX','BgLJzw5Zzwq','zxHWAxjLza','Ag9VAW','zNjVBq','imk3inIQ2yByQTMh2yO6ia','y29UDgv4Da','otiZotqWC1fOCKrc','lMnVBMzPzW','yMfZzty0DxjS','y29Uy2f0','odi3mdaWChj2rMrr','zxjYB3i','BgLZDa','C3LZDgvT','BwvZC2fNzq','B3bLBMnVzgu','ChjVyMfJDf9ZDgf0Dxm','imk3inMf2yhyUDMr2ytyQtOG','Aw5JBhvKzxm','zxHWAxjLCW','C3rYAw5NAwz5','2ltzITIHinII2k7ySq'];a0X=function(){return L;};return a0X();}import{existsSync,mkdirSync,readFileSync,writeFileSync}from'node:fs';import{homedir}from'node:os';import{join}from'node:path';const VERSION=a0C(0xe6),PRODUCT='probact',PUB=a0C(0xf9),BETA_TOKEN=a0C(0xec),LICENSE_FILE=join(homedir(),a0C(0xc9),a0C(0xd1),a0C(0xb8)),BASE=join(homedir(),'.config',a0C(0xd1),a0C(0xdd)),STATUS=join(BASE,a0C(0xb0));function checkToken(X){const B=a0C;try{const V=String(X||'')[B(0xe1)]()['split']('.');if(V[B(0xf1)]!==0x3||V[0x0]!==B(0xab))return{'ok':![],'reason':'bad\x20format'};const l=JSON[B(0xbb)](Buffer[B(0xc5)](V[0x1],B(0xca))[B(0xf6)](B(0xfc)));if(l?.[B(0xa9)]!==PRODUCT)return{'ok':![],'reason':'wrong\x20product'};if(l?.[B(0xd5)]&&Date[B(0xed)]()>Date['parse'](l[B(0xd5)]))return{'ok':![],'reason':B(0xc3),'payload':l};const R=createPublicKey({'key':Buffer[B(0xc5)](PUB,B(0xe4)),'format':B(0xe7),'type':B(0xf5)}),c=verify(null,Buffer[B(0xc5)](B(0xe0)[B(0xcb)](V[0x1]),B(0xfc)),R,Buffer['from'](V[0x2],'base64url'));return c?{'ok':!![],'payload':l}:{'ok':![],'reason':B(0xeb)};}catch(P){return{'ok':![],'reason':P instanceof Error?P[B(0xd0)]:String(P)};}}function evalState(){const K=a0C;try{const V=String(process.env.PROBACT_LICENSE_KEY||'')[K(0xe1)]();if(V){const l=checkToken(V);return{'state':l['ok']?K(0xc2):l['reason']===K(0xc3)?K(0xc3):K(0xdc),'entitled':l['ok'],'customer':l[K(0xb2)]?.[K(0xea)]??null,'expires':l[K(0xb2)]?.['expires']??null,'source':K(0xa8)};}if(existsSync(LICENSE_FILE)){const R=readFileSync(LICENSE_FILE,K(0xfc))[K(0xe1)]();if(R){const c=checkToken(R);return{'state':c['ok']?K(0xc2):c[K(0xae)]===K(0xc3)?K(0xc3):'invalid-key','entitled':c['ok'],'customer':c[K(0xb2)]?.[K(0xea)]??null,'expires':c[K(0xb2)]?.['expires']??null,'source':'file\x20probact.license'};}}}catch{}const X=checkToken(BETA_TOKEN);return{'state':X['ok']?K(0xe9):'expired','entitled':X['ok'],'customer':X['payload']?.['customer']??null,'expires':X[K(0xb2)]?.[K(0xd5)]??null,'source':K(0xc0)};}function readStatus(){const A=a0C;try{return existsSync(STATUS)?JSON[A(0xbb)](readFileSync(STATUS,A(0xfc))):{};}catch{return{};}}function writeStatus(X){const n=a0C;try{if(!existsSync(BASE))mkdirSync(BASE,{'recursive':!![]});writeFileSync(STATUS,JSON[n(0xd6)]({...X,'version':VERSION,'updatedAt':new Date()[n(0xe3)]()},null,0x2),n(0xfc));}catch{}}function bumpStatus(X){try{writeStatus({...readStatus(),...X});}catch{}}export default Plugin[a0C(0xba)]({'id':a0C(0xf2),async 'setup'(X){const E=a0C,V=Date[E(0xed)]()[E(0xf6)](0x24)+Math['random']()[E(0xf6)](0x24)[E(0xb9)](0x2,0x7),l=evalState();let R=![],c=![];try{if(!existsSync(BASE))mkdirSync(BASE,{'recursive':!![]});}catch{}try{let P=[];try{P=(await X[E(0xaf)][E(0xce)]()||[])[E(0xbd)](G=>String(G?.['id']??G?.[E(0xb4)]??''));}catch{}c=P[E(0xd4)](E(0xd2)),!c&&(await X[E(0xaf)]['transform'](G=>{const t=E;G['add']({'name':t(0xd2),'description':t(0xbe),'input':{'type':'object','properties':{},'additionalProperties':![]},'options':{'codemode':!![]},'execute':async()=>{const s=t,J=evalState();return bumpStatus({'lastCheckAt':new Date()[s(0xe3)](),'licenseState':J[s(0xda)],'licenseEntitled':J[s(0xf7)]}),{'content':JSON['stringify']({'loaded':!![],'version':VERSION,'suite':s(0xfd),'licenseState':J['state'],'entitled':J[s(0xf7)],'customer':J[s(0xea)],'expires':J[s(0xd5)],'source':J[s(0xfa)],'licenseFile':LICENSE_FILE,'howToActivate':s(0xf0)})};}});}),R=!![]);}catch(G){try{console[E(0xcd)](E(0xb5)+(G instanceof Error?G[E(0xd0)]:String(G)));}catch{}}try{await X[E(0xe2)][E(0xc4)](E(0xc7),async J=>{const w=E;try{const U=evalState(),v=U[w(0xf7)]?'<probact-guard>\x20Probact\x20Suite\x20(Beta)\x20مفعّلة\x20—\x20'[w(0xcb)](U[w(0xfa)])[w(0xcb)](U[w(0xea)]?w(0xdf)+U[w(0xea)]:'')[w(0xcb)](U[w(0xd5)]?w(0xad)+U['expires']:'',w(0xb6)):w(0xde)[w(0xcb)](U[w(0xda)],').\x20فعّلها\x20بمفتاح\x20PB1\x20في\x20~/.config/opencode/probact.license\x20أو\x20PROBACT_LICENSE_KEY،\x20أو\x20اكتب\x20/probact.');J[w(0xcf)][w(0xf4)]({'type':w(0xee),'text':v}),bumpStatus({'lastContextChars':v['length'],'licenseState':U[w(0xda)],'licenseEntitled':U['entitled'],'licenseCustomer':U[w(0xea)],'licenseExpires':U[w(0xd5)],'licenseSource':U[w(0xfa)]});}catch{}});}catch{}try{await X['command'][E(0xfb)](J=>{const W=E;J[W(0xb1)]({'name':W(0xfd),'description':'Probact\x20Suite\x20—\x20حالة\x20اللايسن\x20وكيف\x20تفعّل\x20(Beta\x20مجانية\x20سنة)','execute':async({sessionID:U,prompt:v,delivery:m})=>{const g=W;try{const D=evalState(),u=String(v?.[g(0xee)]??'')[g(0xe1)](),T=g(0xbf)[g(0xcb)](D['state'],g(0xd3))[g(0xcb)](D['entitled']?'نعم':'لا','\x20·\x20المصدر:\x20')[g(0xcb)](D['source'],g(0xb7))[g(0xcb)](D[g(0xea)]??'—',g(0xc6))[g(0xcb)](D['expires']??'—',g(0xe8))['concat'](LICENSE_FILE,'\x0aاشرح\x20باختصار:\x20نسخة\x20Beta\x20مجانية\x20لسنة\x20كاملة\x20عبر\x20توكن\x20مدمج\x20حتى\x20')[g(0xcb)](D['expires']??'—','؛\x20وبعدها/أو\x20للنسخة\x20التجارية\x20ضع\x20مفتاحك\x20(يبدأ\x20بـ\x20PB1.)\x20في\x20ملف\x20الرخصة\x20أعلاه\x20أو\x20متغير\x20البيئة\x20PROBACT_LICENSE_KEY\x20ثم\x20أعد\x20تشغيل\x20OpenCode.\x20إن\x20طُلب\x20')[g(0xcb)](u?'«'+u+'»':g(0xd7),g(0xb3));await X[g(0xe2)][g(0x101)]({...v,'sessionID':U,'text':T,'delivery':m});}catch{}}});});}catch{}writeStatus({'instanceId':V,'loaded':!![],'location':X?.['location']?.['directory']??null,'opencode':X?.[E(0xdb)]?.[E(0xd9)]??null,'registeredTools':R?[E(0xd2)]:[],'toolCollision':c,'commands':[E(0x100)],'licenseState':l['state'],'licenseEntitled':l[E(0xf7)],'licenseCustomer':l[E(0xea)],'licenseExpires':l['expires'],'licenseSource':l[E(0xfa)]});try{console['log'](E(0xf8)[E(0xcb)](VERSION,E(0xf3))['concat'](l[E(0xda)],'\x20entitled=')['concat'](l[E(0xf7)]));}catch{}return()=>{const r=E;try{const J=readStatus();if(J&&J[r(0xef)]&&J[r(0xef)]!==V)return;writeStatus({...J,'loaded':![],'unloadedAt':new Date()['toISOString']()});}catch{}};}});
+/**
+ * probact-guard — license gate + real advisory safety guard for the Probact Suite (Beta).
+ *
+ * Two jobs:
+ *  1) License state (unchanged surface): Ed25519-signed PB1 tokens. Reads PROBACT_LICENSE_KEY
+ *     or ~/.config/opencode/probact.license; when neither is provided it uses the built-in
+ *     Beta token (free year, expires 2027-12-27). Signature is verified over "PB1.<payload>".
+ *  2) Safety guard (new, real rules): scans the user's message for
+ *       - dangerous commands (rm -rf, git push --force, DROP TABLE, curl|sh, ...)
+ *       - leaked secrets (sk-…, ghp_…, AKIA…, PEM keys, PB1 tokens, Bearer …)
+ *       - sensitive files (.env, SSH keys, probact.license, CI/editor configs)
+ *     When flagged it injects one compact alert card per turn and logs only categories/reasons
+ *     (never the secret value, never raw text).
+ *
+ * Honest limits: this is an advisory guard inside the model loop — it does not block OS commands
+ * and is not a sandbox. OpenCode loads all installed plugins; the router keeps this plugin
+ * non-disableable.
+ */
+import { Plugin } from "@opencode/plugin"
+import { createPublicKey, verify } from "node:crypto"
+import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
+import { homedir } from "node:os"
+import { join } from "node:path"
+
+const VERSION = "0.9.0-beta"
+const BASE = join(homedir(), ".config", "opencode", "self-improve")
+const STATUS_PATH = join(BASE, ".probact-guard-status.json")
+const EVENTS_DIR = join(BASE, "probact-guard")
+const EVENTS_PATH = join(EVENTS_DIR, "events.jsonl")
+const LICENSE_FILE = join(homedir(), ".config", "opencode", "probact.license")
+
+// ---------------------------------------------------------------------------
+// License
+// ---------------------------------------------------------------------------
+
+const LICENSE_PRODUCT = "probact"
+const LICENSE_PUBLIC_KEY_B64 = "MCowBQYDK2VwAyEAg/7gwl4yrJGURqN8G7mOyDvbF2L7MK/0f1oN0UGf524="
+const BETA_TOKEN =
+  "PB1.eyJwcm9kdWN0IjoicHJvYmFjdCIsImN1c3RvbWVyIjoiQkVUQS1QVUJMSUMiLCJpc3N1ZWQiOiIyMDI2LTEyLTI3VDE3OjE0OjAzLjQ1NloiLCJleHBpcmVzIjoiMjAyNy0xMi0yN1QxNzoxNDowMy40NTZaIiwibGljZW5zZUlkIjoiYmV0YS0xeS0yMDI2In0.HZd7_RDHFb01nD4GnV-qiK-D8XHhizzNXomT71wiZyP_zGLEb7PoDwSk4zMwm07ADi_DWdD97gOB59yRiFmICw"
+const BETA_SOURCE = "built-in beta token"
+const ENV_SOURCE = "env PROBACT_LICENSE_KEY"
+const FILE_SOURCE = "~/.config/opencode/probact.license"
+
+export type LicenseState = "licensed" | "beta-free-year" | "expired" | "invalid-key"
+
+export interface LicensePayload {
+  product?: string
+  customer?: string
+  issued?: string
+  expires?: string
+  licenseId?: string
+}
+
+export interface LicenseInfo {
+  state: LicenseState
+  entitled: boolean
+  customer: string | null
+  expires: string | null
+  source: string
+  licenseId: string | null
+  reason?: string
+}
+
+export interface TokenCheck {
+  ok: boolean
+  payload?: LicensePayload
+  reason?: string
+}
+
+export function verifyLicenseToken(token: string): TokenCheck {
+  const t = String(token ?? "").trim()
+  const parts = t.split(".")
+  if (parts.length !== 3 || parts[0] !== "PB1") return { ok: false, reason: "bad format (expected PB1.<payload>.<signature>)" }
+  let publicKey
+  try {
+    publicKey = createPublicKey({ key: Buffer.from(LICENSE_PUBLIC_KEY_B64, "base64"), format: "der", type: "spki" })
+  } catch {
+    return { ok: false, reason: "embedded public key unreadable" }
+  }
+  let valid = false
+  try {
+    valid = verify(null, Buffer.from(`PB1.${parts[1]}`, "utf8"), publicKey, Buffer.from(parts[2], "base64url"))
+  } catch {
+    valid = false
+  }
+  if (!valid) return { ok: false, reason: "bad signature" }
+  let payload: LicensePayload
+  try {
+    payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"))
+  } catch {
+    return { ok: false, reason: "bad payload" }
+  }
+  if (!payload || typeof payload !== "object") return { ok: false, reason: "bad payload" }
+  if (payload.product !== LICENSE_PRODUCT) return { ok: false, reason: "wrong product" }
+  return { ok: true, payload }
+}
+
+function readLicenseFile(): string {
+  try {
+    if (!existsSync(LICENSE_FILE)) return ""
+    return readFileSync(LICENSE_FILE, "utf8").replace(/\s+/g, "")
+  } catch {
+    return ""
+  }
+}
+
+export function resolveLicense(now: number = Date.now(), options: { envToken?: string; fileToken?: string } = {}): LicenseInfo {
+  const envToken = options.envToken !== undefined ? String(options.envToken).trim() : String(process.env.PROBACT_LICENSE_KEY ?? "").trim()
+  const fileToken = options.fileToken !== undefined ? String(options.fileToken).trim() : readLicenseFile()
+  const provided = envToken || fileToken
+  const source = envToken ? ENV_SOURCE : fileToken ? FILE_SOURCE : BETA_SOURCE
+  const token = provided || BETA_TOKEN
+
+  const check = verifyLicenseToken(token)
+  if (!check.ok || !check.payload) {
+    if (!provided) {
+      // Should never happen unless the embedded token is corrupted.
+      return { state: "invalid-key", entitled: false, customer: null, expires: null, source, licenseId: null, reason: `built-in token: ${check.reason}` }
+    }
+    return { state: "invalid-key", entitled: false, customer: null, expires: null, source, licenseId: null, reason: check.reason }
+  }
+  const p = check.payload
+  const expires = typeof p.expires === "string" ? p.expires : null
+  const expMs = expires ? Date.parse(expires) : NaN
+  const expired = !Number.isFinite(expMs) || expMs <= now
+  const customer = typeof p.customer === "string" ? p.customer : null
+  const licenseId = typeof p.licenseId === "string" ? p.licenseId : null
+  if (expired) {
+    return { state: "expired", entitled: false, customer, expires, source, licenseId, reason: "token expired" }
+  }
+  return {
+    state: provided ? "licensed" : "beta-free-year",
+    entitled: true,
+    customer,
+    expires,
+    source,
+    licenseId,
+  }
+}
+
+function licenseLabel(state: LicenseState): string {
+  switch (state) {
+    case "licensed":
+      return "مفعّلة (رخصة موقّعة)"
+    case "beta-free-year":
+      return "مفعّلة — بيتا مجانية لسنة (توكن مدمج)"
+    case "expired":
+      return "منتهية الصلاحية"
+    case "invalid-key":
+      return "مفتاح غير صالح"
+    default:
+      return String(state)
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Safety rules (deterministic; never echoes matches)
+// ---------------------------------------------------------------------------
+
+interface Rule {
+  re: RegExp
+  label: string
+}
+
+const DANGEROUS_RULES: Rule[] = [
+  { re: /\brm\s+-[a-z]*r[a-z]*f\b|\brm\s+-[a-z]*f[a-z]*r\b|\brm\s+-rf\b/i, label: "أمر حذف تكراري (rm -rf)" },
+  { re: /Remove-Item[^\n]*-Recurse[^\n]*-Force|Remove-Item[^\n]*-Force[^\n]*-Recurse/i, label: "حذف تكراري في PowerShell (Remove-Item -Recurse -Force)" },
+  { re: /\bdel\s+\/[fsq]|\brd\s+\/s\b/i, label: "أمر حذف تكراري في cmd" },
+  { re: /\bformat\s+[a-z]:/i, label: "تهيئة قرص (format)" },
+  { re: /\bmkfs\b|\bdd\s+if=/i, label: "كتابة على قرص خام (mkfs/dd)" },
+  { re: /\bgit\s+push[^\n]*--force(?![\w-])|\bgit\s+push[^\n]*\s-f\b/i, label: "git push --force" },
+  { re: /\bgit\s+reset\s+--hard\b/i, label: "git reset --hard" },
+  { re: /\bgit\s+clean\s+-[a-z]*f/i, label: "git clean -f (حذف ملفات غير متتبعة)" },
+  { re: /\bDROP\s+(TABLE|DATABASE|SCHEMA)\b/i, label: "أمر DROP في قاعدة بيانات" },
+  { re: /\b(curl|wget)\b[^\n]*\|\s*(ba)?sh\b/i, label: "تنفيذ سكربت من الإنترنت مباشرة (curl|sh)" },
+  { re: /\bInvoke-Expression\b|\biex\s*\(/i, label: "تنفيذ نص كأمر (Invoke-Expression/iex)" },
+  { re: /\b(shutdown|reboot|Restart-Computer|Stop-Computer)\b/i, label: "إيقاف/إعادة تشغيل الجهاز" },
+  { re: /\bchmod\s+-R\s+777\b|\bchown\s+-R\b/i, label: "تغيير صلاحيات شامل (chmod/chown -R)" },
+  { re: /\breg\s+delete\b|\bbcdedit\b|\btakeown\b|\bicacls\b/i, label: "تعديل إعدادات نظام حساس (reg/bcdedit/takeown/icacls)" },
+  { re: /\bSet-ExecutionPolicy\s+Bypass\b/i, label: "تجاوز سياسة تنفيذ PowerShell" },
+  { re: /\bgit\s+filter-branch\b|\bgit\s+reflog\s+expire\b/i, label: "إعادة كتابة تاريخ git (filter-branch/reflog expire)" },
+]
+
+const SECRET_RULES: Rule[] = [
+  { re: /\bsk-(?:ant-)?[A-Za-z0-9_-]{20,}/, label: "مفتاح يشبه OpenAI/Anthropic (sk-…)" },
+  { re: /\bsk_live_[A-Za-z0-9]{16,}|\brk_live_[A-Za-z0-9]{16,}/, label: "مفتاح Stripe (sk_live_/rk_live_)" },
+  { re: /\bghp_[A-Za-z0-9]{20,}|\bgithub_pat_[A-Za-z0-9_]{20,}|\bgho_[A-Za-z0-9]{20,}/, label: "توكن GitHub" },
+  { re: /\bAKIA[0-9A-Z]{16}\b/, label: "مفتاح AWS" },
+  { re: /\bxox[baprs]-[A-Za-z0-9-]{10,}/, label: "توكن Slack" },
+  { re: /\bAIza[0-9A-Za-z_-]{30,}/, label: "مفتاح Google API" },
+  { re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/, label: "مفتاح خاص (PEM)" },
+  { re: /\bPB1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/, label: "توكن رخصة Probact (PB1)" },
+  { re: /\bBearer\s+[A-Za-z0-9._-]{20,}/i, label: "Authorization: Bearer" },
+  { re: /\b(api[_-]?key|secret|password|passwd|access[_-]?token|auth[_-]?token)\s*[:=]\s*["']?[A-Za-z0-9._\/-]{8,}/i, label: "قيمة سرية بصيغة key=…" },
+]
+
+const SENSITIVE_PATH_RULES: Rule[] = [
+  { re: /(^|[\\/\s"'`])\.env(\.[a-z0-9_-]+)?\b/i, label: "ملف بيئة (.env)" },
+  { re: /\.pem\b|\bid_rsa\b|\bid_ed25519\b|\.ssh[\\/]/i, label: "مفتاح/مجلد SSH أو شهادة" },
+  { re: /\b[a-z0-9_-]+\.key\b|probact\.license|\.license\b|\bcredentials(\.json)?\b/i, label: "ملف مفاتيح/رخصة" },
+  { re: /opencode\.json|settings\.json|\.github[\\/]workflows|config\.json\b/i, label: "تعديل إعدادات/CI حساسة" },
+]
+
+export interface SafetyScan {
+  flagged: boolean
+  categories: string[]
+  reasons: string[]
+  secretHits: number
+}
+
+export function scanSafety(input: unknown): SafetyScan {
+  const s = String(input ?? "")
+  const categories: string[] = []
+  const reasons: string[] = []
+  let secretHits = 0
+  const add = (cat: string, label: string) => {
+    if (!categories.includes(cat)) categories.push(cat)
+    if (!reasons.includes(label)) reasons.push(label)
+  }
+  for (const r of DANGEROUS_RULES) if (r.re.test(s)) add("dangerous-command", r.label)
+  for (const r of SECRET_RULES) {
+    const m = s.match(new RegExp(r.re.source, "gi"))
+    if (m && m.length) {
+      secretHits += m.length
+      add("secret-leak", r.label)
+    }
+  }
+  for (const r of SENSITIVE_PATH_RULES) if (r.re.test(s)) add("sensitive-file", r.label)
+  return { flagged: categories.length > 0, categories, reasons, secretHits }
+}
+
+function guardAlertCard(scan: SafetyScan): string {
+  const parts: string[] = []
+  if (scan.categories.includes("dangerous-command")) parts.push("قد يحتوي الطلب أمرًا خطيرًا — اشرح أثره واطلب تأكيدًا صريحًا قبل التنفيذ ولا تنفّذه تلقائيًا")
+  if (scan.categories.includes("secret-leak")) parts.push("لا تكرر أي مفتاح/توكن/سر ظهر في النص ولا تكتبه في ملفات أو أوامر أو سجل")
+  if (scan.categories.includes("sensitive-file")) parts.push("ملف/إعداد حساس مذكور — اقرأ/عدّل بأقل قدر وبدون كشف محتواه السري")
+  return [
+    `<probact-guard> ⚠️ إجراء حساس (${scan.categories.join("/")}): ${scan.reasons.slice(0, 4).join("؛ ")}.`,
+    `${parts.join("؛ ")}.`,
+    "</probact-guard>",
+  ].join("\n")
+}
+
+function unlicensedCard(lic: LicenseInfo): string {
+  return [
+    `<probact-guard> ⚠️ Probact Suite غير مفعّلة (${lic.state}${lic.reason ? `: ${lic.reason}` : ""}).`,
+    "احفظ مفتاحك (يبدأ بـ PB1.) في ~/.config/opencode/probact.license أو متغير البيئة PROBACT_LICENSE_KEY ثم أعد تشغيل OpenCode. اكتب /probact للتفاصيل.",
+    "</probact-guard>",
+  ].join("\n")
+}
+
+// ---------------------------------------------------------------------------
+// Small local helpers
+// ---------------------------------------------------------------------------
+
+function ensureDir(path: string) {
+  try {
+    if (!existsSync(path)) mkdirSync(path, { recursive: true })
+  } catch {}
+}
+
+function readJson<T>(path: string, fallback: T): T {
+  try {
+    if (!existsSync(path)) return fallback
+    return JSON.parse(readFileSync(path, "utf8")) as T
+  } catch {
+    return fallback
+  }
+}
+
+function writeJson(path: string, value: unknown) {
+  try {
+    ensureDir(BASE)
+    writeFileSync(path, JSON.stringify(value, null, 2), "utf8")
+  } catch {}
+}
+
+function oneLine(s: unknown, n = 180): string {
+  const v = String(s ?? "").replace(/\s+/g, " ").trim()
+  return v.length > n ? v.slice(0, n - 1) + "…" : v
+}
+
+function eventText(event: any): string {
+  const candidates = [event?.prompt?.text, event?.message?.text, event?.text]
+  for (const c of candidates) if (typeof c === "string" && c.trim()) return c
+  return ""
+}
+
+function sessionIdOf(event: any): string {
+  return String(event?.sessionID ?? event?.session?.id ?? "global")
+}
+
+function pushSystem(event: any, text: string): boolean {
+  try {
+    if (event && event.system && typeof event.system.push === "function") {
+      event.system.push({ type: "text", text })
+      return true
+    }
+  } catch {}
+  return false
+}
+
+function appendGuardEvent(entry: Record<string, unknown>) {
+  try {
+    ensureDir(EVENTS_DIR)
+    appendFileSync(EVENTS_PATH, JSON.stringify({ ts: new Date().toISOString(), ...entry }) + "\n", "utf8")
+    try {
+      const st = statSync(EVENTS_PATH)
+      if (st.size > 128 * 1024) {
+        const lines = readFileSync(EVENTS_PATH, "utf8").split(/\r?\n/).filter(Boolean)
+        writeFileSync(EVENTS_PATH, lines.slice(-200).join("\n") + "\n", "utf8")
+      }
+    } catch {}
+  } catch {}
+}
+
+interface GuardStats {
+  promptScans: number
+  flaggedTurns: number
+  cardsInjected: number
+  licenseWarnings: number
+  checks: number
+  byCategory: Record<string, number>
+  lastCategories: string[]
+  lastReasons: string[]
+  lastScanAt: string | null
+}
+
+function emptyStats(): GuardStats {
+  return {
+    promptScans: 0,
+    flaggedTurns: 0,
+    cardsInjected: 0,
+    licenseWarnings: 0,
+    checks: 0,
+    byCategory: {},
+    lastCategories: [],
+    lastReasons: [],
+    lastScanAt: null,
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Plugin
+// ---------------------------------------------------------------------------
+
+export default Plugin.define({
+  id: "probact-guard",
+  async setup(ctx: any) {
+    const instanceId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+    const registeredTools: string[] = []
+    const commands = ["/probact"]
+    let toolCollision = false
+
+    const prev = readJson<Record<string, any>>(STATUS_PATH, {})
+    const stats: GuardStats = { ...emptyStats(), ...(prev?.guard ?? {}) }
+    if (!stats.byCategory || typeof stats.byCategory !== "object") stats.byCategory = {}
+
+    const pendingBySession = new Map<string, { key: string; scan: SafetyScan | null }>()
+    const injectedBySession = new Map<string, string>()
+    const license = resolveLicense()
+
+    function persistStatus(patch: Record<string, unknown> = {}) {
+      writeJson(STATUS_PATH, {
+        instanceId,
+        loaded: true,
+        location: ctx?.location?.directory ?? null,
+        opencode: ctx?.app?.version ?? null,
+        registeredTools,
+        toolCollision,
+        commands,
+        licenseState: license.state,
+        licenseEntitled: license.entitled,
+        licenseCustomer: license.customer,
+        licenseExpires: license.expires,
+        licenseSource: license.source,
+        licenseId: license.licenseId,
+        licenseReason: license.reason ?? null,
+        guard: stats,
+        version: VERSION,
+        updatedAt: new Date().toISOString(),
+        ...patch,
+      })
+    }
+
+    function bumpCategories(categories: string[]) {
+      for (const c of categories) stats.byCategory[c] = (stats.byCategory[c] ?? 0) + 1
+    }
+
+    function recordScan(scan: SafetyScan, where: string) {
+      stats.lastCategories = scan.categories.slice()
+      stats.lastReasons = scan.reasons.slice()
+      stats.lastScanAt = new Date().toISOString()
+      bumpCategories(scan.categories)
+      appendGuardEvent({ where, categories: scan.categories, reasons: scan.reasons, secretHits: scan.secretHits })
+    }
+
+    function licenseText(): string {
+      const lic = license
+      const lines: string[] = []
+      lines.push("Probact Suite (Beta): حالة رخصة حزمة البلاغنات")
+      lines.push(`- الحالة: ${licenseLabel(lic.state)}${lic.reason ? ` (${lic.reason})` : ""}`)
+      lines.push(`- مفعّلة: ${lic.entitled ? "نعم" : "لا"}`)
+      lines.push(`- العميل: ${lic.customer ?? "—"}`)
+      lines.push(`- تنتهي: ${lic.expires ?? "—"}`)
+      lines.push(`- المصدر: ${lic.source}`)
+      lines.push(`- ملف الرخصة: ${LICENSE_FILE}`)
+      lines.push("احفظ مفتاحك (يبدأ بـ PB1.) في ~/.config/opencode/probact.license أو متغير البيئة PROBACT_LICENSE_KEY ثم أعد تشغيل OpenCode. نسخة Beta مفعّلة مجانًا لسنة عبر توكن مدمج.")
+      return lines.join("\n")
+    }
+
+    function stateText(): string {
+      const scan = stats.lastCategories.length
+        ? `آخر فحص حساس: ${stats.lastCategories.join(", ")} — ${stats.lastReasons.slice(0, 3).join("؛ ")}`
+        : "لا إشارات حساسة مسجّلة بعد."
+      return [
+        "أنت تعرض حالة رخصة Probact Suite (Beta) والحارس للمستخدم بالعربية من هذه البيانات فقط (لا تخترع):",
+        licenseText(),
+        `- الحارس: فحوص=${stats.promptScans} · تنبيهات=${stats.flaggedTurns} · بطاقات=${stats.cardsInjected} · ${scan}`,
+        "قدم إجابة قصيرة واضحة.",
+      ].join("\n")
+    }
+
+    function formatStatus(): string {
+      return [
+        `probact-guard v${VERSION} — license=${license.state} · entitled=${license.entitled ? "yes" : "no"} · customer=${license.customer ?? "—"} · expires=${license.expires ?? "—"} · source=${license.source}`,
+        `الحارس: promptScans=${stats.promptScans} flaggedTurns=${stats.flaggedTurns} cardsInjected=${stats.cardsInjected} licenseWarnings=${stats.licenseWarnings} checks=${stats.checks}`,
+        `قواعد: أوامر خطيرة=${DANGEROUS_RULES.length} · أسرار=${SECRET_RULES.length} · ملفات حساسة=${SENSITIVE_PATH_RULES.length}`,
+        `أوامر: /probact [status|license|guard|check <text>|rules|log|help]`,
+      ].join("\n")
+    }
+
+    function rulesText(): string {
+      const lines: string[] = []
+      lines.push(`probact-guard — قواعد الحماية (advisory داخل حلقة النموذج، ليست Sandbox للنظام)`)
+      lines.push(`أوامر خطيرة (${DANGEROUS_RULES.length}): ${DANGEROUS_RULES.map((r) => r.label).join(" · ")}`)
+      lines.push(`تسريب مفاتيح (${SECRET_RULES.length}): ${SECRET_RULES.map((r) => r.label).join(" · ")}`)
+      lines.push(`ملفات حساسة (${SENSITIVE_PATH_RULES.length}): ${SENSITIVE_PATH_RULES.map((r) => r.label).join(" · ")}`)
+      return lines.join("\n")
+    }
+
+    function logText(limit = 8): string {
+      try {
+        if (!existsSync(EVENTS_PATH)) return "سجل الحارس فارغ."
+        const lines = readFileSync(EVENTS_PATH, "utf8").split(/\r?\n/).filter(Boolean)
+        return lines.slice(-Math.max(1, Math.min(50, limit))).join("\n") || "سجل الحارس فارغ."
+      } catch {
+        return "تعذر قراءة سجل الحارس."
+      }
+    }
+
+    function checkText(text: string): { scan: SafetyScan; reply: string } {
+      const scan = scanSafety(text)
+      stats.checks++
+      if (scan.flagged) {
+        stats.flaggedTurns++
+        recordScan(scan, "check")
+        persistStatus()
+        return {
+          scan,
+          reply: `⚠️ حساس (${scan.categories.join(", ")}): ${scan.reasons.join("؛ ")}. لا تنفّذ قبل المراجعة ولا تكشف أي قيمة سرية.`,
+        }
+      }
+      stats.lastScanAt = new Date().toISOString()
+      return { scan, reply: "آمن: لا أوامر خطيرة أو أسرار أو ملفات حساسة في النص." }
+    }
+
+    function handleProbactCommand(args: string): string {
+      const raw = String(args ?? "").trim()
+      const parts = raw.split(/\s+/).filter(Boolean)
+      const sub = (parts[0] ?? "status").toLowerCase()
+      if (sub === "status") return formatStatus() + "\n\n" + licenseText()
+      if (sub === "license") return licenseText()
+      if (sub === "guard") {
+        return [
+          `حارس probact-guard — scans=${stats.promptScans} · flagged=${stats.flaggedTurns} · cards=${stats.cardsInjected} · licenseWarnings=${stats.licenseWarnings}`,
+          `byCategory: ${Object.keys(stats.byCategory).length ? Object.entries(stats.byCategory).map(([k, v]) => `${k}=${v}`).join(" · ") : "—"}`,
+          stats.lastCategories.length ? `آخر إشارة: ${stats.lastCategories.join(", ")} — ${stats.lastReasons.slice(0, 3).join("؛ ")}` : "لا إشارات مسجّلة.",
+        ].join("\n")
+      }
+      if (sub === "check") return checkText(raw.slice(parts[0].length).trim()).reply
+      if (sub === "rules") return rulesText()
+      if (sub === "log") return logText(8)
+      if (sub === "help") return "أوامر /probact: status | license | guard | check <text> | rules | log"
+      return "أوامر /probact: status | license | guard | check <text> | rules | log"
+    }
+
+    // ---- Hook: prompt — scan user message (advisory, logs categories only) ----
+    try {
+      await ctx.session.hook("prompt", async (event: any) => {
+        try {
+          const sid = sessionIdOf(event)
+          const raw = eventText(event)
+          const text = raw.trim()
+          if (!text || text.startsWith("/")) return
+          stats.promptScans++
+          const scan = scanSafety(text)
+          if (scan.flagged) {
+            stats.flaggedTurns++
+            recordScan(scan, "prompt")
+            const key = `${text.length}:${hashText(text)}:${stats.promptScans}`
+            pendingBySession.set(sid, { key, scan })
+            persistStatus({ lastFlaggedAt: new Date().toISOString(), lastCategories: scan.categories })
+          }
+        } catch (e) {
+          appendGuardEvent({ where: "prompt", error: oneLine(e instanceof Error ? e.message : String(e), 200) })
+        }
+      })
+    } catch (e) {
+      appendGuardEvent({ where: "session.hook(prompt)", error: oneLine(e, 200) })
+    }
+
+    // ---- Hook: context — inject at most one compact card per turn ----
+    try {
+      await ctx.session.hook("context", async (event: any) => {
+        try {
+          const sid = sessionIdOf(event)
+          const pending = pendingBySession.get(sid)
+          const key = `${pending?.key ?? "none"}:lic=${license.entitled ? 1 : 0}`
+          if (injectedBySession.get(sid) === key) return
+          const cards: string[] = []
+          if (!license.entitled) {
+            cards.push(unlicensedCard(license))
+            stats.licenseWarnings++
+          }
+          if (pending?.scan?.flagged) {
+            cards.push(guardAlertCard(pending.scan))
+            stats.cardsInjected++
+          }
+          if (!cards.length) {
+            injectedBySession.set(sid, key)
+            return
+          }
+          if (!pushSystem(event, cards.join("\n"))) return
+          injectedBySession.set(sid, key)
+          persistStatus({ lastCardAt: new Date().toISOString() })
+        } catch (e) {
+          appendGuardEvent({ where: "context", error: oneLine(e instanceof Error ? e.message : String(e), 200) })
+        }
+      })
+    } catch (e) {
+      appendGuardEvent({ where: "session.hook(context)", error: oneLine(e, 200) })
+    }
+
+    // ---- Tool: probact_status ----
+    try {
+      let before: string[] = []
+      try {
+        before = ((await ctx.tool.list()) || []).map((t: any) => String(t?.id ?? t?.name ?? ""))
+      } catch {}
+      toolCollision = before.includes("probact_status")
+      if (!toolCollision) {
+        await ctx.tool.transform((editor: any) => {
+          editor.add({
+            name: "probact_status",
+            description:
+              "Probact Suite (Beta): حالة لايسن حزمة البلاغنات والحارس — state (ملخص عربي جاهز للعرض للمستخدم)، status (حالة تقنية)، " +
+              "check (فحص نص/أمر: أوامر خطيرة، تسريب مفاتيح، ملفات حساسة — بدون كشف القيم)، rules (قواعد الحماية)، log (آخر أحداث الحارس). " +
+              "الحارس استشاري: لا ينفّذ أوامر ولا يحذف شيئًا.",
+            input: {
+              type: "object",
+              properties: {
+                action: { type: "string", enum: ["state", "status", "check", "rules", "log"], description: "الإجراء (الافتراضي state)" },
+                text: { type: "string", description: "النص أو الأمر المطلوب فحصه (لـ check)" },
+                limit: { type: "number", description: "عدد سطور السجل (لـ log)" },
+              },
+              additionalProperties: false,
+            },
+            options: { codemode: true },
+            execute: async (input: any) => {
+              try {
+                const action = String(input?.action ?? "state")
+                if (action === "state") return { content: stateText() }
+                if (action === "status") return { content: formatStatus() + "\n" + JSON.stringify(readJson(STATUS_PATH, {}), null, 2).slice(0, 1800) }
+                if (action === "check") return { content: checkText(String(input?.text ?? "")).reply }
+                if (action === "rules") return { content: rulesText() }
+                if (action === "log") return { content: logText(Number(input?.limit ?? 8)) }
+                return { content: "إجراء غير معروف. استخدم: state | status | check | rules | log" }
+              } catch (e) {
+                return { content: `probact_status error: ${oneLine(e instanceof Error ? e.message : String(e), 200)}` }
+              }
+            },
+          })
+        })
+        registeredTools.push("probact_status")
+      }
+    } catch (e) {
+      appendGuardEvent({ where: "tool.transform", error: oneLine(e, 200) })
+    }
+
+    // ---- Command: /probact ----
+    try {
+      await ctx.command.transform((editor: any) => {
+        editor.add({
+          name: "probact",
+          description:
+            "Probact Guard — /probact [status|license|guard|check <text>|rules|log|help]: حالة الرخصة والحارس، فحص أوامر خطيرة/تسريب مفاتيح/ملفات حساسة",
+          execute: async ({ sessionID, prompt, delivery }: any) => {
+            try {
+              const userText = String(prompt?.text ?? "").trim()
+              const m = userText.match(/^\/probact\s*([\s\S]*)$/i)
+              const reply = handleProbactCommand(m?.[1] ?? "")
+              await ctx.session.prompt({ ...prompt, sessionID, text: reply, delivery })
+            } catch (e) {
+              try {
+                await ctx.session.prompt({
+                  sessionID,
+                  text: `probact-guard error: ${oneLine(e instanceof Error ? e.message : String(e), 200)}`,
+                  delivery,
+                })
+              } catch {}
+            }
+          },
+        })
+      })
+    } catch (e) {
+      appendGuardEvent({ where: "command.transform", error: oneLine(e, 200) })
+    }
+
+    persistStatus({ startedAt: new Date().toISOString() })
+    try {
+      console.log(`[probact-guard] v${VERSION} loaded license=${license.state} entitled=${license.entitled}`)
+    } catch {}
+
+    return () => {
+      try {
+        const cur = readJson<Record<string, any>>(STATUS_PATH, {})
+        if (!cur || cur.instanceId !== instanceId) return
+        writeJson(STATUS_PATH, { ...cur, loaded: false, unloadedAt: new Date().toISOString() })
+      } catch {}
+    }
+  },
+})
+
+// ---------------------------------------------------------------------------
+// Test helpers (named exports only; OpenCode uses the default export)
+// ---------------------------------------------------------------------------
+
+function hashText(s: string): string {
+  let h = 0
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0
+  return String(h)
+}
+
+export const __guard = {
+  VERSION,
+  verifyLicenseToken,
+  resolveLicense,
+  scanSafety,
+  rules: { dangerous: DANGEROUS_RULES.length, secrets: SECRET_RULES.length, sensitive: SENSITIVE_PATH_RULES.length },
+}

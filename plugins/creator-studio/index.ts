@@ -1,1 +1,586 @@
-const a0x=a0O;(function(v,O){const C=a0O,Z=v();while(!![]){try{const L=-parseInt(C(0x1d2))/0x1+-parseInt(C(0x1ca))/0x2+parseInt(C(0x216))/0x3*(parseInt(C(0x200))/0x4)+parseInt(C(0x234))/0x5+-parseInt(C(0x24a))/0x6*(-parseInt(C(0x1f1))/0x7)+-parseInt(C(0x248))/0x8+parseInt(C(0x23c))/0x9;if(L===O)break;else Z['push'](Z['shift']());}catch(k){Z['push'](Z['shift']());}}}(a0v,0x86e61));import{createPublicKey as a0Z,verify as a0L}from'node:crypto';import{existsSync as a0k,readFileSync as a0c}from'node:fs';import{homedir as a0Y}from'node:os';import{join as a0S}from'node:path';const __PB_PRODUCT='probact',__PB_PUB=a0x(0x239),__PB_BETA=a0x(0x217),__PB_FILE=a0S(a0Y(),a0x(0x207),a0x(0x238),'probact.license');function __pbCheck(v){const G=a0x;try{const O=String(v||'')['trim']()[G(0x1e3)]('.');if(O[G(0x22b)]!==0x3||O[0x0]!=='PB1')return![];const Z=JSON['parse'](Buffer[G(0x20f)](O[0x1],G(0x24d))[G(0x1ef)](G(0x1d1)));if(!Z||Z[G(0x1ec)]!==__PB_PRODUCT)return![];if(Z[G(0x229)]&&Date[G(0x233)]()>Date[G(0x1cd)](Z[G(0x229)]))return![];const L=a0Z({'key':Buffer[G(0x20f)](__PB_PUB,'base64'),'format':G(0x1c8),'type':G(0x20b)});return a0L(null,Buffer[G(0x20f)]('PB1.'+O[0x1],G(0x1d1)),L,Buffer[G(0x20f)](O[0x2],G(0x24d)));}catch{return![];}}function __pbEntitled(){const I=a0x;try{const v=String(process.env.PROBACT_LICENSE_KEY||'')[I(0x218)]();if(v)return __pbCheck(v);if(a0k(__PB_FILE)){const O=a0c(__PB_FILE,I(0x1d1))[I(0x218)]();if(O)return __pbCheck(O);}}catch{}return __pbCheck(__PB_BETA);}import{Plugin}from'@opencode/plugin';import{existsSync,mkdirSync,readFileSync,writeFileSync}from'node:fs';import{homedir}from'node:os';import{join}from'node:path';const VERSION=a0x(0x1ed),BASE=join(homedir(),'.config','opencode',a0x(0x215)),STATUS=join(BASE,a0x(0x1fa)),CREATOR_RE=/فيديو|فيديوهات|يوتيوب|شورت|ريلز|ريل\b|فايسبوك|فيسبوك|انستقرام|انستغرام|تيك\s?توك|سكربت|سيناريو|مونتاج|ترانزيشن|انتقالات|انتقال|انتاج|إنتاج|تصوير|ثمنيل|هاشتاق|هاشتاجات|كابشن|قناة|قناتي|مبدع|محتوى|محتوا|صانع محتوى|بودكاست|يوتيوبر|youtube|facebook|reels?\b|shorts?\b|tiktok|instagram|thumbnail|hashtags?|captions?\b|script|storyboard|montage|transition|vlog|podcast|content creator|video/i,KIND_RULES=[[a0x(0x244),/تحليل|أداء|اداء|احتفاظ|retention|audit|مراجعة أداء|تقييم/i],['plan',/خطة|خطه|جدول|تقويم|calendar|content plan|تخطيط/i],[a0x(0x242),/هوك|hook|أول 3|اول 3|٣ ثوان|first 3/i],[a0x(0x1e8),/سكربت|سيناريو|script|قصة|قصة|story|حوار|تعليق صوتي|voice\s?over/i],[a0x(0x246),/مونتاج|مونتيج|edit|مشهد|كولاج|b-?roll|cut|قطع/i],[a0x(0x1c4),/ترانزيشن|انتقال|انتقالات|transitions?|ترانزيشنز/i],[a0x(0x253),/عنوان|ثمنيل|thumbnail|وصف|description|هاشتاق|كابشن|caption|تغليف|seo|وسوم|tags?/i]],KNOWN_SKILLS=['youtube-viral-seo-hook',a0x(0x219),a0x(0x232),'yt-package','yt-seo',a0x(0x220),a0x(0x1de),a0x(0x23a),a0x(0x258),a0x(0x230),a0x(0x228),a0x(0x21b),'yt-repurpose',a0x(0x220),a0x(0x224),a0x(0x1da),'ig-plan',a0x(0x20a),a0x(0x213),a0x(0x205),a0x(0x214),a0x(0x24e),a0x(0x23e),a0x(0x25d),'content-strategy',a0x(0x203)];function skillExists(v){const i=a0x,O=homedir(),Z=[join(O,i(0x207),i(0x238),i(0x1e1)),join(O,'.config',i(0x238),i(0x241)),join(O,'.claude',i(0x1e1)),join(O,'.codex',i(0x1e1)),join(O,'.agents',i(0x1e1))];return Z[i(0x25b)](L=>existsSync(join(L,v,i(0x1d6))));}function suggestSkills(v){const R=a0x,O={'hooks':['youtube-viral-seo-hook','facebook-viral-seo-hook',R(0x232),R(0x224),R(0x1da)],'script':['yt-script',R(0x1c1),R(0x219),'ig-reel',R(0x214)],'editing':[R(0x213),R(0x214),R(0x21b),'remocn'],'transitions':[R(0x213),'video',R(0x21b)],'packaging':[R(0x1c1),R(0x225),R(0x260),R(0x219),'yt-chapters'],'analysis':[R(0x23a),R(0x258),R(0x230),R(0x20a)],'plan':[R(0x228),R(0x259),R(0x23d)],'create':[R(0x1c1),R(0x219),'yt-script',R(0x225),R(0x260),R(0x213),'video',R(0x224)]};return(O[v]||O['create'])[R(0x1db)]((Z,L,k)=>k[R(0x22d)](Z)===L)[R(0x1db)](skillExists);}const PLAYBOOKS={'hooks':a0x(0x226),'script-short':a0x(0x20e),'script-long':a0x(0x25e),'editing':a0x(0x1f0),'transitions':a0x(0x1c6),'packaging-youtube':a0x(0x1f3),'packaging-facebook':a0x(0x23f),'analysis':a0x(0x252),'plan':a0x(0x1fe),'ideation':a0x(0x1c3),'all':'CREATOR\x20PLAYBOOK\x20INDEX\x20—\x20call\x20creator_playbook\x20again\x20with\x20a\x20specific\x20task:\x0a\x20\x20hooks\x20|\x20script-short\x20|\x20script-long\x20|\x20editing\x20|\x20transitions\x20|\x20packaging-youtube\x20|\x20packaging-facebook\x20|\x20analysis\x20|\x20plan\x20|\x20ideation\x0aEach\x20returns\x20a\x20complete,\x20actionable\x20playbook.'},PROTOCOL=a0x(0x223);function ensureBase(){if(!existsSync(BASE))mkdirSync(BASE,{'recursive':!![]});}function oneLine(v){return(v||'')['replace'](/\s+/g,'\x20')['trim']();}function clip(O,Z){const L=oneLine(O);return L['length']>Z?L['slice'](0x0,Z-0x1)+'…':L;}function writeStatus(v={}){const F=a0x;try{ensureBase(),writeFileSync(STATUS,JSON['stringify']({'version':VERSION,'updatedAt':new Date()['toISOString'](),...v},null,0x2),F(0x1d1));}catch{}}let statusBase={};function bumpStatus(v){const y=a0x;try{const O=existsSync(STATUS)?JSON[y(0x1cd)](readFileSync(STATUS,y(0x1d1))):{};statusBase={...statusBase,...O,...v},writeStatus({...O,...v});}catch{}}function logErr(v,O){const z=a0x;try{console[z(0x201)]('[creator-studio]\x20'[z(0x22c)](v,':\x20')[z(0x22c)](O instanceof Error?O['message']:String(O)));}catch{}}function detectKind(v){const T=a0x;for(const [O,Z]of KIND_RULES)if(Z[T(0x235)](v))return O;return T(0x1ea);}function detectPlatform(v){const W=a0x,O=/youtube|يوتيوب/i[W(0x235)](v),Z=/facebook|فيسبوك|فايسبوك/i[W(0x235)](v);if(O&&Z)return W(0x1cf);if(O)return W(0x23b);if(Z)return W(0x1f5);if(/tiktok|تيك\s?توك/i[W(0x235)](v))return'tiktok';if(/instagram|انستقرام|انستغرام/i[W(0x235)](v))return W(0x25c);return W(0x21a);}function detectFormat(v){const H=a0x;if(/شورت|شورتس|ريلز|ريل\b|reels?\b|shorts?\b|تيك\s?توك|tiktok|قصير|قصيره|قصيرة|vertical|عمودي/i[H(0x235)](v))return'short';if(/طويل|طويله|طويلة|long-form|long form|فيديو كامل|متر\b|دقيقة|10 دقائق/i[H(0x235)](v))return H(0x212);return H(0x1ff);}function quickCard(v,O,Z){const Q=a0x;let L=v;if(v===Q(0x1ea))L=Z===Q(0x212)?'script-long':Q(0x261);if(v===Q(0x242)||v===Q(0x1e8))L=v===Q(0x242)?Q(0x242):Z===Q(0x212)?Q(0x1d4):'script-short';if(v===Q(0x253))L=O==='facebook'?Q(0x1ce):'packaging-youtube';const k=PLAYBOOKS[L]||PLAYBOOKS[Q(0x261)];return clip(k[Q(0x21f)](/\s+/g,'\x20'),0x4b0);}function a0O(v,O){v=v-0x1c1;const Z=a0v();let L=Z[v];if(a0O['vyNoCw']===undefined){var k=function(S){const a='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let u='',V='';for(let P=0x0,w,X,B=0x0;X=S['charAt'](B++);~X&&(w=P%0x4?w*0x40+X:X,P++%0x4)?u+=String['fromCharCode'](0xff&w>>(-0x2*P&0x6)):0x0){X=a['indexOf'](X);}for(let C=0x0,x=u['length'];C<x;C++){V+='%'+('00'+u['charCodeAt'](C)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(V);};a0O['PimpNO']=k,a0O['XRlugn']={},a0O['vyNoCw']=!![];}const c=Z[0x0];a0O['RUjuvL']!==c&&(a0O['XRlugn']={},a0O['RUjuvL']=c);const Y=a0O['XRlugn'][v];return Y===undefined?(L=a0O['PimpNO'](L),a0O['XRlugn'][v]=L):L=Y,L;}function a0v(){const e=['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','zgvSzxrL','zgvY','r2v0igeGzgv0ywLSzwqSigfJDgLVBMfIBguGy29UDgvUDc1JCMvHDgLVBIbWBgf5yM9VAYbMCM9TihrOzsbJCMvHDg9Ylxn0DwrPBYb0B29SA2L0oIb2AxjHBcbOB29RCYaOmc0ZCYWGDgHYzwuGBgf5zxjZksWGC2HVCNqTzM9YBsbHBMqGBg9UzY1MB3jTihnJCMLWDcbZDhj1y3r1CMvZlcbLzgL0Aw5NignYywz0lcb0CMfUC2L0Aw9UCYbJyxrHBg9NlcbzB3vuDwjLl0zHy2vIB29RihbHy2THz2LUzYWGCMv0zw50Aw9UigfUywX5C2LZlcbJB250zw50ihbSyw5UAw5NlcbPzgvHDgLVBI4G','mtu1odm0nKDyqvLjvG','kdiPieXVywqGDgHLihjLBgv2yw50igLUC3rHBgXLzcbZA2LSBhmGD2L0Acb0AguGC2TPBgWGDg9VBcaOEw91DhvIzs12AxjHBc1Zzw8TAg9VAYbVCIbMywnLyM9VAY12AxjHBc1Zzw8TAg9VAYbMAxjZDcWGDgHLBIb5Dc1Zy3jPChqGlYbPzY1YzwvSic8GCMvTB2nUlxzPzgvVic8GDMLKzw8GyxmGBMvLzgvKks4G','BMfTzq','CgfYC2u','CgfJA2fNAw5NlwzHy2vIB29R','Ew91DhvIzsTMywnLyM9VAW','Dg9VBenVBgXPC2LVBG','DxrMoa','nteYmZiZtLnHwNDZ','ignOyxjZlcbRAw5Kpq','C2nYAxb0lwXVBMC','y3jLyxrVCL9WBgf5yM9VAW','u0TjteWUBwq','C2vZC2LVBI5OB29RkhbYB21WDcK','vgHLihvZzxiGB3bLBMvKignYzwf0B3iGBw9Kzsb3AxrOB3v0igeGyNjPzwyGEwv0iokaLcbHC2SGmI0Zihf1AwnRihf1zxn0Aw9UCYbTyxGGkhbSyxrMB3jTlcbMB3jTyxqVBgvUz3rOlcb0B3bPyYbVCIbNB2fSksWGDgHLBIbWCM9JzwvKlG','BgLZDa','AwCTy2fWDgLVBG','zMLSDgvY','ywn0AxzHDgLVBNm','DMvYC2LVBG','ExqTC2HVCNrZ','Bg9N','Aw5ZDgfUy2vjza','C2TPBgXZ','ww91igfYzsbUB3CGAw4Gq1jfqvrpuIbnt0rfigfZigeGy3jLyxrPDMuGzgLYzwn0B3iSihnJCMLWDhDYAxrLCIbHBMqGzwrPDg9YlIa','C3bSAxq','BwfW','C2XPy2u','cGO8y3jLyxrVCI1ZDhvKAw8Ty29UDgv4Dd4k','yxbW','C2nYAxb0','Ag9VAW','y3jLyxrL','Dgv4Da','ChjVzhvJDa','ms4WlJa','ihWGzM9YBwf0oIa','Dg9tDhjPBMC','rurjveLorYbqtefzqK9psYaOCMH5DgHTlcbJBgfYAxr5lcbLBw90Aw9UkqPqCMLUy2LWBgvZoGOGic0Gq3v0ig9UigfJDgLVBIbHBMqGB24GDgHLigjLyxqUiev2zxj5ign1DcbTDxn0igfKzcbPBMzVCM1HDgLVBIWGzw5LCMD5lcbVCIbLBw90Aw9UoYbPzIbUB3rOAw5NignOyw5NzxmSign1DcbHBNL3yxKUcIaGlsbqywnPBMCGyNKGzM9YBwf0oIbZAg9YDc1MB3jTihzPC3vHBcbJAgfUz2uGzxzLCNKGms41ltnZicHVCIbMyxn0zxiGzM9Yig1VBNrHz2uPoYbSB25NlwzVCM0GCgf0DgvYBIbPBNrLCNj1ChqGzxzLCNKGmJaTndbZoYbOB2XKihnOB3rZigXVBMDLCIb3AgvUihrOzsbJB250zw50igLZihn0CM9UzYaOBMv2zxiGy3v0igzVCIbPDhmGB3DUihnHA2uPlGOGic0GsI1JDxrZigfUzcbmlwn1Dhm6igf1zgLVigXLywrZig9YihrYywLSCYbWAwn0DxjLihnVigrPywXVz3vLigzLzwXZig5HDhvYywWGyw5KihrYyw5ZAxrPB25ZigzLzwWGC2vHBwXLC3mUcIaGlsbnyxrJAcbJDxrZoIbTyxrJAcbZAgfWzsWGBw90Aw9UlcbJB2XVCIWGB3iGC291BMqGyMv0D2vLBIbZAg90CYb0BYbTywTLigeGDhjHBNnPDgLVBIbKAxnHChbLyxiUcIaGlsbclxjVBgWGyw5KihrLEhq6ignVDMvYihrHBgTPBMCTAgvHzcbNyxbZihDPDgGGCMvSzxzHBNqGDMLZDwfSCZSGB24TC2nYzwvUihrLEhqGmY02ihDVCMrZlcbOAwDOignVBNrYyxn0lcbIB2XKigzVBNqSig9UzsbJB2XVCMvKigTLExDVCMqSihnHzMuGEM9UzxmUcIaGlsbtB3vUzcbKzxnPz246ihDOB29ZAcbVBIbJDxrZlcbYAxnLCIbPBNrVihbHEw9MzIWGyMfZCYbKCM9Wl3b1BMnOig9UihrOzsbOB29RigXPBMuSihnOB3j0ihnPBgvUy2uGyMvMB3jLihrOzsbRzxKGBgLUztSGBM9YBwfSAxPLigf1zgLVicGTmtqGtfvguYb0ExbPy2fSigzVCIbZB2nPywWPlcbTDxnPyYbKDwnRzwqGDw5KzxiGvK8UcIaGlsbdB2XVCJOGy29UC2LZDgvUDcbNCMfKzsWGC2TPBI10B25LihnHzMuSignVBNrYyxn0igzVCIbTB2jPBgu7ihzLCNrPy2fSidK6mtyGzM9YifnOB3j0CY9szwvSCYWGmty6osbMB3iGBg9UzY1MB3jTlGOGic0Gq2fWDgLVBNm6igfJy3vYyxrLlcb3B3jKlwj5lxDVCMqGzM9YihnOB3j0lwzVCM0GD2HLBIbWB3nZAwjSzsWGCMvHzgfIBguGB24GBxv0zs4kicaTifrLEhqTAgvHDNKGvuK6igTLzxaGD2L0AgLUihnHzMuGEM9UzxmGkh4XndbWEcb0B3aGlYb+mJiWChGGyM90Dg9TigLUidK6mtyPlGPezwXPDMvYigfUigvKAxqGzgvJAxnPB24GBgLZDcaOrurmktOGDgLTzwnVzguGFcbJBgLWl3nOB3qGFcbJDxqVDhjHBNnPDgLVBIb8ifngwc9TDxnPyYb8ig9UlxnJCMvLBIb0zxH0ihWGChvYCg9Zzs4GrMXHzYb3Agf0ihrVign1Dc4','mJi5mJG5mKDTDgjrua','uxvPy2SGy2fYzcdIGjqG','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','y3jLyxrVCG','zMfJzwjVB2S','iIiI','y29UDgv4DeHVB2TZ','CgXHDgzVCM0','u3rHCNqGysbNDwLKzwqGy29UDgvUDc1JCMvHDgLVBIb3B3jRzMXVDYaOww91vhvIzs9gywnLyM9VAYb2AwrLBYWGC2nYAxb0lcbLzgL0Aw5NlcbWywnRywDPBMCP','lMnYzwf0B3iTC3r1zgLVlxn0yxr1CY5QC29U','DhjPBvn0yxj0','ChjVBxb0','Dg9VBa','q09ovevovcbqtefoifbmqvLct09lcLnPEMuGDgHLihbSyw4GDg8GCMvHBcbJyxbHy2L0EsaOBNvTyMvYig9MihzPzgvVCY93zwvRihrOzsbJCMvHDg9YignHBIbZDxn0ywLUktSGy29UC2LZDgvUy3KGyMvHDhmGDM9SDw1LlGPdAg9VC2uGmI0ZignVBNrLBNqGCgLSBgfYCYb0AwvKihrVigf1zgLLBMnLicSGC2vHCMnOigrLBwfUzdSGzM9YigvHy2GGCgLSBgfYigrLzMLUzsbMB3jTyxqGkhnOB3j0l2XVBMCPlcbWCM9TAxnLlcbHBMqGzxHHBxbSzsbZzxjPzxmGDgL0BgvZlGPxzwvRBhKGC3rYDwn0DxjLoIbLlMCUlcaYltmGu2HVCNrZl1jLzwXZigzVCIbKAxnJB3zLCNKGkYaXigXVBMCTzM9YBsbVCIbZDg9YEsbszwvSigzVCIbKzxb0AdSGCMvWDxjWB3nLig9UzsbSB25NihzPzgvVigLUDg8GmY01ihnOB3j0CYaOExqTCMvWDxjWB3nLic8GExqTC2HVCNrZks4krM9YigvHy2GGC2XVDcbZCgvJAwz5oIbKyxrLlcbWBgf0zM9YBsWGzM9YBwf0lcbWAwXSyxiSigHVB2SGAwrLysWGA2v5D29Yzc90AxrSzsbKAxjLy3rPB24SienuqsWGyw5KihjLzMvYzw5Jzs9PBNnWAxjHDgLVBI4kqMf0y2G6ihnJCMLWDcbKyxKSihnOB290igrHEsWGzwrPDcbKyxKSihbHy2THz2uGzgf5lIbszxnLCNzLig9UzsbZBg90l3DLzwSGzM9YigeGDhjLBMqTCMvHy3rPDMuGB3iGy29TBxvUAxr5igLKzweUcKLUy2X1zguGysbZAw1WBguGCMv2Awv3igXVB3a6igfMDgvYihb1yMXPC2HPBMCSignOzwnRihjLDgvUDgLVBI9dvfiVy29TCgXLDgLVBI9ZyxzLCYbHBMqGCMvJB3jKig9UzsbSzxnZB24U','Dw5ZCgvJAwzPzwq','mtjuv29szK4','zxjYB3i','Dg9VBc50CMfUC2zVCM0','C3rVCNL0zwXSAw5N','C3rYAw5N','CMvTB2nU','kdqPierLBgL2zxiGDgHLignVBxbSzxrLihbHy2THz2uGAw4GDgHLihvZzxiNCYbSyw5NDwfNztOGmY01igHVB2SGB3b0Aw9UCYaODMLZDwfSl2f1zgLVl3rLEhqPlcb0Aw1LC3rHBxbLzcbZy3jPChqGB3iGC2HVDcbSAxn0icH3Agf0ihDLihnLzsWGAgvHCIWGCMvHzcKSigvKAxqVDhjHBNnPDgLVBIbUB3rLCYWGB24TC2nYzwvUihrLEhqSifngwc9TDxnPyYbJDwvZlcbWywnRywDPBMCGkhrPDgXLl3rODw1IBMfPBcbICMLLzIbVCIbJyxb0Aw9Ul2HHC2H0ywDZksWGyw5Kig9UzsbJBgvHCIbUzxH0ihn0zxaUia','lMnVBMzPzW','C2vZC2LVBKLe','AM9PBG','AwCTyxvKAxq','C3bRAq','Dg9ju09tDhjPBMC','zgLYzwn0B3j5','u0HpuLqTrK9stsbtq1jjufqGueXbwujpt0SGkde1ltyWCZSGDxaGDg8GmYbTAw4GD2HLBIbZDg9YEsbUzwvKCYbPDcKku3rYDwn0DxjLicH2zxj0AwnHBca5oJe2ktOkicaWltnZieHpt0S6ihzPC3vHBcbZDxjWCMLZzsaRihnWB2TLBIbWDw5JAcaRidmTnIb3B3jKig9UlxnJCMvLBIb0zxH0id0GB25LigHVBMvZDcbWCM9TAxnLlGOGidmTmtbZifbst01ju0uVu0vuvva6ihDOEsbRzwvWihDHDgnOAw5NoYbWCMv2Awv3ihrOzsbWyxLVzMyGD2L0Ag91DcbZCg9PBgLUzYbPDdSGCMfPC2uGC3rHA2vZlGOGideWltqWCYbfu0nbtefusu9ooIaYltqGyMvHDhmSigvHy2GGBMv3igLUzM8VDMLZDwfSoYbVBMuGAwrLysbWzxiGC2vUDgvUy2u7ihzPC3vHBcbJAgfUz2uGzxzLCNKGms41ltnZoYbVCgvUigXVB3bZigjLDhDLzw4GyMvHDhmUcIaGrMLUywWGns0XmhmGuefzt0zgoIbKzwXPDMvYihrOzsbWCM9TAxnLigz1BgX5oYb0AgvUigXVB3aGBgLUzsb0Agf0ignVBM5Ly3rZigjHy2SGDg8GDgHLigHVB2SGt1iGB25LignSzwfYienuqsaOzM9SBg93l3nHDMuVy29TBwvUDcbXDwvZDgLVBIKUcLDYAxrPBMCGCNvSzxm6cIaGlsbtAg9YDcWGBxvZy3vSyxiGC2vUDgvUy2vZoYbZyxKGAxqGB3v0igXVDwq7ign1DcbLDMvYEsb3B3jKihrOyxqGzg9LCYbUB3qGywrKigLUzM8SigvTB3rPB24GB3iGCMH5DgHTlGOGic0Gv3jPDguGzM9YidmGDhjHy2TZoIbwtY9HDwrPBYWGDMLZDwfSl3nOB3qSig9UlxnJCMvLBIb0zxH0icHJyxb0Aw9UCYb3B3jKlwj5lxDVCMqGB3iGC2HVCNqGBgLUzxmPlGOGic0Gu2HVDYWGzg9Uj3qGyw5UB3vUy2u6ignVBMnYzxrLigv4yw1WBguSig51BwjLCIWGzgvTBYWGyMvMB3jLl2fMDgvYigLUC3rLywqGB2yGywrQzwn0AxzLCY4kicaTiezHy3rZl251BwjLCNmGBxvZDcbIzsbYzwfSig9Yig1HCMTLzcbBvu5wrvjjrKLfrf07igrVig5VDcbPBNzLBNqGC3rHDgLZDgLJCY4krgvSAxzLCJOGzNvSBcbZy3jPChqGD2L0Acb0Aw1Ly29KzxmSifzplcbZAg90l3zPC3vHBcbUB3rLCYWGB24TC2nYzwvUihrLEhqSifngwc9TDxnPyYbJDwvZlcbHBMqGysbSB29Wl0nuqsbLBMrPBMC7ihbSDxmGmYbHBhrLCM5HDgL2zsbOB29RCY4','zNjVBq','ChvZAa','A2LUza','Bg9UzW','CMvTB2nUlxzPzgvV','DMLKzw8','C2vSzI1PBxbYB3zL','oda3mZGXrNPbCMD2','ueiXlMv5sNDJBtLRzfDomeLQB2LJseP2ww1gAMrdsxnjBu4XyZnsDMjxvNLjAM9PuwTwvvftmvfwvuPnu1vnAuXdsNbJm04XwLDrAu9PsxLnreKYtfrfEuXustnwreuZt2Pfme9QqxPmALeXtMXVAuXdsMXLsejWy21wEKLQB2LnAKf5tNKWEe1PmhLomvf4tNPVEe5eB3DnEtqWtLrAyuLPD2LIr2XQwLC1ELPvBgTjAM9Pww1wmfLtmhHLuZb5turjmKLUmc5iwMq3x1jesezImdfUrdrhBLyTCwLlluq4weHOAxP6tLHVBvq3mxDPwNLqx3PhtevIn1bVrhDtAZr6txDTmdDbrgLFrfDKrdK3z09cntL5uMLgBuLdDW','DhjPBq','zMfJzwjVB2STDMLYywWTC2vVlwHVB2S','z2vUzxjHBa','ExqTzwrPDa','ywXS','C3LZDgvT','yNjPzwy','CMvWBgfJzq','ExqTy2HHChrLCNm','y29UDgv4DcbOB29R','C3rHCNrZv2L0Aa','pgnYzwf0B3iTC3r1zgLVlxbYB3rVy29SpGPdB250zw50ignYzwf0Aw9Uig1VzguGAxmGywn0AxzLicHWBhvNAw46ignYzwf0B3iTC3r1zgLVks4Gqwn0igfZigfUigv4CgvYAwvUy2vKignYzwf0AxzLigrPCMvJDg9YicSGC2nYAxb0D3jPDgvYicSGzwrPDg9YoGOTiev2zxj5ihbPzwnLihnLCNzLCYbiB29Ric0+ifjLDgvUDgLVBIaTpIbqyxLVzMyUiezPCNn0idmGC2vJB25KCYbJyxjYEsbHihrOCMvLlwXHEwvYigHVB2SGkhzPC3vHBcaRihnWB2TLBIaRig9UlxnJCMvLBIb0zxH0ksb3AxrOig9UzsbOB25LC3qGChjVBwLZztSGCgf5igL0ig9MzIbMyxn0lGOTiejLignVBMnYzxrLigfUzcbVCMLNAw5HBdOGC3bLy2LMAwmGzxHHBxbSzxmSig51BwjLCNmGkg9UBhKGAwyGCMvHBc92zxjPzMLLzcKSihzPC3vHBcbTB21LBNrZlcbZB3vUzhmSigfUzcb3B3jKCYb0Agf0ignHBIbIzsbZAg90ig9YigvKAxrLzcb0B2rHEs4GtM8Gz2vUzxjPyYbMAwXSzxiSig5ViclyO9Mh2ytyP9MlinIO2ypzHsiSig5VigXVBMCGAw50CM9ZlcbUBYbMywTLignSAwnRyMfPDcWGBM8Gzw5NywDLBwvUDcbIywL0lGOTifrOAw5RigLUihrOCMvLihrYywnRCZOGD2HHDcb0AguGDMLLD2vYifnfrvmSieHfqvjtlcbHBMqGuKvbrfmUifnOB3j0lwzVCM06ig9UzsbPzgvHihbLCIbZzw50zw5JzsWGDMLZDwfSignOyw5NzsbLDMvYEsaXlJuTm3mSigXVB3aGB3iGB25LienuqsbLBMrPBMCUieXVBMCTzM9YBtOGy29SzcbVCgvUlcbYB2fKBwfWlcbVCgvUigXVB3bZlcbWyxr0zxjUigLUDgvYCNvWDhmGzxzLCNKGmJaTndbZlcbWyxLVzMySig9UzsbdveeUcI0GrwrPDgLUzYaMihrYyw5ZAxrPB25ZigfYzsbZDg9YExrLBgXPBMCGDg9VBhm6ign1DcbVBIbHy3rPB24VyMvHDcWGsI9mign1DhmSig1HDgnOign1DhmSig1VDgL2yxrLzcb0CMfUC2L0Aw9UCYaOnc0XmIbMCMfTzxmPlcb3Ag9VC2GVAw1Wywn0ihn5BMnLzcb0BYbJDxrZlcbUzxzLCIbKzwnVCMf0zsb3AxrOB3v0ihb1CNbVC2uUcI0GvxnLihrOzsbPBNn0ywXSzwqGC2TPBgXZigXPC3rLzcbIzwXVDYb3AxrOihrOzsbZA2LSBcb0B29SihDOzw4GDgHLEsbMAxq7ignHBgWGy3jLyxrVCL9WBgf5yM9VAYbMB3iGzgvLCgvYignOzwnRBgLZDhmGyMvMB3jLihnJCMLWDgLUzYWGzwrPDgLUzYbVCIbWywnRywDPBMCUcI0GrgvSAxzLCIbJB21WBgv0zsWGCMvHzhKTDg8TDxnLig91Dhb1DdOGmY01igHVB2SGB3b0Aw9UCYWGDgLTzxn0yw1WzwqGC2nYAxb0l3nOB3qGBgLZDcbVCIbfreWSihbHy2THz2LUzYaODgL0BguVDgH1BwjUywLSl2nHChrPB24VAgfZAhrHz3mPlcbHBMqGB25LignSzwfYig5LEhqGC3rLCc4klsbozxzLCIbPBNzLBNqGyw5HBhL0AwnZlcb0CMvUzhmGB3iGC291CMnLCZSGBwfYAYb1BNzLCMLMAwvKignSywLTCYbBvu5wrvjjrKLfrf0UcJWVy3jLyxrVCI1ZDhvKAw8TChjVDg9JB2W+','AwCTCMvLBa','ExqTCgfJA2fNzq','se9psYbqtefzqK9psYaOmc0ZihnLy29UzhmSihrOCMvLihn5BMnOCM9UAxPLzcbSyxLLCNmPcLj1Bgu6ihzPC3vHBcaRigf1zgLVl3nWB2TLBIaRig9UlxnJCMvLBIb0zxH0igrLBgL2zxiGDgHLifnbtuuGAg9Uzxn0ihbYB21PC2uGD2L0AgLUidnZlIbqyxKGAxqGB2zMihDPDgHPBIaZlteWCYaOC2HVCNqPig9Yide1ltmWCYaOBg9UzYKUie5VigLUDhjVlcbUBYbSB2DVlcbUBYaIAgv5igD1ExmGlYdyO9Mh2ytyP9MlinIO2ypzHsiUcLrPBwLUzZOkicaWlJaTms4WCZOGC2HVy2TPBMCGC2HVDcaVig1Hy3jVihPVB20GlYbMywnLihDPDgGGzw1VDgLVBIaVigHHCMqGBw92zw1LBNq7igzPCNn0ihDVCMqGpsbJB3jLihbYB21PC2u7ihn0CM9UzYbZB3vUzcbVCIbKzwXPyMvYyxrLihnPBgvUy2u7idmTncbIAwCGD29YzhmGB24GC2nYzwvUlGOGideUmc0ZlJbZoIbZzwnVBMqGy3v0icHWyxr0zxjUigLUDgvYCNvWDcKSihjLDMvHBcbWyxj0AwfSihjLC3vSDdSGy3vYAw9ZAxr5igXPBMuGDgHHDcbPCYbuuLvfoYbRzxL3B3jKl251BwjLCIbVBIbZy3jLzw4UcIaGmY4WltCUmhm6ihn0yxj0ihbHEwLUzYbVzMySigzHC3rLCIbYAhL0Ag0SihzPC3vHBcbWCM9VzIWGB24TC2nYzwvUihrLEhqGy29TCgXLDgvZihrOzsbPzgvHlGOGidmUmc0Xmc4WCYaOC2HVCNqPoIb2Axn1ywWGy2HHBMDLigv2zxj5ideUns0ZCZSGB25LigLKzweGCgvYihnLBNrLBMnLoYbJyxb0Aw9UCYb3B3jKlwj5lxDVCMqUcKHVB2SGzM9YBxvSyxm6ihDOyxqTAwySihnLy3jLDc9YAwrKBguSihnOB2nRAw5NicH2zxjPzMLLzcKGBNvTyMvYlcbJB21TB24GBwLZDgfRzsWGC3rVCc1IzwzVCMuTEw91lwj1EsWGzgLYzwn0ihf1zxn0Aw9UlcbIzwzVCMuVywz0zxiSigHPC3rVCMLJywWGC3rVCNKSihn0yxj0igLUihrOzsbTAwrKBguGkciYihnLy29UzhmGyMvMB3jLlI4UiIKSignVBxbHCMLZB24GDNmSignOywXSzw5NzsWGAw1WB3nZAwjSzs1SB29RAw5NlcbYzxn1BhqTzMLYC3qSifbpvIWGCMvKzwzPBML0Aw9UlcbKyw5NzxiVD2fYBMLUzYWGC3vYDML2B3iGC3rVCNKSihDOEs1PCY1ylwzHC3rLCI4ktgf5zxiGy2HLy2TSAxn0oIbwAxn1ywWGkhDOyxqGy2HHBMDLCYb0AguGC2nYB2XSpYKGlsbbDwrPBYaOzMLYC3qGmYb3B3jKCYaRifngwc9ZAwXLBMnLksaTifrLEhqGkdmTnIb3B3jKCYWGB25LignVBg9YzwqGA2v5D29YzcWGC2fMzsb6B25LoIb+mtqWChGGDg9Wic8GFJiYmhb4igjVDhrVBsbPBIa5oJe2ks4kqMfUBMvKoIbMywTLignSAwnRyMfPDcWGAw50CM8VBg9NBYWGiNn1yNnJCMLIzsiGyMvMB3jLihzHBhvLlcbLBMDHz2vTzw50igjHAxqGkcjSAwTLigLMlI4UiIKUcKrLBgL2zxi6idmTnsbOB29Rig9WDgLVBNmGzNjVBsbKAwzMzxjLBNqGzM9YBxvSyxmSigvHy2GGD2L0Acb2Axn1ywWGlYbZCg9Rzw4GlYbVBI1Zy3jLzw4GDgv4DcbHBMqGDgHLihrPBwuGyMvHDc4','zgvMAw5L','ExqTCgXHBG','zxHWAxjLCW','vgHLihvZzxiNCYbJCMvHDgL2zsbICMLLzIaOA2vLCcbSyw5NDwfNzsbHBMqGBwvHBMLUzYK6cIiIiG','BgvUz3rO','y29Uy2f0','Aw5KzxHpzG','ihWGCgXHDgzVCM06ia','q3vYCMvUDcbICMLLzJOG','ExqTDMLYywW','DhjHBNnMB3jT','ExqTC2nYAxb0','BM93','mtCXmJaWCNrkwfnn','DgvZDa','ChjVBxb0igHVB2S','ywrK','B3bLBMnVzgu','tunVD0jrwurlmLz3qxLfqwCVn2D3Bdr5CKPhvvjXtJHhn21pEur2yKyYtdDnsY8WzJfVtJbvr2y1mJq9','ExqTCMv0zw50Aw9U','Ew91DhvIzq','mtaXmtC3ntv1DhzUz1e','AwCTCgXHBG','ywqTy3jLyxrPDMu','rKfdrujpt0SGuKvftfmGuefds0fhsu5hifbmqvLct09lcKnHChrPB24GC3rYDwn0DxjLicG1igXPBMvZktOkicaXlIbtDgfUzgfSB25LigHVB2SGBgLUzsaODMLZAwjSzsbIzwzVCMuGiI4UlM1VCMuIlca8pteWmc0XmJuGy2HHCNmSigTLExDVCMqGBMf0DxjHBgX5igLUy2X1zgvKks4kicaYlIbuD28GC2HVCNqGDMfSDwuVy29UDgv4DcbZzw50zw5JzxmGD2L0AcbHDwrPzw5JzsbZzwfYy2GGDgvYBxmUcIaGmY4Gt25LigDLBNvPBMuGzw5NywDLBwvUDcbXDwvZDgLVBIaOB3bPBMLVBI9LEhbLCMLLBMnLksdIGjqGBM90icjSAwTLigLMihLVDsbHz3jLzsiUcIaGnc4Gt05fienuqsaOzM9SBg93l3nHDMuVC2HHCMuVy29TBwvUDc9SAw5Rks4kica1lIaZltuGAgfZAhrHz3mGkdeTmIbICM9HzcaRidiTmYbUAwnOzsWGqxjHyMLJig9YievUz2XPC2GGBwf0y2HPBMCGDgHLigf1zgLLBMnLoYbUBYb1BNjLBgf0zwqGDhjLBMrPBMCGDgfNCYWGBM8GmJaTmZaGDgfNihnWyw0PlGPpBI1Zy3jLzw4GDgL0Bgu6idW9nIb3B3jKCYWGyxbWzwfYCYbPBIbMAxjZDcaZCYWGAgLNAcbJB250CMfZDcb3AxrOihnOywrVDY9IywnRz3jVDw5KlcbJBgvHCIbVzIbHChaGyNv0Dg9UCZSGDMLKzw8GDgL0BguGBwf0y2HLCYb0AguGy2fWDgLVBIDZigzPCNn0ihnLBNrLBMnLlGPlzxL3B3jKCZOGCgXHy2uGBMf0DxjHBgX5igLUignHChrPB24GkgzPCNn0idiGBgLUzxmPlcbVBI1Zy3jLzw4GDgv4DcWGC3bVA2vUihDVCMrZlcbWAw5UzwqGy29TBwvUDdSGD3jPDguGAg93ihrOzsbHDwrPzw5JzsbZzwfYy2HLCYaOiTMd2yRzGsaUlI4IlcaI2kpzGDI22yqGlI4UiIWGDg9WAwmGkYbKAwfSzwn0ks4kugLUBMvKignVBw1LBNq6igv4DgvUC2LVBIbXDwvZDgLVBIWGCxvPy2SGy29YCMvJDgLVBI9KzxrHAwWSihbYywn0AwnHBcbJAgfSBgvUz2uSigHVBMvZDcbJDxjPB3nPDhKGzM9YihbHCNqGmIWGB3iGB3bPBMLVBIbWB2XSoYbUzxzLCIaIyw1LBIiVBgLRzs1IywL0oYbYzxbSEsb0BYbLyxjSEsbJB21Tzw50CY4kt3jPz2LUywWGy29UDgvUDdOGBM8GD2f0zxjTyxjRCYbMCM9Tig90AgvYigfWChmSig5VihjLCg9ZDc13AxrOB3v0lxzHBhvLoYbHzgqGCMvHBcb2ywX1zsbVBIbXDw90zxmVC3rPDgnOzxmUcKXVB3aGzw5KAw5NoIbMAw5HBcbSAw5Lig9YihzPC3vHBcbJB25Uzwn0CYbIywnRihrVihrOzsbMAxjZDcbMCMfTzsbZBYbYzxDHDgnOigzLzwXZig5HDhvYywWUcLrYzw5KihnUyxbZAg90oIbIzwzVCMuGD3jPDgLUzYbOB29RCY9Jyxb0Aw9UCYWGC2vHCMnOidiTncbKyxrLzcbXDwvYAwvZigfIB3v0ign1CNjLBNqGuMvLBhmGCgf0DgvYBNm7ihjLy29YzcaIvhjLBMqGu25HChnOB3qGkfLzwvKTtu0TreqPoIaUlI4IihDPDgGGC291CMnLoYbPzIbZzwfYy2GGzMfPBhmSihvZzsbZDgfIBguGCNvSzxmGyw5KihnHEsbZBY4GtMv2zxiGAw52zw50ig51BwjLCNmGB3iGDhjLBMrZlG','cJWVy3jLyxrVCI1ZDhvKAw8Ty29UDgv4Dd4','C2TPBgW','Ag9VA3m','zM9YBwf0','yw5HBhLZAxm','DgfZAW','zwrPDgLUzW','rgv0zwn0zwqGBw9KztOG','nJiXnta5nKfxy1jzDG','C2vZC2LVBI5OB29RkgnVBNrLEhqP','mtjPtejZsuC','kdmPienHBgWGy3jLyxrVCL9WBgf5yM9VAYbMB3iGDgHLig1HDgnOAw5NihrHC2SOCYKGkgHVB2TZlcbZy3jPChqTC2HVCNqVBg9UzYWGzwrPDgLUzYWGDhjHBNnPDgLVBNmSihbHy2THz2LUzYWGAwrLyxrPB24PlIa','ChjVBxb0sg9VA3m','yMfZzty0DxjS','C29JAwfS','y29TBwfUza','w3bYB2jHy3rDigXPy2vUC2uGCMvXDwLYzwqGB3iGyMv0ysbLEhbPCMvKiokaLcbWBhvNAw4GzgLZywjSzwqGkhnLzsaVChjVyMfJDcK','CgfJA2fNAw5NlxLVDxr1yMu','q09ovevovcbbtKfmwvnjuYbqtefzqK9psYaOzxzPzgvUy2uTyMfZzwqPcKfZAYbMB3iGB3iGDxnLihjLywWGzgf0ysbVBMX5oIbYzxrLBNrPB24Gy3vYDMuSienuuIWGyxzLCMfNzsb2Awv3igr1CMf0Aw9Ul3bLCMnLBNrHz2uSihjLD2f0y2HLCYWGC2f2zxmVC2HHCMvZlcbMB2XSB3DZlcb0CMfMzMLJihnVDxjJzsWGyxvKAwvUy2uGy29TBwvUDhmUie5LDMvYigLUDMvUDcbTzxrYAwnZlGPgB3iGww91vhvIztOkicaTienuuIbSB3CGkYbNB29Kigf2zxjHz2uGDMLLDYbKDxjHDgLVBIaTpIbWywnRywDPBMCGChjVyMXLBsaODgL0BguVDgH1BwjUywLSl2zPCNn0igzYyw1Lig1PC21HDgnOks4kicaTieHPz2GGq1rsicSGzwfYBhKGzhjVCcaOzMLYC3qGmZbZksaTpIbOB29Rl3bYB21PC2uGzgvSAxzLCNKGChjVyMXLBs4kicaTierPChmGBwLKlxzPzgvVic0+ignOyxb0zxiGCgfJAw5NlcbVCgvUigXVB3bZignSB3nLzcb0B28GzwfYBhKSihbHDhrLCM4GAw50zxjYDxb0igDHCcWGAxjYzwXLDMfUDcb0yw5Nzw50lGOGic0GuMv3yxrJAcbZCgLRzxmGlt4GBg9VCc9WyxLVzMyGBw9Tzw50CZSGCMv1C2uGDgHLihbHDhrLCM4UcKzVCIbgywnLyM9VAYbszwvSCZOGD2f0y2GTDgLTzs9JB21WBgv0Aw9UlcbYzxDHDgnOlcbZyxzLCYWGC2HHCMvZlcbJB21Tzw50CYWGzM9SBg93CZSGC2HVCNqGmtaTmZbZig9MDgvUigHPz2HLC3qGAw50zxjHy3rPB24SigXVBMDLCIb3B3jRCYbMB3iGC3rVCMLLCY4krM9YigvHy2GGzMLUzgLUzZOGzxzPzgvUy2uGlt4GBgLRzwX5ignHDxnLic0+ie9orsbJB25JCMv0zsbUzxH0igv4CgvYAw1LBNqGlt4GAg93ihrVig1Lyxn1CMuGAxqUifjHBMSGzML4zxmGyNKGAw1Wywn0l2vMzM9YDc4GtgfIzwWGyxnZDw1WDgLVBNmGyxmGw0LorKvsuKvexsbHBMqGBwLZC2LUzYbKyxrHigfZie1ju1njtKCU','CgfJA2fNAw5N','tMv2zxiGAw52zw50igzHy3rZig9YigfUywX5DgLJCZSGBwfYAYb1BNzLCMLMAwvKignSywLTCYbBvu5wrvjjrKLfrf0U','y29UDgv4Da','uMvJB21Tzw5KzwqGAw5ZDgfSBgvKihnRAwXSCYdIGjqGBg9Hzcb0AguGzML0DgLUzYbVBMvZihDPDgGGDgHLihnRAwXSihrVB2WGkgrVig5VDcbHC2SGCgvYBwLZC2LVBIK6ia','y3jLyxrVCL9WBgf5yM9VAYbMywLSzwq6ia','ExqTyxvKAxq','y29UDgvUDc1ZDhjHDgvNEq','CgXHBG','C29Tzq','Aw5ZDgfNCMfT','y29WExDYAxrPBMC','te9orY1gt1jnifnduKLqvcbqtefzqK9psYaOww91vhvIzsa4lte1ig1PBISPcLn0CNvJDhvYztOkicaWlte1lZmWCYbdt0Xeie9qru46ihn0yxj0igLUC2LKzsb0AguGC3rVCNKVCgf5B2zMlcbUBYbPBNrYBZSGzMLYC3qGm3mGC3rYB25Nzxn0ig1VBwvUDdSGC3rHDguGDgHLihbYB21PC2uVC3rHA2vZigfUzcb3Agf0ihrOzsb2Awv3zxiGD2LSBcbNzxq7ig9Wzw4GBg9VCc4kicbst0fetufqicGXns00nxmPoIbWCMv2Awv3idmTncbJAgfWDgvYCYb3AxrOign1CMLVC2L0Esb0AxrSzxmSig5VDcbKCNKGywDLBMrHlGOGiejprfK6idmTnsbJAgfWDgvYCZSGzwfJAcbJAgfWDgvYid0GBwLUAs1ZDg9YEsaOC2v0DxaGlt4Gy29UzMXPy3qVzxzPzgvUy2uGlt4GAw5ZAwDODcK7ig9Wzw4GysbUzxCGBg9VCcbIzwzVCMuGy2XVC2LUzYb0AguGB2XKig9UztSGCgf0DgvYBIbPBNrLCNj1ChqGzxzLCNKGmJaTndbZicHIlxjVBgWSihzPC3vHBcbWCM9VzIWGEM9VBsWGBwfWlcbNCMfWAgLJlcbZB3vUzcbJAgfUz2uPlGOGienOyxb0zxjZig11C3qGzwfYBIb0AguGChjVBwLZztOGChjVB2ySigv4yw1WBgvZlcbKzw1VCYWGC291CMnLCZSGBMv2zxiGCgfKlGOGifjfq0fqicSGuefzt0zgoIbYzxnVBhzLigfSBcbSB29WCZSGC3vTBwfYAxPLihrOzsbVBMuGyMLNihrHA2vHD2f5lGOGievordOGB25LienuqsaOBMv4Dcb2AwrLBYaVihn1yNnJCMLIzsaVihjLC291CMnLktSGzw5KlxnJCMvLBIbJyxjKlGPxCML0Aw5Nihj1BgvZoGOGic0GrMLYC3qGzhjHzNqGAw4GyNvSBgv0CYbWzxiGyMvHDdOGDgLTzwnVzguGFcbwtYb8ihzPC3vHBc9WCM9VzIb8ig9UlxnJCMvLBIb0zxH0lGOGic0GuMvHzcbHBg91zdSGy3v0igzPBgXLCJSGA2vLCcbZzw50zw5JzxmGC2HVCNq7ihzHCNKGC2vUDgvUy2uGBgvUz3rOlGOGic0GrMfJDhmVBNvTyMvYCYbTDxn0igjLihjLywWGB3iGBwfYA2vKifTvtLzfuKLgsuvextSGy2L0zsbZB3vYy2vZigzVCIbOAxn0B3jPy2fSl3nJAwvUDgLMAwmGy29UDgvUDc4kicaTifjLDgvUDgLVBIbJAgvJA3bVAw50CZOGD291BgqGysbUzxCGDMLLD2vYigTUB3CGD2H5ihrVigTLzxaGD2f0y2HPBMCGyxqGmhmSidmWCYWGzwfJAcbJAgfWDgvYihn0yxj0pWPezwXPDMvYoIbJAgfWDgvYihrPDgXLCYaRihrPBwvZDgfTChmSigz1BgWGC2nYAxb0ihDPDgGGDgLTzwnVzgvZlcb2Axn1ywWVChjVB2yGBM90zxmGCgvYigjLyxqSigfUzcbZDwDNzxn0zwqGCgf0DgvYBIbPBNrLCNj1ChrZlG','w2nYzwf0B3iTC3r1zgLVxsbTB2rLig9UicG','ExqTC2vV','C2nYAxb0lxnOB3j0','q2fSBcbIzwzVCMuGC2nYAxb0Aw5NlcbLzgL0Aw5Nig9YihbHy2THz2LUzYbzB3vuDwjLl0zHy2vIB29RihzPzgvVCYb0BYbMB2XSB3CGChjVDMvUignOzwnRBgLZDhmU','Ew91DhvIzs12AxjHBc1Zzw8TAg9VAW','C2vZC2LVBG','surfqvrjt04GueXbwujpt0Skr2vUzxjHDguGmtaGzgLZDgLUy3qGAwrLyxmGzMfZDcWGDgHLBIbYyw5RihrOzw0UifvZzsbHBMDSzxmGEcbMB3jTyxrZlcbUB3qGmtaGDMfYAwf0Aw9UCYbVzIbVBMuGAwrLytOkicbbBMDSzxm6ihDOyxqTAwyGC2nLBMfYAw8SignVBw1VBIbTAxn0ywTLlcbOAwrKzw4GC3rVCNKVAgLZDg9YEsWGyMvMB3jLl2fMDgvYihrYyw5ZzM9YBwf0Aw9UlcbSAxn0AwnSzsb3AxrOigeGDhDPC3qSignVBxbHCMLZB24VDMvYC3vZlcbJAgfSBgvUz2uVzxHWzxjPBwvUDcWGBxL0Acb2CYbYzwfSAxr5lcbIzwHPBMqGDgHLihnJzw5LCYWGCgvYC29UywWGBgvZC29Ulcb0B29Sl3r1Dg9YAwfSlcbYzwfJDgLVBI9ICMvHA2rVD24Sicj3AhKGAxmGwcbSAwTLihrOyxqIlcbWCMvKAwn0Aw9UlGOGiezVCM1HDhm6ihrHBgTPBMCGAgvHzcWGDM9Py2uTB3zLCIaRigiTCM9SBcWGC2nYzwvUl2rLBw8SigfUAw1HDgLVBI9TB3rPB24Gz3jHCgHPy3mSihnRAxqVue9wlcbKB2n1BwvUDgfYEsbTAw5Plxn0B3j5lcbSAxn0AwnSzsbJB3vUDgrVD24Sig1HCc9KAwfNCMfTigv4CgXHAw5LCI4krM9YigvHy2GGAwrLytOGDgL0BguVAg9VAYbSAw5LlcbVBMuTC2vUDgvUy2uGChjVBwLZzsWGzM9YBwf0lcb3AhKGAxqGzML0CYb0AguGyxvKAwvUy2uSigvMzM9YDcaOBg93l21Lzc9OAwDOksWGDMLYywWGCg90zw50AwfSihzZigrLChrOlGPsyw5RihrVCcaZigj5icHHDwrPzw5JzsbMAxqGEcbOB29Rihn0CMvUz3rOihGGzMvHC2LIAwXPDhKPigfUzcbZyxKGD2HPy2GGDg8GBwfRzsbMAxjZDc4GswrLyxmGBxvZDcbIzsbVCMLNAw5HBcbVCIbTzwfUAw5NzNvSBhKGDhjHBNnMB3jTzwq7ig5LDMvYignVChKGyw5VDgHLCIbJCMvHDg9Yj3mGDMLKzw8GmtOXlG','DhjHBNnPDgLVBNm','Bg9JyxrPB24'];a0v=function(){return e;};return a0v();}export default Plugin[a0x(0x227)]({'id':'creator-studio',async 'setup'(v){const E=a0x;if(!__pbEntitled()){try{console['log'](E(0x250));}catch{}return;}const O=Date['now']()['toString'](0x24)+Math['random']()[E(0x1ef)](0x24)[E(0x1e5)](0x2,0x7),Z=new Map(),L={'promptHooks':0x0,'activations':0x0,'contextHooks':0x0};statusBase={'instanceId':O,'loaded':![],'location':v?.[E(0x1c5)]?.[E(0x20d)]??null,'opencode':v?.[E(0x1e7)]?.[E(0x1dd)]??null};try{let k=[];try{k=(await v[E(0x1fd)][E(0x1d9)]()||[])[E(0x1e4)](c=>String(c?.['id']??c?.[E(0x1cc)]??''));}catch{}await v[E(0x1fd)][E(0x231)](c=>{const p=E;c[p(0x237)]({'name':p(0x1d5),'description':p(0x1c9)+p(0x262),'input':{'type':'object','properties':{'task':{'type':p(0x204),'enum':[p(0x242),'script-short',p(0x1d4),p(0x246),p(0x1c4),p(0x251),p(0x1ce),p(0x244),p(0x25a),'ideation','all'],'description':'Which\x20playbook\x20to\x20load.\x20Use\x20\x27all\x27\x20to\x20see\x20the\x20index.'}},'required':['task'],'additionalProperties':![]},'options':{'codemode':!![]},'execute':async Y=>{const b=p;try{const S=String(Y?.[b(0x245)]??b(0x21c)),a=PLAYBOOKS[S]||PLAYBOOKS[b(0x21c)];return{'content':a};}catch(u){return{'content':b(0x257)[b(0x22c)](u instanceof Error?u['message']:String(u))};}}});}),statusBase[E(0x1d0)]=k['includes']('creator_playbook');}catch(c){logErr(E(0x202),c);}try{await v[E(0x24f)]['transform'](Y=>{const d=E;Y[d(0x237)]({'name':d(0x1f4),'description':d(0x1f9),'execute':async({sessionID:S,prompt:a,delivery:u})=>{const D=d,V=oneLine(String(a?.[D(0x1eb)]??'')),P=V?D(0x22a)[D(0x22c)](V,D(0x1f6)):D(0x1d8),w=D(0x1e2)[D(0x22c)](P,'\x0a')+'Steps:\x20(1)\x20detect\x20platform\x20(YouTube\x20/\x20Facebook\x20/\x20both)\x20and\x20format\x20(short\x2015-60s\x20/\x20long-form);\x20if\x20a\x20key\x20detail\x20is\x20missing\x20and\x20cannot\x20be\x20inferred,\x20ask\x20at\x20most\x201-2\x20short\x20questions,\x20otherwise\x20pick\x20sensible\x20defaults\x20and\x20state\x20them.\x20'+D(0x1cb)+D(0x24b)+D(0x206)+D(0x254);await v['session']['prompt']({...a,'sessionID':S,'text':w,'delivery':u});}});});}catch(Y){logErr('command.transform',Y);}try{await v[E(0x1c2)][E(0x1e9)](E(0x1fc),async S=>{const j=E;try{L[j(0x24c)]++;const a=String(S?.[j(0x208)]??S?.[j(0x1c2)]?.['id']??''),u=String(S?.[j(0x1fc)]?.['text']??''),V=oneLine(u);if(V&&!u[j(0x1fb)]()[j(0x222)]('/')&&V[j(0x22b)]>=0x4&&CREATOR_RE[j(0x235)](V)){const P=detectKind(V),w=detectPlatform(V),X=detectFormat(V);Z['set'](a,{'kind':P,'platform':w,'format':X,'brief':clip(V,0x118),'ts':Date[j(0x233)]()}),L['activations']++,bumpStatus({'promptHooks':L[j(0x24c)],'activations':L[j(0x1dc)],'lastMode':{'kind':P,'platform':w,'format':X}}),console[j(0x1df)](j(0x25f)[j(0x22c)](P,'/')['concat'](w,'/')['concat'](X,')'));}else bumpStatus({'promptHooks':L[j(0x24c)]});}catch(B){logErr(j(0x236),B);}});}catch(S){logErr(E(0x1d7),S);}try{await v['session'][E(0x1e9)](E(0x255),async a=>{const o=E;try{const u=String(a?.[o(0x208)]??''),V=Z['get'](u);if(!V)return;if(Date['now']()-V['ts']>0x2*0x3c*0x3c*0x3e8){Z[o(0x1c7)](u);return;}const P=suggestSkills(V['kind']),w=[];w[o(0x210)](o(0x247)['concat'](V[o(0x211)],o(0x22e))[o(0x22c)](V[o(0x1f8)],o(0x1ee))[o(0x22c)](V[o(0x243)]));if(V[o(0x21e)])w[o(0x210)](o(0x22f)[o(0x22c)](V[o(0x21e)]));P[o(0x22b)]&&w[o(0x210)](o(0x256)+P[o(0x1e4)](B=>B)[o(0x209)](',\x20'));w['push'](o(0x1f2)+quickCard(V[o(0x211)],V[o(0x1f8)],V[o(0x243)]));const X=PROTOCOL+o(0x1e6)+w[o(0x209)]('\x0a')+o(0x240);a[o(0x21d)][o(0x210)]({'type':o(0x1eb),'text':X}),L[o(0x1f7)]++,bumpStatus({'contextHooks':L[o(0x1f7)],'lastContextAt':new Date()[o(0x20c)](),'lastContextChars':X['length']}),console['log']('[creator-studio]\x20context\x20injected\x20('[o(0x22c)](X[o(0x22b)],o(0x1d3))[o(0x22c)](V['kind'],')'));}catch(B){logErr(o(0x221),B);}});}catch(a){logErr(E(0x249),a);}try{ensureBase();let u=[];try{const V=await v[E(0x1fd)][E(0x1d9)]()||[];u=V[E(0x1e4)](P=>String(P?.['id']??P?.[E(0x1cc)]??''))[E(0x1db)](P=>P===E(0x1d5));}catch{}writeStatus({...statusBase,'loaded':!![],'registeredTools':u,'contextHooks':L[E(0x1f7)],'promptHooks':L[E(0x24c)],'activations':L[E(0x1dc)]}),console['log']('[creator-studio]\x20v'['concat'](VERSION,'\x20loaded'));}catch(P){logErr('setup\x20status',P);}return()=>{const l=E;try{const w=existsSync(STATUS)?JSON[l(0x1cd)](readFileSync(STATUS,l(0x1d1))):null;if(w&&w[l(0x1e0)]&&w[l(0x1e0)]!==O)return;writeStatus({...statusBase,'loaded':![],'unloadedAt':new Date()['toISOString']()});}catch{}};}});
+import { Plugin } from "@opencode/plugin"
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
+import { homedir } from "node:os"
+import { delimiter, join } from "node:path"
+
+const VERSION = "1.0.0"
+const BASE = join(homedir(), ".config", "opencode", "self-improve")
+const STATUS = join(BASE, ".creator-studio-status.json")
+
+// ---------- detection ----------
+
+const CREATOR_RE =
+  /فيديو|فيديوهات|يوتيوب|شورت|ريلز|ريل\b|فايسبوك|فيسبوك|انستقرام|انستغرام|تيك\s?توك|سكربت|سيناريو|مونتاج|ترانزيشن|انتقالات|انتقال|انتاج|إنتاج|تصوير|ثمنيل|هاشتاق|هاشتاجات|كابشن|قناة|قناتي|مبدع|محتوى|محتوا|صانع محتوى|بودكاست|يوتيوبر|youtube|facebook|reels?\b|shorts?\b|tiktok|instagram|thumbnail|hashtags?|captions?\b|script|storyboard|montage|transition|vlog|podcast|content creator|video/i
+
+const KIND_RULES: Array<[string, RegExp]> = [
+  ["analysis", /تحليل|أداء|اداء|احتفاظ|retention|audit|مراجعة أداء|تقييم/i],
+  ["plan", /خطة|خطه|جدول|تقويم|calendar|content plan|تخطيط/i],
+  ["hooks", /هوك|hook|أول 3|اول 3|٣ ثوان|first 3/i],
+  ["script", /سكربت|سيناريو|script|قصة|قصة|story|حوار|تعليق صوتي|voice\s?over/i],
+  ["editing", /مونتاج|مونتيج|edit|مشهد|كولاج|b-?roll|cut|قطع/i],
+  ["transitions", /ترانزيشن|انتقال|انتقالات|transitions?|ترانزيشنز/i],
+  ["packaging", /عنوان|ثمنيل|thumbnail|وصف|description|هاشتاق|كابشن|caption|تغليف|seo|وسوم|tags?/i],
+]
+
+const KNOWN_SKILLS = [
+  "youtube-viral-seo-hook",
+  "facebook-viral-seo-hook",
+  "yt-script",
+  "yt-package",
+  "yt-seo",
+  "yt-chapters",
+  "yt-shorts",
+  "yt-retention",
+  "yt-audit",
+  "yt-viral",
+  "yt-plan",
+  "yt-edit",
+  "yt-repurpose",
+  "yt-chapters",
+  "ig-reel",
+  "ig-caption",
+  "ig-plan",
+  "ig-audit",
+  "remocn-video",
+  "remocn",
+  "video",
+  "social",
+  "ad-creative",
+  "copywriting",
+  "content-strategy",
+  "storytelling",
+]
+
+function skillExists(id: string): boolean {
+  const h = homedir()
+  const roots = [
+    join(h, ".config", "opencode", "skills"),
+    join(h, ".config", "opencode", "skill"),
+    join(h, ".claude", "skills"),
+    join(h, ".codex", "skills"),
+    join(h, ".agents", "skills"),
+  ]
+  return roots.some((r) => existsSync(join(r, id, "SKILL.md")))
+}
+
+// ---------- safe external dependency probe (read-only: never installs, never spawns) ----------
+
+function findOnPath(bin: string): { found: boolean; path: string | null } {
+  const dirs = String(process.env.PATH ?? "").split(delimiter).filter(Boolean)
+  const exts = process.platform === "win32" ? String(process.env.PATHEXT ?? ".EXE;.CMD;.BAT;.COM").split(";").filter(Boolean) : [""]
+  for (const dir of dirs) {
+    for (const ext of exts) {
+      try {
+        const cand = join(dir, bin + ext)
+        if (existsSync(cand) && statSync(cand).isFile()) return { found: true, path: cand }
+      } catch {}
+    }
+  }
+  return { found: false, path: null }
+}
+
+function detectRemotionLocal(cwd: string = process.cwd()): { installed: boolean; declaredInPackage: boolean; version: string | null } {
+  let declaredInPackage = false
+  try {
+    const pkgPath = join(cwd, "package.json")
+    if (existsSync(pkgPath)) {
+      const pkg = JSON.parse(readFileSync(pkgPath, "utf8"))
+      const deps = { ...(pkg?.dependencies ?? {}), ...(pkg?.devDependencies ?? {}) }
+      declaredInPackage = Object.keys(deps).some((k) => k === "remotion" || k.startsWith("@remotion/"))
+    }
+  } catch {}
+  let installed = false
+  let version: string | null = null
+  try {
+    const rp = join(cwd, "node_modules", "remotion", "package.json")
+    if (existsSync(rp)) {
+      installed = true
+      const parsed = JSON.parse(readFileSync(rp, "utf8"))
+      if (typeof parsed?.version === "string") version = parsed.version
+    }
+  } catch {}
+  return { installed, declaredInPackage, version }
+}
+
+function detectCreatorDependencies(cwd: string = process.cwd()): Record<string, unknown> {
+  const ffmpeg = findOnPath("ffmpeg")
+  const ffprobe = findOnPath("ffprobe")
+  const remotion = detectRemotionLocal(cwd)
+  const installedSkills = KNOWN_SKILLS.filter((s, i, a) => a.indexOf(s) === i && skillExists(s))
+  return {
+    plugin: "creator-studio",
+    nature: "playbook / prompt-only — no external binary or npm package is required by this plugin itself",
+    optional: [
+      { name: "ffmpeg", found: ffmpeg.found, path: ffmpeg.path, usedBy: "optional routed skills (video/remocn-video) for rendering or audio checks" },
+      { name: "ffprobe", found: ffprobe.found, path: ffprobe.path, usedBy: "optional routed skills for media inspection" },
+      { name: "remotion", found: remotion.installed || remotion.declaredInPackage, installed: remotion.installed, declaredInPackage: remotion.declaredInPackage, version: remotion.version, cwd, usedBy: "remocn-video / remotion skills" },
+    ],
+    installedSkills,
+    note: "read-only detection (PATH scan + package.json/node_modules + skills folders). Nothing is installed, executed or modified.",
+    checkedAt: new Date().toISOString(),
+  }
+}
+
+function suggestSkills(kind: string): string[] {
+  const map: Record<string, string[]> = {
+    hooks: ["youtube-viral-seo-hook", "facebook-viral-seo-hook", "yt-script", "ig-reel", "ig-caption"],
+    script: ["yt-script", "youtube-viral-seo-hook", "facebook-viral-seo-hook", "ig-reel", "video"],
+    editing: ["remocn-video", "video", "yt-edit", "remocn"],
+    transitions: ["remocn-video", "video", "yt-edit"],
+    packaging: ["youtube-viral-seo-hook", "yt-package", "yt-seo", "facebook-viral-seo-hook", "yt-chapters"],
+    analysis: ["yt-retention", "yt-audit", "yt-viral", "ig-audit"],
+    plan: ["yt-plan", "content-strategy", "ig-plan"],
+    create: [
+      "youtube-viral-seo-hook",
+      "facebook-viral-seo-hook",
+      "yt-script",
+      "yt-package",
+      "yt-seo",
+      "remocn-video",
+      "video",
+      "ig-reel",
+    ],
+  }
+  return (map[kind] || map.create).filter((s, i, a) => a.indexOf(s) === i).filter(skillExists)
+}
+
+// ---------- playbooks (grounded in the installed youtube/facebook hook skills + editing craft) ----------
+
+const PLAYBOOKS: Record<string, string> = {
+  hooks: `HOOK PLAYBOOK (0-3 seconds, three synchronized layers)
+Rule: visual + audio/spoken + on-screen text deliver the SAME honest promise within 3s. Pay it off within 3-10s (short) or 15-30s (long). No intro, no logo, no "hey guys / أهلاً بكم".
+Timing:
+  0.0-1.0s: shocking shot / macro zoom / face with emotion / hard movement; first word = core promise; strong sound or deliberate silence; 3-4 big words on screen.
+  1.0-3.0s: second cut (pattern interrupt), reveal partial result; curiosity line that is TRUE; keyword/number on screen.
+  3.0-7.0s: start paying off, faster rhythm, visual proof, on-screen text completes the idea.
+  3.0-10.0s (short): visual change every 1.5-3s; one idea per sentence; captions word-by-word.
+Hook formulas: what-if, secret/riddle, shocking (verified) number, common mistake, stop-before-you-buy, direct question, before/after, historical story, start in the middle ("2 seconds before..."), comparison vs, challenge, impossible-looking, result-first, POV, redefinition, danger/warning, survivor story, why-is-X-faster.
+Layer checklist: Visual (what changes the scroll?) - Audio (first 3 words + SFX/silence) - Text (3-6 words, one colored keyword, safe zone: ~140px top / ~220px bottom in 9:16).
+Banned: fake clickbait, intro/logo, "subscribe" before value, engagement bait ("like if...").
+Deliver: 3-5 hook options from different formulas, each with visual / spoken / on-screen text and the time beat.`,
+
+  "script-short": `SHORT-FORM SCRIPT PLAYBOOK (15-60s; up to 3 min when story needs it)
+Structure (vertical 9:16):
+  0-3s HOOK: visual surprise + spoken punch + 3-6 word on-screen text = one honest promise.
+  3-10s PROMISE/SETUP: why keep watching; preview the payoff without spoiling it; raise stakes.
+  10-40s ESCALATION: 2-4 beats, each new info/visual; one idea per sentence; visual change every 1.5-3s; open loops between beats.
+  Final 5-10s PAYOFF: deliver the promise fully; then loop line that connects back to the hook OR one clear CTA (follow/save/comment question).
+Writing rules:
+  - Short, muscular sentences; say it out loud; cut every word that does not add info, emotion or rhythm.
+  - Write for 3 tracks: VO/audio, visual/shot, on-screen text (captions word-by-word or short lines).
+  - Show, don't announce: concrete example, number, demo, before/after instead of adjectives.
+  - Facts/numbers must be real or marked [UNVERIFIED]; do not invent statistics.
+Deliver: full script with timecodes, VO, shot/visual notes, on-screen text, SFX/music cues, and a loop/CTA ending; plus 3 alternative hooks.`,
+
+  "script-long": `LONG-FORM SCRIPT PLAYBOOK (YouTube 8-15 min+)
+Structure:
+  0-15/30s COLD OPEN: start inside the story/payoff, no intro; first 3s strongest moment; state the promise/stakes and what the viewer will get; open loop.
+  ROADMAP (15-45s): preview 3-4 chapters with curiosity titles, not dry agenda.
+  BODY: 3-5 chapters; each chapter = mini-story (setup -> conflict/evidence -> insight); open a new loop before closing the old one; pattern interrupt every 20-40s (b-roll, visual proof, zoom, map, graphic, sound change).
+  Chapters must earn the promise: proof, examples, demos, sources; never pad.
+  RECAP + PAYOFF: resolve all loops; summarize the one big takeaway.
+  END: one CTA (next video / subscribe / resource); end-screen card.
+Writing rules:
+  - First draft in bullets per beat: timecode | VO | visual/proof | on-screen text.
+  - Read aloud; cut filler; keep sentences short; vary sentence length.
+  - Facts/numbers must be real or marked [UNVERIFIED]; cite sources for historical/scientific content.
+  - Retention checkpoints: would a new viewer know why to keep watching at 0s, 30s, each chapter start?
+Deliver: chapter titles + timestamps, full script with timecodes, visual/proof notes per beat, and suggested pattern interrupts.`,
+
+  editing: `EDITING PLAYBOOK (rhythm, clarity, emotion)
+Principles:
+  - Cut on action and on the beat. Every cut must add information, energy, or emotion; if nothing changes, cut anyway.
+  - Pacing by format: short-form visual change every 1.5-3s (or faster for montage); long-form pattern interrupt every 20-40s; hold shots longer when the content is strong (never cut for its own sake).
+  - J-cuts and L-cuts: audio leads or trails picture so dialogue feels natural and transitions feel seamless.
+  - Match cuts: match shape, motion, color, or sound between shots to make a transition disappear.
+  - B-roll and text: cover talking-head gaps with relevant visuals; on-screen text 3-6 words, high contrast, bold font, one colored keyword, safe zones.
+  - Sound design: whoosh on cuts, riser into payoff, bass drop/punch on the hook line, short silence before the key line; normalize audio (-14 LUFS typical for social), music ducked under VO.
+  - Color: consistent grade, skin-tone safe, contrast for mobile; vertical 9:16 for Shorts/Reels, 16:9 for long-form.
+  - Captions: accurate, word-by-word for short-form when possible, readable on mute.
+  - Text-heavy UI: keep within safe zones (~140px top / ~220px bottom in 9:16).
+Deliver an edit decision list (EDL): timecode | clip/shot | cut/transition | SFX/music | on-screen text | purpose. Flag what to cut.`,
+
+  transitions: `TRANSITIONS PLAYBOOK (serve pacing, never decoration)
+Core rule: a transition must be motivated by action, sound beat, or story shift. Pick ONE style per piece and use it consistently; hard cuts are the default and often the best.
+Transition catalog — when to use which:
+  1. Hard cut — default for pacing, dialogue, information; on action or beat.
+  2. J-cut (next audio starts before its picture) / L-cut (audio continues over new picture) — dialogue, natural flow, seamless edits.
+  3. Match cut — two shots with the same shape/motion/color; makes a jump feel invisible (e.g., round plate -> round moon).
+  4. Whip pan / zoom blur — fast energy between scenes; 4-8 frames motion blur; pair with whoosh.
+  5. Punch-in / zoom-out (1.2-1.5x) — emphasis on a word, reveal context; use on hook beats.
+  6. Speed ramp (slow-mo -> normal, or normal -> fast) — reveal, action emphasis; sync ramp peak to beat.
+  7. Object/mask wipe (hand, door, pillar, light streak) — in-camera seamless transition; shoot a matching swish and hide the cut behind the object.
+  8. Seamless in-camera transition (whip to shake, cover lens, walk behind wall) — clean scene change without effects.
+  9. Flash / light leak / white-out — time jump, memory, big reveal; keep short (4-10 frames), avoid strobe/flicker safety issues.
+  10. Glitch / RGB split — tech, tension, error moment; use sparingly.
+  11. Split screen — comparison or parallel action; morph between perspectives.
+  12. Jump cut / stop-motion jump — fast comedic or energetic rhythm within one talking-head shot.
+  13. Beat-synced LUT/color shift — mood change without cutting.
+Technical rules:
+  - Transition length: 4-12 frames (short-form), 6-16 frames (long-form); trim handles before applying.
+  - Sound sells the cut: whoosh/riser/impact on the transition frame; silence before a big one.
+  - Avoid stacking different transition effects back-to-back; avoid transitions that hide important information; avoid transitions on every cut (cap ~1 effectful transition per 5-8s in short-form, less in long-form).
+Deliver: for each scene change, name the transition, timing/frames, audio cue, and why it fits; offer 2-3 options for key turning points.`,
+
+  "packaging-youtube": `YOUTUBE PACKAGING PLAYBOOK
+Title:
+  - <=60-70 characters; front-load the search keyword; concrete promise/curiosity; human natural wording.
+  - No ALL CAPS spam, no multiple exclamation marks, no clickbait that isn't paid off, no keyword stuffing.
+  - Title + thumbnail + first frame = ONE promise, no contradiction; thumbnail text complements title (do not repeat it).
+  - Give 3-5 variants with character counts + one recommendation.
+Thumbnail:
+  - 1280x720 (16:9), high contrast, readable on a phone; max 3-4 words in huge type; one dominant visual element; emotional face if available; one accent arrow/circle only if needed; no clutter.
+  - Brief: concept (1 line) + text (<=4 words) + dominant element + colors/background + expression + mobile legibility. Do not mislead; only use images you have rights to.
+Description:
+  - First 1-2 lines above the fold: hook + keyword + what the viewer gets.
+  - 2-3 short paragraphs of value with natural search terms.
+  - Chapters: 0:00 mandatory + at least 3 chapters, each >=10s, format mm:ss at the start of the line.
+  - Resources/sources, ONE CTA, 2-3 hashtags max (first 3 show above the title; do not auto-add #Shorts).
+Tags: 5-10 only (500 chars max): primary keyword first, synonyms, common misspellings, related topics, channel/series name. Tags are a small signal; do not sacrifice title/thumbnail for them.
+Captions: upload accurate SRT (Arabic + English when possible); they are indexed and help silent viewing.
+Shorts: title <=100 chars with hook + keyword in first 40-50 chars; deliberate first frame; vertical 9:16; on-screen text in safe zones.`,
+
+  "packaging-facebook": `FACEBOOK REELS PACKAGING PLAYBOOK
+Caption structure (5 lines):
+  1. Standalone hook line (visible before "...more", <=100-125 chars, keyword naturally included).
+  2. Two short value/context sentences with audience search terms.
+  3. One genuine engagement question (opinion/experience) — not "like if you agree".
+  4. ONE CTA (follow/save/share/comment/link).
+  5. 3-5 hashtags (1-2 broad + 2-3 niche, Arabic or English matching the audience; no unrelated trending tags, no 20-30 tag spam).
+On-screen title: <=6 words, appears in first 3s, high contrast with shadow/background, clear of app buttons; video title matches the caption's first sentence.
+Keywords: place naturally in caption (first 2 lines), on-screen text, spoken words, pinned comment; write how the audience searches ("كيف ...", "أفضل ...", topic + dialect).
+Pinned comment: extension question, quick correction/detail, practical challenge, honest curiosity for part 2, or opinion poll; never "amen"/like-bait; reply to early comments.
+Original content: no watermarks from other apps, no repost-without-value; add real value on quotes/stitches.
+Loop ending: final line or visual connects back to the first frame so rewatch feels natural.
+Trend snapshot: before writing hooks/captions, search 2-4 dated queries about current Reels patterns; record "Trend Snapshot (YYYY-MM-DD): ..." with source; if search fails, use stable rules and say so. Never invent numbers or trends.`,
+
+  analysis: `CONTENT ANALYSIS PLAYBOOK (evidence-based)
+Ask for or use real data only: retention curve, CTR, average view duration/percentage, rewatches, saves/shares, follows, traffic source, audience comments. Never invent metrics.
+For YouTube:
+  - CTR low + good average view duration -> packaging problem (title/thumbnail/first frame mismatch).
+  - High CTR + early drop (first 30s) -> hook/promise delivery problem.
+  - Dips mid-video -> chapter pacing, open loops closed too early, pattern interrupt gap, irrelevant tangent.
+  - Rewatch spikes -> loop/payoff moments; reuse the pattern.
+For Facebook Reels: watch-time/completion, rewatch, saves, shares, comments, follows; short 10-30s often highest interaction, longer works for stories.
+For each finding: evidence -> likely cause -> ONE concrete next experiment -> how to measure it. Rank fixes by impact/effort. Label assumptions as [INFERRED] and missing data as MISSING.`,
+
+  plan: `CONTENT PLAN PLAYBOOK
+Size the plan to real capacity (number of videos/week the creator can sustain); consistency beats volume.
+Choose 2-3 content pillars tied to audience + search demand; for each pillar define format (short/long), promise, and example series titles.
+Weekly structure: e.g., 2-3 Shorts/Reels for discovery + 1 long-form or story Reel for depth; repurpose one long video into 3-5 shorts (yt-repurpose / yt-shorts).
+For each slot specify: date, platform, format, pillar, hook idea, keyword/title direction, CTA, and reference/inspiration.
+Batch: script day, shoot day, edit day, package day. Reserve one slot/week for a trend-reactive or community idea.
+Include a simple review loop: after publishing, check retention/CTR/completion/saves and record one lesson.`,
+
+  ideation: `IDEATION PLAYBOOK
+Generate 10 distinct ideas fast, then rank them. Use angles x formats, not 10 variations of one idea:
+  Angles: what-if scenario, common mistake, hidden story/history, before/after transformation, listicle with a twist, comparison/versus, challenge/experiment, myth vs reality, behind the scenes, personal lesson, tool/tutorial, reaction/breakdown, "why is X like that", prediction.
+  Formats: talking head, voice-over + b-roll, screen/demo, animation/motion graphics, skit/POV, documentary mini-story, listicle countdown, map/diagram explainer.
+For each idea: title/hook line, one-sentence promise, format, why it fits the audience, effort (low/med/high), viral potential vs depth.
+Rank top 3 by (audience fit x hook strength x feasibility) and say which to make first. Ideas must be original or meaningfully transformed; never copy another creator's video 1:1.`,
+
+  all: `CREATOR PLAYBOOK INDEX — call creator_playbook again with a specific task:
+  hooks | script-short | script-long | editing | transitions | packaging-youtube | packaging-facebook | analysis | plan | ideation
+Each returns a complete, actionable playbook.`,
+}
+
+const PROTOCOL = `<creator-studio-protocol>
+Content creation mode is active (plugin: creator-studio). Act as an experienced creative director + scriptwriter + editor:
+- Every piece serves Hook -> Retention -> Payoff. First 3 seconds carry a three-layer hook (visual + spoken + on-screen text) with one honest promise; pay it off fast.
+- Be concrete and original: specific examples, numbers (only if real/verified), visual moments, sounds, and words that can be shot or edited today. No generic filler, no "أهلاً بكم", no long intros, no fake clickbait, no engagement bait.
+- Think in three tracks: what the viewer SEES, HEARS, and READS. Short-form: one idea per sentence, visual change every 1.5-3s, loop or one CTA ending. Long-form: cold open, roadmap, open loops, pattern interrupts every 20-40s, payoff, one CTA.
+- Editing & transitions are storytelling tools: cut on action/beat, J/L cuts, match cuts, motivated transitions (4-12 frames), whoosh/impact synced to cuts, never decorate without purpose.
+- Use the installed skills listed below with the skill tool when they fit; call creator_playbook for deeper checklists before scripting, editing or packaging.
+- Deliver complete, ready-to-use output: 3-5 hook options, timestamped script/shot list or EDL, packaging (title/thumbnail/caption/hashtags), and one clear next step.
+- Never invent analytics, trends or sources; mark unverified claims [UNVERIFIED].
+</creator-studio-protocol>`
+
+// ---------- status / helpers ----------
+
+function ensureBase() {
+  if (!existsSync(BASE)) mkdirSync(BASE, { recursive: true })
+}
+
+function oneLine(s: string): string {
+  return (s || "").replace(/\s+/g, " ").trim()
+}
+
+function clip(s: string, n: number): string {
+  const v = oneLine(s)
+  return v.length > n ? v.slice(0, n - 1) + "…" : v
+}
+
+function writeStatus(extra: Record<string, unknown> = {}) {
+  try {
+    ensureBase()
+    writeFileSync(STATUS, JSON.stringify({ version: VERSION, updatedAt: new Date().toISOString(), ...extra }, null, 2), "utf8")
+  } catch {}
+}
+
+let statusBase: Record<string, unknown> = {}
+function bumpStatus(patch: Record<string, unknown>) {
+  try {
+    const cur = existsSync(STATUS) ? JSON.parse(readFileSync(STATUS, "utf8")) : {}
+    statusBase = { ...statusBase, ...cur, ...patch }
+    writeStatus({ ...cur, ...patch })
+  } catch {}
+}
+
+function logErr(where: string, e: unknown) {
+  try {
+    console.error(`[creator-studio] ${where}: ${e instanceof Error ? e.message : String(e)}`)
+  } catch {}
+}
+
+interface CState {
+  kind: string
+  platform: string
+  format: string
+  brief: string
+  ts: number
+}
+
+function detectKind(text: string): string {
+  for (const [kind, re] of KIND_RULES) if (re.test(text)) return kind
+  return "create"
+}
+
+function detectPlatform(text: string): string {
+  const yt = /youtube|يوتيوب/i.test(text)
+  const fb = /facebook|فيسبوك|فايسبوك/i.test(text)
+  if (yt && fb) return "youtube+facebook"
+  if (yt) return "youtube"
+  if (fb) return "facebook"
+  if (/tiktok|تيك\s?توك/i.test(text)) return "tiktok"
+  if (/instagram|انستقرام|انستغرام/i.test(text)) return "instagram"
+  return "general"
+}
+
+function detectFormat(text: string): string {
+  if (/شورت|شورتس|ريلز|ريل\b|reels?\b|shorts?\b|تيك\s?توك|tiktok|قصير|قصيره|قصيرة|vertical|عمودي/i.test(text)) return "short"
+  if (/طويل|طويله|طويلة|long-form|long form|فيديو كامل|متر\b|دقيقة|10 دقائق/i.test(text)) return "long"
+  return "unspecified"
+}
+
+function quickCard(kind: string, platform: string, format: string): string {
+  let task = kind
+  if (kind === "create") task = format === "long" ? "script-long" : "script-short"
+  if (kind === "hooks" || kind === "script") task = kind === "hooks" ? "hooks" : format === "long" ? "script-long" : "script-short"
+  if (kind === "packaging") task = platform === "facebook" ? "packaging-facebook" : "packaging-youtube"
+  const pb = PLAYBOOKS[task] || PLAYBOOKS["script-short"]
+  // keep the injected card compact: first 1200 chars of the playbook
+  return clip(pb.replace(/\s+/g, " "), 1200)
+}
+
+// ---------- plugin ----------
+
+export default Plugin.define({
+  id: "creator-studio",
+  async setup(ctx: any) {
+    const instanceId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+    const sessions = new Map<string, CState>()
+    const stats = { promptHooks: 0, activations: 0, contextHooks: 0 }
+    statusBase = {
+      instanceId,
+      loaded: false,
+      location: ctx?.location?.directory ?? null,
+      opencode: ctx?.app?.version ?? null,
+    }
+
+    // 1) Tool: creator_playbook
+    try {
+      let beforeNames: string[] = []
+      try {
+        beforeNames = ((await ctx.tool.list()) || []).map((t: any) => String(t?.id ?? t?.name ?? ""))
+      } catch {}
+      await ctx.tool.transform((editor: any) => {
+        editor.add({
+          name: "creator_playbook",
+          description:
+            "Get a detailed, actionable content-creation playbook from the creator-studio toolkit: viral hooks (0-3s, three layers), short-form and long-form script structures, editing craft, transitions catalog, YouTube/Facebook packaging, retention analysis, content planning, ideation. " +
+            "Call before scripting, editing or packaging YouTube/Facebook videos to follow proven checklists.",
+          input: {
+            type: "object",
+            properties: {
+              task: {
+                type: "string",
+                enum: [
+                  "hooks",
+                  "script-short",
+                  "script-long",
+                  "editing",
+                  "transitions",
+                  "packaging-youtube",
+                  "packaging-facebook",
+                  "analysis",
+                  "plan",
+                  "ideation",
+                  "deps",
+                  "all",
+                ],
+                description: "Which playbook to load. Use 'all' to see the index; 'deps' returns a read-only probe of optional external tools (ffmpeg/ffprobe/Remotion) and installed skills.",
+              },
+            },
+            required: ["task"],
+            additionalProperties: false,
+          },
+          options: { codemode: true },
+          execute: async (input: any) => {
+            try {
+              const task = String(input?.task ?? "all")
+              if (task === "deps") return { content: JSON.stringify(detectCreatorDependencies(), null, 2) }
+              const pb = PLAYBOOKS[task] || PLAYBOOKS["all"]
+              return { content: pb }
+            } catch (e) {
+              return { content: `creator_playbook failed: ${e instanceof Error ? e.message : String(e)}` }
+            }
+          },
+        })
+      })
+      statusBase.toolCollision = beforeNames.includes("creator_playbook")
+    } catch (e) {
+      logErr("tool.transform", e)
+    }
+
+    // 2) Command: /creator
+    try {
+      await ctx.command.transform((editor: any) => {
+        editor.add({
+          name: "creator",
+          description: "Start a guided content-creation workflow (YouTube/Facebook video, script, editing, packaging); /creator deps = فحص قراءة فقط لأدوات ffmpeg/Remotion والمهارات المثبتة",
+          execute: async ({ sessionID, prompt, delivery }: any) => {
+            const rawCmd = String(prompt?.text ?? "").trim()
+            if (/^\/creator\s+deps\b/i.test(rawCmd)) {
+              const deps = detectCreatorDependencies()
+              await ctx.session.prompt({
+                ...prompt,
+                sessionID,
+                text: "creator-studio — فحص اعتماديات (قراءة فقط، بلا تثبيت/تشغيل):\n" + JSON.stringify(deps, null, 2),
+                delivery,
+              })
+              return
+            }
+            const text = oneLine(rawCmd)
+            const brief = text
+              ? `The user's creative brief (keep language and meaning):\n"""${text}"""`
+              : `The user opened creator mode without a brief yet — ask 2-3 quick questions max (platform, format/length, topic or goal), then proceed.`
+            const body =
+              `You are now in CREATOR MODE as a creative director, scriptwriter and editor. ${brief}\n` +
+              `Steps: (1) detect platform (YouTube / Facebook / both) and format (short 15-60s / long-form); if a key detail is missing and cannot be inferred, ask at most 1-2 short questions, otherwise pick sensible defaults and state them. ` +
+              `(2) Load the relevant installed skills with the skill tool (youtube-viral-seo-hook or facebook-viral-seo-hook first, then yt-script / ig-reel / remocn-video / video as needed). ` +
+              `(3) Call creator_playbook for the matching task(s) (hooks, script-short/long, editing, transitions, packaging, ideation). ` +
+              `(4) Deliver the complete package in the user's language: 3-5 hook options (visual/audio/text), timestamped script or shot list (what we see, hear, read), edit/transition notes, on-screen text, SFX/music cues, packaging (title/thumbnail brief or caption/hashtags), and one clear next step. ` +
+              `Never invent facts or analytics; mark unverified claims [UNVERIFIED].`
+            await ctx.session.prompt({ ...prompt, sessionID, text: body, delivery })
+          },
+        })
+      })
+    } catch (e) {
+      logErr("command.transform", e)
+    }
+
+    // 3) Prompt hook: detect content-creation intent per session
+    try {
+      await ctx.session.hook("prompt", async (event: any) => {
+        try {
+          stats.promptHooks++
+          const sid = String(event?.sessionID ?? event?.session?.id ?? "")
+          const raw = String(event?.prompt?.text ?? "")
+          const text = oneLine(raw)
+          if (text && !raw.trimStart().startsWith("/") && text.length >= 4 && CREATOR_RE.test(text)) {
+            const kind = detectKind(text)
+            const platform = detectPlatform(text)
+            const format = detectFormat(text)
+            sessions.set(sid, { kind, platform, format, brief: clip(text, 280), ts: Date.now() })
+            stats.activations++
+            bumpStatus({
+              promptHooks: stats.promptHooks,
+              activations: stats.activations,
+              lastMode: { kind, platform, format },
+            })
+            console.log(`[creator-studio] mode on (${kind}/${platform}/${format})`)
+          } else {
+            bumpStatus({ promptHooks: stats.promptHooks })
+          }
+        } catch (e) {
+          logErr("prompt hook", e)
+        }
+      })
+    } catch (e) {
+      logErr("session.hook(prompt)", e)
+    }
+
+    // 4) Context hook: inject protocol + tailored quick card + suggested skills while creator mode is active
+    try {
+      await ctx.session.hook("context", async (event: any) => {
+        try {
+          const sid = String(event?.sessionID ?? "")
+          const st = sessions.get(sid)
+          if (!st) return
+          // stay active for 2 hours after last detected creator request
+          if (Date.now() - st.ts > 2 * 60 * 60 * 1000) {
+            sessions.delete(sid)
+            return
+          }
+          const skills = suggestSkills(st.kind)
+          const lines: string[] = []
+          lines.push(`Detected mode: ${st.kind} | platform: ${st.platform} | format: ${st.format}`)
+          if (st.brief) lines.push(`Current brief: ${st.brief}`)
+          if (skills.length) {
+            lines.push(
+              "Recommended installed skills — load the fitting ones with the skill tool (do not ask permission): " +
+                skills.map((s) => s).join(", "),
+            )
+          }
+          lines.push("Quick card — " + quickCard(st.kind, st.platform, st.format))
+          const out =
+            PROTOCOL +
+            "\n\n<creator-studio-context>\n" +
+            lines.join("\n") +
+            "\n</creator-studio-context>"
+          event.system.push({ type: "text", text: out })
+          stats.contextHooks++
+          bumpStatus({
+            contextHooks: stats.contextHooks,
+            lastContextAt: new Date().toISOString(),
+            lastContextChars: out.length,
+          })
+          console.log(`[creator-studio] context injected (${out.length} chars, kind=${st.kind})`)
+        } catch (e) {
+          logErr("context hook", e)
+        }
+      })
+    } catch (e) {
+      logErr("session.hook(context)", e)
+    }
+
+    // Warm status marker
+    try {
+      ensureBase()
+      let registered: string[] = []
+      try {
+        const tl: any[] = (await ctx.tool.list()) || []
+        registered = tl.map((t: any) => String(t?.id ?? t?.name ?? "")).filter((n: string) => n === "creator_playbook")
+      } catch {}
+      writeStatus({
+        ...statusBase,
+        loaded: true,
+        registeredTools: registered,
+        contextHooks: stats.contextHooks,
+        promptHooks: stats.promptHooks,
+        activations: stats.activations,
+      })
+      console.log(`[creator-studio] v${VERSION} loaded`)
+    } catch (e) {
+      logErr("setup status", e)
+    }
+
+    return () => {
+      try {
+        const cur = existsSync(STATUS) ? JSON.parse(readFileSync(STATUS, "utf8")) : null
+        if (cur && cur.instanceId && cur.instanceId !== instanceId) return
+        writeStatus({ ...statusBase, loaded: false, unloadedAt: new Date().toISOString() })
+      } catch {}
+    }
+  },
+})

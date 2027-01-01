@@ -1,19 +1,21 @@
 {
-  "version": "0.11.0-beta",
+  "version": "0.12.0-beta",
   "suite": "universal-agent-suite",
   "plugins": {
-    "self-evolve": true,
-    "veritas": true,
-    "selfhood": true,
-    "creator-studio": true,
-    "super-brainstorm": true,
-    "reward-system": true,
-    "blind-grader": true,
-    "focus-guard": true,
+    "plugin-router": true,
     "probact-guard": true,
+    "reward-system": true,
+    "veritas": true,
+    "self-evolve": true,
+    "focus-guard": true,
     "token-manager": true,
-    "smart-orchestrator": true,
+    "blind-grader": true,
+    "super-brainstorm": true,
     "skill-manager": true,
-    "video-maker": true
+    "creator-studio": true,
+    "video-maker": true,
+    "3d-studio": true,
+    "selfhood": true,
+    "smart-orchestrator": true
   }
 }

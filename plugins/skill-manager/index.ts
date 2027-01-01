@@ -1,1 +1,390 @@
-function a0Q(v,Q){v=v-0xd7;const J=a0v();let W=J[v];if(a0Q['WgdUSY']===undefined){var x=function(r){const U='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let s='',y='';for(let B=0x0,R,C,O=0x0;C=r['charAt'](O++);~C&&(R=B%0x4?R*0x40+C:C,B++%0x4)?s+=String['fromCharCode'](0xff&R>>(-0x2*B&0x6)):0x0){C=U['indexOf'](C);}for(let n=0x0,T=s['length'];n<T;n++){y+='%'+('00'+s['charCodeAt'](n)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(y);};a0Q['OfIaIP']=x,a0Q['luNPhm']={},a0Q['WgdUSY']=!![];}const p=J[0x0];a0Q['qbbBcs']!==p&&(a0Q['luNPhm']={},a0Q['qbbBcs']=p);const E=a0Q['luNPhm'][v];return E===undefined?(W=a0Q['OfIaIP'](W),a0Q['luNPhm'][v]=W):W=E,W;}const a0w=a0Q;(function(v,Q){const o=a0Q,J=v();while(!![]){try{const W=parseInt(o(0x15c))/0x1*(-parseInt(o(0x125))/0x2)+-parseInt(o(0xff))/0x3+parseInt(o(0xe9))/0x4+-parseInt(o(0x14d))/0x5*(parseInt(o(0x114))/0x6)+-parseInt(o(0x164))/0x7*(-parseInt(o(0x122))/0x8)+-parseInt(o(0xde))/0x9+parseInt(o(0x16b))/0xa*(parseInt(o(0x150))/0xb);if(W===Q)break;else J['push'](J['shift']());}catch(x){J['push'](J['shift']());}}}(a0v,0xd1a40));import{createPublicKey as a0J,verify as a0W}from'node:crypto';import{existsSync as a0x,readFileSync as a0p}from'node:fs';import{homedir as a0E}from'node:os';import{join as a0r}from'node:path';function a0v(){const I=['CgfYC2u','BwfW','u2TPBgWGtwfUywDLCIaOuhjVyMfJDcbczxrHktOG2yRzInI12yOG2kJyO9Mb2lBzHcdzHDMh2kFySDIPinMf2kVyQnIQ2kKG2yxzHIbtA2LSBcbgAw5KzxiGuMvNAxn0CNKG2yJyS9IS2yqG2kFzHnMf2yFyP9IX2kFyQIdyP9Me2yxyRDMe2yOG2ytzHDMh2yxyQs/yP9IZ2kRzGDIZ2kFySsdzHDI52lFzIDIminMf2lKG2kpyS9IO2kFyQcdyP9Me2kRyT9IN2kJzGI4G2ytzHnMc2lhyP9IH2kKG2yhzGTI3iokaLcdzHnINinMk2yBySTMr2yqG2yJzHnINinMk2yBzGDMr2laG2yJzHnINinMk2ypyQTIOinIJ2yOG2yxzH9IN2lhyQs4G2kxySnINinMe2yuG2yRzInIS2k8G2kRyT9IN2kJzGIdzG9IN2yhzJsdzITIX2kZyUsdzHDMc2kRySDITinMf2yFyP9IX2kKG2yByP9Mc2lxyQsdzHDI5inMc2kFyPTMf2kKG2kpzHDIN2yyG2yJzHTI1inMf2yJyP9Mb2ylyQsdyTDIX2yRyRDIPicHWCM9WB3nLlwjLzM9Yzs1KB3DUBg9HzcKU','zw5KC1DPDgG','Bg9JyxrPB24','Dg9VBa','2yxzInIS2yJyRW','2kFzGDIT2luG2kFzHnMf2lxyR9IXinMi2kFzHnIX2k7yTDIPinMi2kFzHnIJ2ldzInMg2kFyQIdyP9Me2kRzIIdyQTI32ytyQnMh2kCG2kFzHnMf2yFyP9IX2kNyMYdyS9IS2zhzHcdyQnI12yxyQsbZAgeYntyG2ytzHnMf2ytzGDIN2kOG2ylyQnMeinIN2ytyQTIR2kJzITIQlG','BMfTzq','C3rYAw5N','mZa4otq3oejZq2XTyW','ueiXlG','C2TPBgXdB3vUDa','2k3yP9Me2kKGu2TPBgWGtwfUywDLCIdIGjqG2yxzH9IN2lhyQsdzHDI52lhzInMb2kK6ia','2ytyR9Mj','zxjYB3i','D2L0Aa','AxneAxjLy3rVCNK','C2XPy2u','CMvJB21Tzw5K','BwvZC2fNzq','DxrMoa','y2HHCKnVzgvbDa','icHZy29Yzsa','C2vZC2LVBG','ChjVzhvJDa','DhjPBq','zMLSDgvY','DgHL','y2fWywjPBgL0Eq','w3nRAwXSlw1HBMfNzxjDihrVB2W6ia','nJe4vu9Jrfzr','AM9PBG','2ldzHnMd','C2TPBgXZ','CMvJCW','ChvZAa','BgLZDa','2ytyPYdzITMi2kZyRYdyQTI32kFyQnMcinMd2kFzGDMniokaLcdzHDMc2kRySDITicJzITIT2kRyP9ISinMf2yJyP9Mb2ylyQTMdinIN2ytyTDIX2yRyRDIPinMc2kJzHcdyO9MkinIQ2yBySTMk2yqPoG','inMf2yFyP9IX2kKG2yxyUDIX2yJzGDIPkq','2yxyS9IQ2yJyR9I52kFyQIbhAxriDwiG2kFzHnI52kFzHDIPinMe2yxzH9IN2lhyP9IQie9Wzw5dB2rLl0nSyxvKzsdzHDI52lhzInMb2kKG2kFzHnMf2lxyR9IX','C2vZC2LVBKLe','2lNzHnMj','CxvLCNK','2kFzGTIX2kmGu0TjteWUBwqG2ypyP9Mf2ytyQsdzGTIO2yqG2kpzIIdyQTIR2kJzITIQ2jSG2kRyRDMc2yiG2kpzHIbMCM9UDg1HDhrLCIdyTDIN2ytyRsaOBMfTzsaRigrLC2nYAxb0Aw9UksdzInIJ2yyG2kFzHnIN2lpzHsdzGDIX2yRyRYdzInI62yRySsdzHDMd2lhySsdzGDMkinIN2ytzGfjLz2LZDhj5lG','mZy3odmYBxrlvefp','ChjVCg9Zzq','C3rHDhvZpDIT2kFzHnIPinIN2ytyO9IV2kFyQsdzInIN2ytzGfjLz2LZDhj5imk3ihjLy29TBwvUzd3yO9Mb2lBzHcdyP9Me2yxzH9IN2lhyP9IQinIN2ytzHDIR2kJyQTIPimk3ihbYB3bVC2u92yxzGTIQ2lhyRsdzHDMh2kFySDIPinMg2kFzGTI12kKG2kxzHIdzHnMfinMk2yJyRnIVinIQ2lFyP9IO2yi','ohDoDKDnDW','2kJyUDIVinIN2ytyQTIR2kJzITIQinIN2ytzITIV2yJzIJOG2ltyUTMr2yqGDhjHAw5FC2TPBgXZlNb5inMi2k3yR9Mr2kSG2kFzHnIW2kFzG9IX2kNyJcdyQ9MfinIQ2k3zGTMcinMf2yyG2kFzHnIQ2k3zHDMk2yqG2kFzHnMb2lNzHnMkicHSB2fKzwq6Dhj1zsKU','lMnVBMzPzW','CM9VDhnty2fUBMvK','yw5K','DgvZDa','CMvJB21Tzw5Kzwq','2yFySnIN','2lRzITIXinMf2yJyRnMi2k8','2ytyPYdyQTMi2kZyRYdzHDMh2kFySDIPinMf2kVyQnIQ2kKG2yxyT9IN2kJzGTIPlG','u2TPBgWGtwfUywDLCIdIGjqG2yByQTIN2kByRcdyP9Me2kJyRDIRinI52yy6imkR','C3bRAq','Bwf0y2G','BM93','C2v0','l3nRAwXSCW','Aw5ZDgfUy2vjza','Aw50BW','2ylyQnMe','lsdyUDIO2kFySDIN2kOG2kJyRDIRinMf2ylyQTIX2k3yQtOG','zNjVBq','yxjL','yMfZzty0DxjS','ChjVBxb0','z2v0','C2nVCMu','C3rHCNrZv2L0Aa','Dg9mB3DLCKnHC2u','CMvHzc1VBMX5oIbUzxzLCIbKB3DUBg9HzhmSigv4zwn1DgvZlcbVCIb3CML0zxmGC2TPBgXZ','imk3inMb2yFySDIZifnRAwXSiezPBMrLCJOG','Dg9ju09tDhjPBMC','u2TPBgWGtwfUywDLCIdIGjqGl3nRAwXSCYa82yJyTDMbinIN2ytzHDMh2yxyQt4GknMk2yJyTDMkinIO2kpzHTIZ2kGG2yxzH9IN2lhyQsdzHDIR2kJyQTIP2jSG2yJyQnMe2kCG2yJyS9Mk2lCG2yRyUDIX2lyG2k3yP9Me2kKG2kFzHnMauMvNAxn0CNKP','CMvWBgfJzq','yw55','C2TPBgXFBwfUywDLCG','yxbWCM92ywXuzxH0','ChjVCg9ZywW','Aw5JBhvKzxm','zgvZy3jPChrPB24','WRSGka','nZyWnxPJC3b2va','ksdIGjqG','B3bLBMnVzgu','mZn6Axn5t3q','zM9Y','C3bSAxq','zgLYzwn0B3j5','Bwf0y2HLza','2ytzHnMf2yJyP9Mb2ylyQsdyP9Me2lxySDMk2k3yQsdyP9Md2kRyQdOGWQVyRDMf2zhzHnMh2kFcUYaOkYdyP9IZ2yuG2kFzHnMf2yFyP9IX2kKG2yJyP9Me2yxyTDIV2lePiokaLcdzHnMginMk2kRzHsdyO9MkinIQ2yBySTMk2yqG2ylyQnMeinMf2yJyP9Mb2ylyQTMd2iWG2yJzH9IW2kCG2kFzHnIJ2k/yP9IPinMe2kCG2kRzHTIY2zhzHcdzInMe2kCG2kRzHTMb2zhyScdyTnMk2kBzI9INinIO2yBzGDIZ2yFyPY4','lMnSyxvKzq','Dgv4DeHHC2G','ChjVCg9ZzwrnAxnZAw5N','2yxzHDMg2yJyUsdyQTI52k/zITMel9IT2ldzGsdyO9MkifnlsuXmlM1KinIJ2lxzHnMk2kKG4OcuinIN2ytyQTIR2kJzITIQinMk2ypzInMginMb2yOG2yxyRnMe2k8G2kZyR9Mk2k8G2yhzGTI3inIO2kFzHnMf2ypyP9MginIN2ytyTDIT2yRyRsaO2kFzHnIN2yhyQTIX2kFyTTMkih4VlMnVBMzPzY9VCgvUy29Kzs9ZA2LSBhmVpg5HBwu+lYKU','ueiXlMv5sNDJBtLRzfDomeLQB2LJseP2ww1gAMrdsxnjBu4XyZnsDMjxvNLjAM9PuwTwvvftmvfwvuPnu1vnAuXdsNbJm04XwLDrAu9PsxLnreKYtfrfEuXustnwreuZt2Pfme9QqxPmALeXtMXVAuXdsMXLsejWy21wEKLQB2LnAKf5tNKWEe1PmhLomvf4tNPVEe5eB3DnEtqWtLrAyuLPD2LIr2XQwLC1ELPvBgTjAM9Pww1wmfLtmhHLuZb5turjmKLUmc5iwMq3x1jesezImdfUrdrhBLyTCwLlluq4weHOAxP6tLHVBvq3mxDPwNLqx3PhtevIn1bVrhDtAZr6txDTmdDbrgLFrfDKrdK3z09cntL5uMLgBuLdDW','Dg9tDhjPBMC','mZi5otG2D1nOwgH6','Ew91CG','w3bYB2jHy3rDigXPy2vUC2uGCMvXDwLYzwqGB3iGyMv0ysbLEhbPCMvKiokaLcbWBhvNAw4GzgLZywjSzwqGkhnLzsaVChjVyMfJDcK','phnRAwXSlw1HBMfNzxi+inMf2yFyP9IX2kKG2yxyQ9IO2kRyQsdzHDMg2kFyS9IO2kKG2ytzH9IW2yCG2kFzHnMf2yFzHDIPoIa','ChjVyMfJDa','ywn0Aw9U','CMvHzc1VBMX5oIbUzxzLCIbKB3DUBg9HzhmSigv4zwn1DgvZlcbVCIb3CML0zxmGC2TPBgXZoYbWCM9WB3nLlwjLzM9Yzs1KB3DUBg9Hza','ChjVyMfJDc5SAwnLBNnL','mJe3tgrhwePg','C2TPBgWTB3jJAgvZDhjHDg9Y','DhjHBNnMB3jT','icdIGkiG','2kRyUDIW2zhySsdyQTI02lRzITMeifnRAwXSie1HBMfNzxi6ia','2yFySnMh','y29Uy2f0','mtaXmty2ntbgAfD3uhy','BgvUz3rO','Bg9N','zgvMAw5L','lNnRAwXSlw1HBMfNzxiTC3rHDhvZlMPZB24','zgvY','C3rYAw5NAwz5','2ytyR9Mk','mtq1otCZmJvovg1zs2m','zMLUza','C291CMnL','u0TjteWUBwq','AgfZ','C3rHDhvZ','C2vSzI1PBxbYB3zL','ks4G2k3zHDMr2ytzH9INinIO2kpyR9IN2kKGC2TPBgWG2kpzIcdyP9IZ2kpzHnMg2yOG2ylyQnMeinIJ2yOG2ltzITIHinII2k7ySs4G2kFzHnIQ2yhyP9I12yRzHdOGl3nRAwXSCW','2kpzHTIZ2kGG2kFzHnMf2yFyP9IX2kFyQIdyP9Me2yxyQ9IO2kRyQsaO2yxySDIQ2kJyQsK6','CMvHzc1VBMX5igrPC2nVDMvYEtSGBMv2zxiGzg93BMXVywrZl2v4zwn1DgvZl3DYAxrLCYbZA2LSBhmUifbYB3bVC2uTyMvMB3jLlwrVD25SB2fKihjLCxvPCMvZigv4CgXPy2L0ihvZzxiGyxbWCM92ywWU','2kxzHnMj','mJeWnJGWohz5z3zVuG','ueiX','ywrK','DMvYC2LVBG','C3LZDgvT','lsdzGTIN2kBzHDIPinIJ2yxyP9MginIN2ytzHDI12k/yStO','Dgv4Da','zM9YrwfJAa','C29YDa','Ag9VAW','CMvNAxn0CNK','zxHWAxjLCW'];a0v=function(){return I;};return a0v();}const __PB_PRODUCT=a0w(0x160),__PB_PUB='MCowBQYDK2VwAyEAg/7gwl4yrJGURqN8G7mOyDvbF2L7MK/0f1oN0UGf524=',__PB_BETA=a0w(0x15a),__PB_FILE=a0r(a0E(),a0w(0x127),a0w(0x14f),a0w(0x163));function __pbCheck(v){const l=a0w;try{const Q=String(v||'')['trim']()[l(0x152)]('.');if(Q[l(0xd7)]!==0x3||Q[0x0]!==l(0xea))return![];const J=JSON['parse'](Buffer[l(0x139)](Q[0x1],'base64url')[l(0x15b)](l(0x10a)));if(!J||J[l(0x10e)]!==__PB_PRODUCT)return![];if(J[l(0xf4)]&&Date[l(0x132)]()>Date['parse'](J[l(0xf4)]))return![];const W=a0J({'key':Buffer[l(0x139)](__PB_PUB,'base64'),'format':l(0xdb),'type':l(0x130)});return a0W(null,Buffer[l(0x139)](l(0x100)+Q[0x1],l(0x10a)),W,Buffer[l(0x139)](Q[0x2],l(0x13b)));}catch{return![];}}function __pbEntitled(){const Z=a0w;try{const v=String(process.env.PROBACT_LICENSE_KEY||'')[Z(0x10f)]();if(v)return __pbCheck(v);if(a0x(__PB_FILE)){const Q=a0p(__PB_FILE,'utf8')[Z(0x10f)]();if(Q)return __pbCheck(Q);}}catch{}return __pbCheck(__PB_BETA);}import{Plugin}from'@opencode/plugin';import{existsSync,mkdirSync,readdirSync,readFileSync,writeFileSync}from'node:fs';import{homedir}from'node:os';import{join}from'node:path';const VERSION='0.11.0-beta',BASE=join(homedir(),'.config','opencode',a0w(0xe4)),STATUS=join(BASE,a0w(0xda)),INDEX_FILE=join(homedir(),a0w(0x156),a0w(0x117),a0w(0x165),'SKILL_INDEX.md'),ROOTS=[join(homedir(),a0w(0x127),a0w(0x14f),'skills'),join(homedir(),a0w(0x156),a0w(0x117))],SUGGEST_THRESHOLD=0x2;function readStatus(){const t=a0w;try{return existsSync(STATUS)?JSON[t(0xf5)](readFileSync(STATUS,t(0x10a))):{};}catch{return{};}}function writeStatus(v){const m=a0w;try{if(!existsSync(BASE))mkdirSync(BASE,{'recursive':!![]});writeFileSync(STATUS,JSON[m(0xdc)]({...v,'version':VERSION,'updatedAt':new Date()[m(0x143)]()},null,0x2),m(0x10a));}catch{}}function bumpStatus(v){try{writeStatus({...readStatus(),...v});}catch{}}function cleanYamlValue(Q){const A=a0w;let J=String(Q||'')[A(0x10f)]();if(J[A(0x13f)]('\x22')&&J[A(0xf8)]('\x22')||J[A(0x13f)]('\x27')&&J[A(0xf8)]('\x27'))J=J[A(0x107)](0x1,-0x1);return J[A(0x10f)]();}function parseFrontmatter(v){const F=a0w;try{const Q=String(v||'')[F(0x131)](/^---\r?\n([\s\S]*?)\r?\n---/);if(!Q)return null;let J='',W='';for(const x of Q[0x1][F(0x152)](/\r?\n/)){const p=x[F(0x131)](/^name:\s*(.+)$/);if(p&&!J)J=cleanYamlValue(p[0x1]);const E=x[F(0x131)](/^description:\s*(.+)$/);if(E&&!W)W=cleanYamlValue(E[0x1]);}if(!J)return null;return{'name':J,'description':W};}catch{return null;}}const STOP=new Set([a0w(0x111),a0w(0x129),a0w(0x151),a0w(0x105),'this','that',a0w(0x139),a0w(0x136),a0w(0x15d),'you',a0w(0x13a),'can','all',a0w(0x146),'في','من',a0w(0xe8),a0w(0x11f),'أن','إن','ما','لا','هو','هي','مع','عن','بعد',a0w(0x137),a0w(0x103),a0w(0xdd),a0w(0x12c),a0w(0x169),a0w(0x116)]);function tokenizeQuery(v){const X=a0w,Q=[],J=new Set(),W=x=>{const h=a0Q;x['length']>=0x2&&!STOP[h(0xe2)](x)&&!J[h(0xe2)](x)&&(J[h(0xeb)](x),Q['push'](x));};for(const x of String(v||'')['toLowerCase']()[X(0x152)](/[^\p{L}\p{N}_-]+/u)){const p=x[X(0x10f)]();W(p);if(p[X(0x13f)]('ال')&&p['length']>0x4)W(p[X(0x107)](0x2));else{if(p[X(0x13f)]('ل')&&p[X(0xd7)]>0x3)W(p['slice'](0x1));}}return Q;}function scoreEntry(v,Q){const j=a0w,J=(v[j(0xfd)]||'')[j(0x140)](),W=(v[j(0x14b)]||'')['toLowerCase'](),x=[];let p=0x0;for(const E of Q){let r=0x0;if(J===E)r+=0x4;else{if(J['includes'](E))r+=0x3;}const U=J[j(0x152)](/[^a-z0-9]+/)['filter'](Boolean);if(U[j(0x14a)](E))r+=0x1;if(W[j(0x14a)](E))r+=0x2;r>0x0&&(p+=r,x[j(0x119)](E));}return{'score':p,'matched':x};}function recommend(v,Q,J=0x5){const M=a0w,W=tokenizeQuery(v),x=[];for(const p of Q){const E=scoreEntry(p,W);if(E[M(0x13e)]>0x0)x[M(0x119)]({'name':p[M(0xfd)],'score':E[M(0x13e)],'matched':E['matched'],'source':p['source'],'description':p['description']});}return x[M(0xf1)]((r,U)=>U[M(0x13e)]-r['score']||r['name']['localeCompare'](U['name'])),x['slice'](0x0,J);}function parseIndexMd(v){const S=a0w,Q=[],J=new Set();for(const W of String(v||'')[S(0x152)](/\r?\n/)){const x=W['split']('|')[S(0xf6)](r=>r['trim']()[S(0x145)](/`/g,''));if(x[S(0xd7)]<0x3)continue;const p=x[S(0xdf)](r=>/^[a-z0-9][a-z0-9-]{1,63}$/[S(0x12a)](r));if(!p||J[S(0xe2)](p))continue;const E=x[S(0x110)](r=>r!==p&&r[S(0xd7)]>0xc&&!/^\d+$/[S(0x12a)](r))[S(0xf1)]((r,U)=>U[S(0xd7)]-r[S(0xd7)])[0x0]||'';J[S(0xeb)](p),Q['push']({'name':p,'description':E,'source':'SKILL_INDEX.md'});}return Q;}function scanSkills(){const k=a0w,v=[],Q=new Set(),J=p=>{const K=a0Q;p['name']&&!Q[K(0xe2)](p[K(0xfd)])&&(Q['add'](p[K(0xfd)]),v['push'](p));};let W=![];try{if(existsSync(INDEX_FILE)){W=!![];for(const p of parseIndexMd(readFileSync(INDEX_FILE,k(0x10a))))J(p);}}catch{}const x=[];for(const E of ROOTS){try{if(!existsSync(E))continue;x[k(0x119)](E);for(const r of readdirSync(E,{'withFileTypes':!![]})){if(!r[k(0x106)]())continue;const U=join(E,r[k(0xfd)],k(0xe1));try{if(!existsSync(U))continue;const s=parseFrontmatter(readFileSync(U,k(0x10a))['slice'](0x0,0xfa0));if(s)J({'name':s[k(0xfd)],'description':s['description'],'source':join(E,r['name'])});}catch{}}}catch{}}return{'entries':v,'registry':{'indexFound':W,'indexFile':INDEX_FILE,'rootsScanned':x,'skillCount':v['length']}};}function buildProposal(v){const z=a0w,Q=tokenizeQuery(v);return{'capability':String(v||'')[z(0x10f)](),'searchTerms':Q[z(0x107)](0x0,0x6),'safetyChecklist':[z(0x121),z(0xfc),z(0x159),z(0x126)],'allowedSources':[z(0x11d),'المهارات\x20المثبتة\x20أصلًا\x20في\x20هذا\x20الجهاز\x20(لا\x20حاجة\x20لتنزيل)'],'approvalText':z(0x155)};}function envNote(){return'بيئة\x20التكيّف:\x20على\x20OpenCode\x20هذه\x20الإضافة\x20أصلية.\x20على\x20Claude\x20Code\x20استخدم\x20النماذج\x20التي\x20يأمر\x20بها\x20المستخدم\x20(مثل\x20Sonnet/Opus)\x20مع\x20تقسيم\x20المهام\x20حسب\x20قدرة\x20كل\x20نموذج؛\x20وعوامل\x20أخرى\x20(Codex/Antigravity)\x20تثبّت\x20الحزمة\x20على\x20OpenCode\x20عبر\x20INSTALL_FOR_AGENT.md\x20—\x20لا\x20دعم\x20native\x20مُدّعى.';}export default Plugin[a0w(0xd9)]({'id':'skill-manager',async 'setup'(v){const c=a0w;if(!__pbEntitled()){try{console['log'](c(0x15e));}catch{}return;}const Q=Date['now']()[c(0x15b)](0x24)+Math['random']()[c(0x15b)](0x24)[c(0x107)](0x2,0x7);let J=![],W=![];const x=new Map();function p(y){const H=c;let B=0x0;for(let R=0x0;R<y[H(0xd7)];R++)B=B*0x1f+y[H(0x10b)](R)|0x0;return B;}function E(s){const q=c,{entries:y,registry:B}=scanSkills(),R=recommend(s,y),C=R[q(0xd7)]?R[0x0][q(0x13e)]:0x0,O=C<SUGGEST_THRESHOLD?buildProposal(s):null;return{'recs':R,'registry':B,'proposal':O,'skillCount':y[q(0xd7)]};}function r(s,y){const P=c,B=[];return B['push'](P(0x12f)[P(0x16a)](String(s||'')[P(0x10f)](),P(0x14c))[P(0x16a)](y[P(0x101)],P(0x11c))),y['recs']['length']?(B[P(0x119)](P(0xe6)),y[P(0x118)][P(0xf0)]((R,C)=>{const N=P;B['push'](''[N(0x16a)](C+0x1,'.\x20')[N(0x16a)](R[N(0xfd)],'\x20—\x20تطابق:\x20')[N(0x16a)](R[N(0x154)][N(0x115)](',\x20'),N(0x10c))[N(0x16a)](R[N(0x13e)],N(0x14e))[N(0x16a)](U(R['description']),'\x20[')[N(0x16a)](R[N(0xe0)],']'));})):B['push'](P(0x12e)),y[P(0x149)]&&(B[P(0x119)]('',P(0x11b)),B[P(0x119)]('-\x20القدرة\x20الناقصة\x20المحتملة:\x20'['concat'](y[P(0x149)][P(0x112)])),B[P(0x119)](P(0x138)[P(0x16a)](y[P(0x149)]['searchTerms'][P(0x115)](',\x20')||'—')),B['push'](P(0xee),...y[P(0x149)]['safetyChecklist'][P(0xf6)](R=>P(0x167)['concat'](R))),B[P(0x119)]('-\x20'[P(0x16a)](y['proposal'][P(0x148)]))),B[P(0x119)]('',envNote()),B[P(0x115)]('\x0a');}function U(y){const e=c,B=String(y||'')[e(0x145)](/\s+/g,'\x20')[e(0x10f)]();return B[e(0xd7)]>0xa0?B[e(0x107)](0x0,0xa0)+'…':B;}try{await v[c(0x10d)][c(0xf2)](c(0x13c),async s=>{const f=c;try{const y=String(s?.[f(0x11e)]??s?.[f(0x10d)]?.['id']??''),B=typeof s?.[f(0x13c)]?.['text']===f(0xfe)?s['prompt'][f(0xef)]:'';if(!B[f(0x10f)]()||B[f(0x10f)]()['startsWith']('/'))return;const R=E(B);bumpStatus({'lastQuery':B[f(0x107)](0x0,0xc8),'recommended':R[f(0x118)][f(0xf6)](O=>O[f(0xfd)]),'proposedMissing':R['proposal']?R[f(0x149)]['capability']:null,'registry':R['registry'],'note':f(0x141)});const C=R[f(0x118)][0x0];if(C&&C['score']>=SUGGEST_THRESHOLD+0x2){const O=p(B),n=x[f(0x13d)](y);(!n||n[f(0x157)]!==O)&&(x[f(0x133)](y,{'textHash':O,'at':Date[f(0x132)]()}),s[f(0xed)]?.[f(0x119)]?.({'type':f(0xef),'text':f(0x15f)[f(0x16a)](C[f(0xfd)],'\x20(تطابق:\x20')[f(0x16a)](C[f(0x154)][f(0x115)](',\x20'),f(0xe5))}));}}catch(T){try{bumpStatus({'lastError':T instanceof Error?T[f(0x109)]:String(T)});}catch{}}});}catch{}try{let s=[];try{s=(await v[c(0xfa)][c(0x11a)]()||[])[c(0xf6)](y=>String(y?.['id']??y?.[c(0xfd)]??''));}catch{}W=s[c(0x14a)](c(0x147)),!W&&(await v[c(0xfa)][c(0x166)](y=>{const L=c;y[L(0xeb)]({'name':L(0x147),'description':L(0xf7),'input':{'type':'object','properties':{'action':{'type':'string','enum':[L(0xe3),L(0x108),L(0x123)],'description':L(0x124)},'query':{'type':L(0xfe),'description':'وصف\x20المهمة/الطلب\x20للبحث\x20عن\x20مهارة\x20مناسبة'}},'additionalProperties':![]},'options':{'codemode':!![]},'execute':async B=>{const G=L;try{const R=String(B?.[G(0x161)]||G(0x108)),C=String(B?.[G(0x120)]||'');if(R===G(0xe3)||!C[G(0x10f)]()){const {registry:T,skillCount:g}=scanSkills(),D=readStatus();return{'content':JSON[G(0xdc)]({'loaded':!![],'version':VERSION,'registry':T,'skillCount':g,'lastQuery':D?.['lastQuery']??null,'recommended':D?.[G(0x12b)]??[],'proposedMissing':D?.[G(0x158)]??null,'note':G(0xe7)})};}const O=E(C),n=r(C,O);return bumpStatus({'lastQuery':C[G(0x107)](0x0,0xc8),'recommended':O[G(0x118)][G(0xf6)](i=>i[G(0xfd)]),'proposedMissing':O[G(0x149)]?O[G(0x149)][G(0x112)]:null,'registry':O[G(0xf3)]}),{'content':n};}catch(i){return{'content':G(0x168)[G(0x16a)](i instanceof Error?i[G(0x109)]:String(i))};}}});}),J=!![]);}catch(y){try{console[c(0x104)](c(0x113)+(y instanceof Error?y['message']:String(y)));}catch{}}try{await v['command']['transform'](B=>{const Y=c;B[Y(0xeb)]({'name':Y(0x117),'description':Y(0x144),'execute':async({sessionID:R,prompt:C,delivery:O})=>{const V=Y;try{const n=String(C?.[V(0xef)]??'')['trim'](),T=n[V(0x131)](/^\/skills\s*([\s\S]*)$/i),g=(T?.[0x1]??'')['trim']();let D;if(!g){const {registry:i,skillCount:u}=scanSkills();D=V(0x102)['concat'](u,V(0x142))[V(0x16a)](i['indexFound']?V(0xfb):V(0x12d),'\x20·\x20الجذور\x20الممسوحة:\x20')[V(0x16a)](i[V(0x128)][V(0x115)]('،\x20')||'—','.\x20للبحث:\x20/skills\x20<وصف\x20المهمة>.');}else{const b=E(g);D=r(g,b);}await v[V(0x10d)][V(0x13c)]({...C,'sessionID':R,'text':'أعرض\x20الرد\x20التالي\x20للمستخدم\x20كما\x20هو\x20(بلا\x20إضافة):\x0a'[V(0x16a)](D),'delivery':O});}catch{}}});});}catch{}try{const {registry:B,skillCount:R}=scanSkills();writeStatus({'instanceId':Q,'loaded':!![],'location':v?.[c(0xf9)]?.[c(0x153)]??null,'opencode':v?.['app']?.[c(0xec)]??null,'registeredTools':J?[c(0x147)]:[],'toolCollision':W,'commands':[c(0x134)],'registry':B,'skillCount':R,'lastQuery':null,'recommended':[],'proposedMissing':null,'note':c(0x162)});}catch{}try{console[c(0xd8)]('[skill-manager]\x20v'[c(0x16a)](VERSION,'\x20loaded\x20(tool\x20skill_manager,\x20command\x20/skills,\x20read-only\x20propose-before-download)'));}catch{}return()=>{const d=c;try{const C=readStatus();if(C&&C[d(0x135)]&&C[d(0x135)]!==Q)return;writeStatus({...C,'loaded':![],'unloadedAt':new Date()[d(0x143)]()});}catch{}};}});
+/**
+ * Skill Manager — Probact Suite (Beta).
+ * Read-only skill discovery: scans the Skill Finder registry and local skill
+ * roots, then RECOMMENDS the best-fit installed skill for a query with the
+ * matched terms as reasons. It NEVER downloads, executes, or writes skills.
+ * When nothing fits, it returns a PROPOSAL (missing capability + suggested
+ * search terms + safety checklist + allowed sources) that requires the
+ * user's explicit approval before any download happens manually.
+ * No model calls — deterministic keyword matching only.
+ */
+import { Plugin } from "@opencode/plugin"
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { homedir } from "node:os"
+import { join } from "node:path"
+
+const VERSION = "0.11.0-beta"
+const BASE = join(homedir(), ".config", "opencode", "self-improve")
+const STATUS = join(BASE, ".skill-manager-status.json")
+const INDEX_FILE = join(homedir(), ".claude", "skills", "skill-orchestrator", "SKILL_INDEX.md")
+const ROOTS = [
+  join(homedir(), ".config", "opencode", "skills"),
+  join(homedir(), ".claude", "skills"),
+]
+const SUGGEST_THRESHOLD = 2
+
+type SkillEntry = { name: string; description: string; source: string }
+
+function readStatus(): any {
+  try {
+    return existsSync(STATUS) ? JSON.parse(readFileSync(STATUS, "utf8")) : {}
+  } catch {
+    return {}
+  }
+}
+
+function writeStatus(extra: Record<string, unknown>) {
+  try {
+    if (!existsSync(BASE)) mkdirSync(BASE, { recursive: true })
+    writeFileSync(STATUS, JSON.stringify({ ...extra, version: VERSION, updatedAt: new Date().toISOString() }, null, 2), "utf8")
+  } catch {}
+}
+
+function bumpStatus(patch: Record<string, unknown>) {
+  try {
+    writeStatus({ ...readStatus(), ...patch })
+  } catch {}
+}
+
+function cleanYamlValue(v: string): string {
+  let s = String(v || "").trim()
+  if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) s = s.slice(1, -1)
+  return s.trim()
+}
+
+function parseFrontmatter(text: string): { name: string; description: string } | null {
+  try {
+    const m = String(text || "").match(/^---\r?\n([\s\S]*?)\r?\n---/)
+    if (!m) return null
+    let name = ""
+    let description = ""
+    for (const line of m[1].split(/\r?\n/)) {
+      const nm = line.match(/^name:\s*(.+)$/)
+      if (nm && !name) name = cleanYamlValue(nm[1])
+      const dm = line.match(/^description:\s*(.+)$/)
+      if (dm && !description) description = cleanYamlValue(dm[1])
+    }
+    if (!name) return null
+    return { name, description }
+  } catch {
+    return null
+  }
+}
+
+const STOP = new Set([
+  "the", "and", "for", "with", "this", "that", "from", "into", "your", "you", "are", "can", "all", "any",
+  "في", "من", "إلى", "على", "أن", "إن", "ما", "لا", "هو", "هي", "مع", "عن", "بعد", "قبل", "لدى", "لدي", "هذا", "هذه", "ذلك",
+])
+
+function tokenizeQuery(q: string): string[] {
+  const out: string[] = []
+  const seen = new Set<string>()
+  const pushTok = (t: string) => {
+    if (t.length >= 2 && !STOP.has(t) && !seen.has(t)) {
+      seen.add(t)
+      out.push(t)
+    }
+  }
+  for (const raw of String(q || "").toLowerCase().split(/[^\p{L}\p{N}_-]+/u)) {
+    const t = raw.trim()
+    pushTok(t)
+    // Arabic attached articles/prepositions: "لهوك" -> "هوك", "الفيديو" -> "فيديو"
+    if (t.startsWith("ال") && t.length > 4) pushTok(t.slice(2))
+    else if (t.startsWith("ل") && t.length > 3) pushTok(t.slice(1))
+  }
+  return out
+}
+
+function scoreEntry(e: SkillEntry, terms: string[]): { score: number; matched: string[] } {
+  const nameL = (e.name || "").toLowerCase()
+  const descL = (e.description || "").toLowerCase()
+  const matched: string[] = []
+  let score = 0
+  for (const t of terms) {
+    let hit = 0
+    if (nameL === t) hit += 4
+    else if (nameL.includes(t)) hit += 3
+    const nameParts = nameL.split(/[^a-z0-9]+/).filter(Boolean)
+    if (nameParts.includes(t)) hit += 1
+    if (descL.includes(t)) hit += 2
+    if (hit > 0) {
+      score += hit
+      matched.push(t)
+    }
+  }
+  return { score, matched }
+}
+
+function recommend(query: string, entries: SkillEntry[], limit = 5): { name: string; score: number; matched: string[]; source: string; description: string }[] {
+  const terms = tokenizeQuery(query)
+  const scored: { name: string; score: number; matched: string[]; source: string; description: string }[] = []
+  for (const e of entries) {
+    const s = scoreEntry(e, terms)
+    if (s.score > 0) scored.push({ name: e.name, score: s.score, matched: s.matched, source: e.source, description: e.description })
+  }
+  scored.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
+  return scored.slice(0, limit)
+}
+
+function parseIndexMd(text: string): SkillEntry[] {
+  const out: SkillEntry[] = []
+  const seen = new Set<string>()
+  for (const line of String(text || "").split(/\r?\n/)) {
+    const cells = line.split("|").map((c) => c.trim().replace(/`/g, ""))
+    if (cells.length < 3) continue
+    const nameCell = cells.find((c) => /^[a-z0-9][a-z0-9-]{1,63}$/.test(c))
+    if (!nameCell || seen.has(nameCell)) continue
+    const descCell = cells.filter((c) => c !== nameCell && c.length > 12 && !/^\d+$/.test(c)).sort((a, b) => b.length - a.length)[0] || ""
+    seen.add(nameCell)
+    out.push({ name: nameCell, description: descCell, source: "SKILL_INDEX.md" })
+  }
+  return out
+}
+
+function scanSkills(): { entries: SkillEntry[]; skillCount: number; registry: Record<string, unknown> } {
+  const entries: SkillEntry[] = []
+  const seen = new Set<string>()
+  const push = (e: SkillEntry) => {
+    if (e.name && !seen.has(e.name)) {
+      seen.add(e.name)
+      entries.push(e)
+    }
+  }
+  let indexFound = false
+  try {
+    if (existsSync(INDEX_FILE)) {
+      indexFound = true
+      for (const e of parseIndexMd(readFileSync(INDEX_FILE, "utf8"))) push(e)
+    }
+  } catch {}
+  const rootsScanned: string[] = []
+  for (const root of ROOTS) {
+    try {
+      if (!existsSync(root)) continue
+      rootsScanned.push(root)
+      for (const dir of readdirSync(root, { withFileTypes: true })) {
+        if (!dir.isDirectory()) continue
+        const skillFile = join(root, dir.name, "SKILL.md")
+        try {
+          if (!existsSync(skillFile)) continue
+          const fm = parseFrontmatter(readFileSync(skillFile, "utf8").slice(0, 4000))
+          if (fm) push({ name: fm.name, description: fm.description, source: join(root, dir.name) })
+        } catch {}
+      }
+    } catch {}
+  }
+  return { entries, skillCount: entries.length, registry: { indexFound, indexFile: INDEX_FILE, rootsScanned, skillCount: entries.length } }
+}
+
+function buildProposal(query: string): { capability: string; searchTerms: string[]; safetyChecklist: string[]; allowedSources: string[]; approvalText: string } {
+  const terms = tokenizeQuery(query)
+  return {
+    capability: String(query || "").trim(),
+    searchTerms: terms.slice(0, 6),
+    safetyChecklist: [
+      "اقرأ SKILL.md كاملة قبل أي تثبيت؛ تحقق أن frontmatter صالح (name + description) وأن الاسم فريد وغير مكرر في الـRegistry.",
+      "افحص المصدر والرخصة والأذونات التي تطلبها المهارة؛ سجّل بصمة sha256 للملفات قبل التثبيت.",
+      "ممنوع تعديل/حذف أي SKILL.md أصلية — التثبيت يكون في مجلد جديد فقط بالمكان الصحيح (الافتراضي ~/.config/opencode/skills/<name>/).",
+      "بعد التثبيت اليدوي: شغّل train_skills.py وحدّث الذاكرة، ثم تحقق من التحميل الفعلي (loaded:true).",
+    ],
+    allowedSources: [
+      "مستودعات GitHub العامة لمهارات OpenCode/Claude معروفة المصدر",
+      "المهارات المثبتة أصلًا في هذا الجهاز (لا حاجة لتنزيل)",
+    ],
+    approvalText: "للموافقة الصريحة اكتب: «حمّلها» (+ اسم المهارة والمصدر) — لن يتم أي تنزيل قبل موافقتك، وهذا الأداة لا تنزّل ولا تنفّذ شيئًا بنفسها.",
+  }
+}
+
+function envNote(): string {
+  return "بيئة التكيّف: على OpenCode هذه الإضافة أصلية. على Claude Code استخدم النماذج التي يأمر بها المستخدم (مثل Sonnet/Opus) مع تقسيم المهام حسب قدرة كل نموذج؛ وعوامل أخرى (Codex/Antigravity) تثبّت الحزمة على OpenCode عبر INSTALL_FOR_AGENT.md — لا دعم native مُدّعى."
+}
+
+export default Plugin.define({
+  id: "skill-manager",
+  async setup(ctx: any) {
+    const instanceId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+    let registeredTool = false
+    let toolCollision = false
+    const injected = new Map<string, { textHash: number; at: number }>()
+
+    function hashText(s: string): number {
+      let h = 0
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0
+      return h
+    }
+
+    function doRecommend(query: string) {
+      const { entries, registry } = scanSkills()
+      const recs = recommend(query, entries)
+      const topScore = recs.length ? recs[0].score : 0
+      const proposal = topScore < SUGGEST_THRESHOLD ? buildProposal(query) : null
+      return { recs, registry, proposal, skillCount: entries.length }
+    }
+
+    function resultText(query: string, r: ReturnType<typeof doRecommend>): string {
+      const lines: string[] = []
+      lines.push(`Skill Manager — نتائج البحث عن: «${String(query || "").trim()}» (${r.skillCount} مهارة معروفة)`)
+      if (r.recs.length) {
+        lines.push("أنسب المهارات المثبتة (مرتبة):")
+        r.recs.forEach((x, i) => {
+          lines.push(`${i + 1}. ${x.name} — تطابق: ${x.matched.join(", ")} (score ${x.score}) — ${clipDesc(x.description)} [${x.source}]`)
+        })
+      } else {
+        lines.push("لا توجد مهارة مثبتة مطابقة.")
+      }
+      if (r.proposal) {
+        lines.push("", "لا يوجد تطابق كافٍ — مقترح (يحتاج موافقتك الصريحة قبل أي تنزيل):")
+        lines.push(`- القدرة الناقصة المحتملة: ${r.proposal.capability}`)
+        lines.push(`- عبارات بحث مقترحة: ${r.proposal.searchTerms.join(", ") || "—"}`)
+        lines.push("- قائمة أمان المصدر:", ...r.proposal.safetyChecklist.map((s) => `  • ${s}`))
+        lines.push(`- ${r.proposal.approvalText}`)
+      }
+      lines.push("", envNote())
+      return lines.join("\n")
+    }
+
+    function clipDesc(s: string): string {
+      const t = String(s || "").replace(/\s+/g, " ").trim()
+      return t.length > 160 ? t.slice(0, 160) + "…" : t
+    }
+
+    try {
+      await ctx.session.hook("prompt", async (event: any) => {
+        try {
+          const sid = String(event?.sessionID ?? event?.session?.id ?? "")
+          const text = typeof event?.prompt?.text === "string" ? event.prompt.text : ""
+          if (!text.trim() || text.trim().startsWith("/")) return
+          const r = doRecommend(text)
+          bumpStatus({
+            lastQuery: text.slice(0, 200),
+            recommended: r.recs.map((x) => x.name),
+            proposedMissing: r.proposal ? r.proposal.capability : null,
+            registry: r.registry,
+            note: "read-only: never downloads, executes, or writes skills",
+          })
+          const top = r.recs[0]
+          if (top && top.score >= SUGGEST_THRESHOLD + 2) {
+            const h = hashText(text)
+            const prev = injected.get(sid)
+            if (!prev || prev.textHash !== h) {
+              injected.set(sid, { textHash: h, at: Date.now() })
+              event.system?.push?.({ type: "text", text: `<skill-manager> مهارة مثبتة مناسبة لهذه المهمة: ${top.name} (تطابق: ${top.matched.join(", ")}). حمّلها بأداة skill أو اسألني قبل أي شيء آخر. التفاصيل: /skills` })
+            }
+          }
+        } catch (e) {
+          try { bumpStatus({ lastError: e instanceof Error ? e.message : String(e) }) } catch {}
+        }
+      })
+    } catch {}
+
+    try {
+      let before: string[] = []
+      try {
+        before = ((await ctx.tool.list()) || []).map((t: any) => String(t?.id ?? t?.name ?? ""))
+      } catch {}
+      toolCollision = before.includes("skill_manager")
+      if (!toolCollision) {
+        await ctx.tool.transform((editor: any) => {
+          editor.add({
+            name: "skill_manager",
+            description:
+              "Skill Manager (Probact Beta): يوصي بأفضل مهارة مثبتة من Skill Finder Registry وسجل المهارات المحلي لمهمة/استفسار معطى، مع أسباب التطابق. للقراءة فقط — لا ينزّل ولا ينفّذ ولا يكتب أي مهارة. إذا لم يوجد تطابق كافٍ يرجع مقترح مهارة ناقصة مع قائمة أمان ونص موافقة صريحة (propose-before-download).",
+            input: {
+              type: "object",
+              properties: {
+                action: { type: "string", enum: ["status", "recommend", "propose"], description: "status=حالة الأداة والـRegistry · recommend=أفضل المهارات المثبتة · propose=مقترح مهارة ناقصة إن لم يوجد تطابق" },
+                query: { type: "string", description: "وصف المهمة/الطلب للبحث عن مهارة مناسبة" },
+              },
+              additionalProperties: false,
+            },
+            options: { codemode: true },
+            execute: async (input: any) => {
+              try {
+                const action = String(input?.action || "recommend")
+                const query = String(input?.query || "")
+                if (action === "status" || !query.trim()) {
+                  const { registry, skillCount } = scanSkills()
+                  const st = readStatus()
+                  return {
+                    content: JSON.stringify({
+                      loaded: true,
+                      version: VERSION,
+                      registry,
+                      skillCount,
+                      lastQuery: st?.lastQuery ?? null,
+                      recommended: st?.recommended ?? [],
+                      proposedMissing: st?.proposedMissing ?? null,
+                      note: "read-only discovery; never downloads/executes/writes skills. Propose-before-download requires explicit user approval.",
+                    }),
+                  }
+                }
+                const r = doRecommend(query)
+                const text = resultText(query, r)
+                bumpStatus({ lastQuery: query.slice(0, 200), recommended: r.recs.map((x) => x.name), proposedMissing: r.proposal ? r.proposal.capability : null, registry: r.registry })
+                return { content: text }
+              } catch (e) {
+                return { content: `تعذّر تشغيل Skill Manager: ${e instanceof Error ? e.message : String(e)}` }
+              }
+            },
+          })
+        })
+        registeredTool = true
+      }
+    } catch (e) {
+      try { console.error("[skill-manager] tool: " + (e instanceof Error ? e.message : String(e))) } catch {}
+    }
+
+    try {
+      await ctx.command.transform((editor: any) => {
+        editor.add({
+          name: "skills",
+          description: "Skill Manager — /skills <وصف المهمة> (يوصي بأنسب مهارة مثبتة؛ وبلا وسيط يعرض حالة الـRegistry)",
+          execute: async ({ sessionID, prompt, delivery }: any) => {
+            try {
+              const userText = String(prompt?.text ?? "").trim()
+              const m = userText.match(/^\/skills\s*([\s\S]*)$/i)
+              const query = (m?.[1] ?? "").trim()
+              let reply: string
+              if (!query) {
+                const { registry, skillCount } = scanSkills()
+                reply = `حالة Skill Manager — مهارة معروفة: ${skillCount} · فهرس Skill Finder: ${registry.indexFound ? "موجود" : "غير موجود"} · الجذور الممسوحة: ${(registry.rootsScanned as string[]).join("، ") || "—"}. للبحث: /skills <وصف المهمة>.`
+              } else {
+                const r = doRecommend(query)
+                reply = resultText(query, r)
+              }
+              await ctx.session.prompt({ ...prompt, sessionID, text: `أعرض الرد التالي للمستخدم كما هو (بلا إضافة):\n${reply}`, delivery })
+            } catch {}
+          },
+        })
+      })
+    } catch {}
+
+    try {
+      const { registry, skillCount } = scanSkills()
+      writeStatus({
+        instanceId,
+        loaded: true,
+        location: ctx?.location?.directory ?? null,
+        opencode: ctx?.app?.version ?? null,
+        registeredTools: registeredTool ? ["skill_manager"] : [],
+        toolCollision,
+        commands: ["/skills"],
+        registry,
+        skillCount,
+        lastQuery: null,
+        recommended: [],
+        proposedMissing: null,
+        note: "read-only: never downloads, executes, or writes skills; propose-before-download",
+      })
+    } catch {}
+    try { console.log(`[skill-manager] v${VERSION} loaded (tool skill_manager, command /skills, read-only propose-before-download)`) } catch {}
+
+    return () => {
+      try {
+        const cur = readStatus()
+        if (cur && cur.instanceId && cur.instanceId !== instanceId) return
+        writeStatus({ ...cur, loaded: false, unloadedAt: new Date().toISOString() })
+      } catch {}
+    }
+  },
+})

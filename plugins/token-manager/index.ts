@@ -1,1 +1,465 @@
-const a0Z=a0V;(function(d,V){const x=a0V,t=d();while(!![]){try{const m=parseInt(x(0x121))/0x1+-parseInt(x(0xdd))/0x2+-parseInt(x(0x134))/0x3*(parseInt(x(0xc2))/0x4)+parseInt(x(0x100))/0x5+parseInt(x(0xca))/0x6+-parseInt(x(0xb9))/0x7+-parseInt(x(0xc8))/0x8*(parseInt(x(0xd6))/0x9);if(m===V)break;else t['push'](t['shift']());}catch(W){t['push'](t['shift']());}}}(a0d,0x58698));import{createPublicKey as a0t,verify as a0m}from'node:crypto';import{existsSync as a0W,readFileSync as a0u}from'node:fs';function a0d(){const A=['Aw5Qzwn0zwrtAwq','inIT2lhzGDIminIN2ytyQTIT2ldzITIXinI52yByRZOG','mtzevKn1ww0','zxHWAxjLzc0Zmg0Glt4Gyxv0BZPTzwrPDw0','mJC3mtq1nhvsA21JEq','B3bLBMnVzgu','Dg9Rzw5FC3rHDhvZ','BwvKAxvT','C2XPy2u','w3bYB2jHy3rDigXPy2vUC2uGCMvXDwLYzwqGB3iGyMv0ysbLEhbPCMvKiokaLcbWBhvNAw4GzgLZywjSzwqGkhnLzsaVChjVyMfJDcK','2yByUDMficJyRDIQ2yKG','yxv0BY1JBgfZC2LMEtO','BgfZDe1Vzgu','BgfZDfrLEhrbDa','C3rYAw5NAwz5','yxv0BW','nJqYntaXBhL3zefQ','lMnVBMzPzW','C2vZC2LVBG','ywrK','inIT2lhzGsdcTYdyP9Me2kRyRDIW2yRySsdyUDMg2k86ia','CgvHA0nVBNrLEhrdAgfYCW','Aw5Qzwn0zwruzxH0qxq','nZuXmtK2y3DJwvfO','imk3inIN2ytyS9Mc2ye6ia','AM9PBG','lNrVA2vUlw1HBMfNzxiTC3rHDhvZlMPZB24','Dg9ju09tDhjPBMC','C3bSAxq','AxnbCNjHEq','y29Uy2f0','BgfZDenVBNrLEhrdAgfYCW','imk3inII2k7ySsdzGTMk2kFySZOG','l3rVA2vU','vg9Rzw4GtwfUywDLCIdIGjqGl3rVA2vUifTTzwDHFg1LzgL1BxXZBwfSBhXHDxrVFg9MzL0GknIO2ytyPYdzInIZ2yRyTYa9inI52lhyTIdyP9Me2k3yP9Me2kNyMYdyP9Me2yRyR9Mi2yOG2yRzHTIQ2yFzIIdyQnI52k8GmZaG2k/zGTMk2ylyQsK','C21HBgW','y29TBwfUza','yMfZzty0DxjS','B2jQzwn0','ChjVyMfJDc5SAwnLBNnL','CMvZB2X2zwq','BgfZDenHCMrbDa','y2fWq2HHCNm','ChvZAa','w3rVA2vUlw1HBMfNzxjDihrVB2W6ia','inMe2yxyR9IPidmWinIV2ylzITMc2kKGknIR2yuG2yRyUDMi2k8Gyxv0BYKUinIN2ytyS9Mc2ye6ia','C29YDa','ChjVyMfJDa','C3bRAq','BM93','DxnLCG','ChjVBxb0','CgfYDhm','imk3inMk2k/zInMkoIa','zxHWAxjLCW','BNvTyMvY','2kpyUDIX2lyG2kFzHnIX2k8G2kFzHnIQ2kFzHnMkinMe2ytzHDIZ2kRyRTIV2yuG2ypzHDINinMh2yGGknIO2ytyPYdyPDI22kFzGDIPktOk','Aw5Qzwn0zwruDxjUCW','mJq5mZy1nxDoEfr6rq','Bg9N','DxrMoa','BgfZDevYCM9Y','inIQ2yJzG9MginIQ2ylyR9Mk2lhzIIKGWRCG2kFzHnIW2lhzInIPoIa','tunVD0jrwurlmLz3qxLfqwCVn2D3Bdr5CKPhvvjXtJHhn21pEur2yKyYtdDnsY8WzJfVtJbvr2y1mJq9','Aw5ZDgfUy2vjza','Bw9KzvjLCxvLC3rLza','Dg9tDhjPBMC','inIQ2yJzG9MginIQ2ylyR9Mk2lhzIIKG4OcuinMb2yJzGIdyRDIVihnTywXSicGYnsWWmdaPlIdyO9Md2kJySsdyP9Me2yxyR9IN2k7zHcdyQnIN2ytyO9IT2lhzGtOG','zgvY','2k3yP9Me2kKGvg9Rzw4GtwfUywDLCIdIGjqG2kFzHnMi2lByUsdyP9Me2yxyT9Me2yJyQdOG','DhjPBq','zxn0Aw1HDguGpsbJzwLSkgnOyxjZlZqPiokaLcbKAxjLy3rPB24GAw5KAwnHDg9Yig9UBhKSig5VDcbWCM92AwrLCIbIAwXSAw5NlIbbCMfIAwmVy29KzsbKzxzPyxrLigzYB20GDgHPCYbLC3rPBwf0zs4','2kJzHnINinIZ2ylzGq','ueiXlMv5sNDJBtLRzfDomeLQB2LJseP2ww1gAMrdsxnjBu4XyZnsDMjxvNLjAM9PuwTwvvftmvfwvuPnu1vnAuXdsNbJm04XwLDrAu9PsxLnreKYtfrfEuXustnwreuZt2Pfme9QqxPmALeXtMXVAuXdsMXLsejWy21wEKLQB2LnAKf5tNKWEe1PmhLomvf4tNPVEe5eB3DnEtqWtLrAyuLPD2LIr2XQwLC1ELPvBgTjAM9Pww1wmfLtmhHLuZb5turjmKLUmc5iwMq3x1jesezImdfUrdrhBLyTCwLlluq4weHOAxP6tLHVBvq3mxDPwNLqx3PhtevIn1bVrhDtAZr6txDTmdDbrgLFrfDKrdK3z09cntL5uMLgBuLdDW','BwfUDwfS','Aw5JBhvKzxm','ueiXlG','zgvMAw5L','C2vZC2LVBKLe','Dg9VBa','DgvZDa','zNjVBq','BgfZDfDOEq','CgfYC2u','vg9Rzw4GtwfUywDLCIaOuhjVyMfJDcbczxrHktOG2k3yP9Me2kKG2lNyR9Mr2kFyRYdyRDIS2yuG2lpzITIN2yiG2kFzHnMg2lJyP9MfinIN2ytzHDIT2ylzInMgiokaLcdyP9Me2yJyTTI5inIN2ytyRDIN2ytzIIaOBwvNys9TzwrPDw0VC21HBgWVyxv0BY9VzMyP2iWG2kFzHnIZ2ylzGDIminIN2ytyRDIS2yuG2kFzHnIT2kFzHnMkinMi2kFzHnIW2lhzInIPinIO2kFzHnIJ2k3ySDMb2iWG2yJyQTMc2k/zITIXinIN2ytyQTMi2ypzHI4G2kFzHnIQ2ylyR9Mk2leG2kpyRDIX2yeVncdyQTMc2lhzITIO2yOGknMf2ktyTnIXinIN2kRyRnIN2yFyJcdzHnINinMb2yJyQTIX2kKG2yxySTMi2zhyRYKU','CMfUzg9T','D2fYBKf0','AxngAw5PDgu','yMfZzty0','Dg9mB3DLCKnHC2u','C3LZDgvT','ntyXndG2vhzur0Tv','2kFyS9IQ2k7yR9IN2yuG2k7yP9I32kyUinIN2ytyTDMk2lRyQtOGl3rVA2vUifTTzwDHFg1LzgL1BxXZBwfSBhXHDxrVFg9MzL0G4OcuinIJ2yGGl3rVA2vUinMi2k3yR9MhinMe2lNySDI2inIN2ytyRDIN2ytyQs4G2ytzHsdzITIQ2lRzITMr2leG2ltzITIHlG','inIT2lhzGsaOFG','C3rYAw5N','y2vPBa','y2fW','B2zM','BwfW','inIQ2yJzG9MginIQ2ylyR9Mk2lhzIIKG4OcuinMc2lhzITIOinMf2yyG2lpzGTMbig1LzgL1BsaOnJaSmdaWks4G2lhyP9IS2lKG2kFzHnIO2ytyP9I62yByP9IQinI62yRySsdyP9Me2ytyP9IY2yxyQsdyO9Miic90B2TLBIbZBwfSBnIminMi2kFzHnIQ2yhyP9I12yRzHcaVDg9Rzw4U','C2v0','lMzVy3vZlwD1yxjKlxn0yxr1CY5QC29U','mc4XlJaTyMv0yq','Aw5Qzwn0zwrbDenOyxjZ','C3rHCNrZv2L0Aa','BwfUDwfSicHRzxb0ihvUDgLSigv4CgLYEsK','D2fYBKf0q2HHCNm','DhjHBNnMB3jT','CM9Szq','BgvUz3rO','mtjjzunZuxG','ywjZ','C2vSzI1PBxbYB3zL','Ag9VAW','phrVA2vUlw1HBMfNzxi+iokAOo+4JYdyS9Mk2kFzGIdyP9Me2yByUnIN2yuG4OMi','BwvZC2fNzq','Bwf0y2G','mtm3mdm5me15wufora','Bwf4','zxHWAxjLzc0Zmg0Glt4Gyxv0BZO','Bw9Kzq','DMvYC2LVBG','BwfUDwfSrxHWAxjLC0f0','Dgv4Da','Dg9Rzw4','y29UDgvUDa','ndq1odq0uLHTDhbl','BgfZDenHCMrdAgfYCW','ChjVzhvJDa','BwfUDwfSic90B2TLBIbHDxrV'];a0d=function(){return A;};return a0d();}function a0V(d,V){d=d-0xb6;const t=a0d();let m=t[d];if(a0V['JxXYcq']===undefined){var W=function(v){const n='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let E='',I='';for(let e=0x0,z,i,b=0x0;i=v['charAt'](b++);~i&&(z=e%0x4?z*0x40+i:i,e++%0x4)?E+=String['fromCharCode'](0xff&z>>(-0x2*e&0x6)):0x0){i=n['indexOf'](i);}for(let S=0x0,F=E['length'];S<F;S++){I+='%'+('00'+E['charCodeAt'](S)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(I);};a0V['eWcNqk']=W,a0V['UwOZKP']={},a0V['JxXYcq']=!![];}const u=t[0x0];a0V['AweoLa']!==u&&(a0V['UwOZKP']={},a0V['AweoLa']=u);const c=a0V['UwOZKP'][d];return c===undefined?(m=a0V['eWcNqk'](m),a0V['UwOZKP'][d]=m):m=c,m;}import{homedir as a0c}from'node:os';import{join as a0v}from'node:path';const __PB_PRODUCT=a0Z(0xf5),__PB_PUB=a0Z(0x105),__PB_BETA=a0Z(0x10f),__PB_FILE=a0v(a0c(),'.config',a0Z(0xcb),a0Z(0xed));function __pbCheck(d){const N=a0Z;try{const V=String(d||'')[N(0x10c)]()[N(0xe2)]('.');if(V[N(0x133)]!==0x3||V[0x0]!=='PB1')return![];const t=JSON[N(0x119)](Buffer['from'](V[0x1],N(0xeb))[N(0x108)]('utf8'));if(!t||t[N(0xc4)]!==__PB_PRODUCT)return![];if(t['expires']&&Date[N(0xf7)]()>Date[N(0x119)](t[N(0xfc)]))return![];const m=a0t({'key':Buffer[N(0x117)](__PB_PUB,N(0x11e)),'format':N(0x10a),'type':N(0xf6)});return a0m(null,Buffer['from'](N(0x112)+V[0x1],'utf8'),m,Buffer[N(0x117)](V[0x2],N(0xeb)));}catch{return![];}}function __pbEntitled(){const Q=a0Z;try{const d=String(process.env.PROBACT_LICENSE_KEY||'')[Q(0x10c)]();if(d)return __pbCheck(d);if(a0W(__PB_FILE)){const V=a0u(__PB_FILE,Q(0x102))['trim']();if(V)return __pbCheck(V);}}catch{}return __pbCheck(__PB_BETA);}import{Plugin}from'@opencode/plugin';import{existsSync,mkdirSync,readFileSync,writeFileSync}from'node:fs';import{homedir}from'node:os';import{join}from'node:path';const VERSION=a0Z(0x12c),BASE=join(homedir(),a0Z(0xd7),'opencode',a0Z(0x136)),STATUS=join(BASE,a0Z(0xe0)),MANUAL_MS=0x1e*0x3c*0x3e8,FOCUS_STATUS=join(BASE,a0Z(0x12b)),MODES=['mega',a0Z(0xcd),'small','auto',a0Z(0x127)],CAPS={'mega':{'cap':null,'warnAt':Infinity},'medium':{'cap':0xea60,'warnAt':0xbb80},'small':{'cap':0x61a8,'warnAt':0x4e20},'off':{'cap':null,'warnAt':Infinity}};function estimateTokens(d){const H=a0Z;return Math[H(0x125)](Math[H(0xba)](0x0,d)/0x4);}function classifyMode(d){const T=a0Z,V=String(d||'');if(/شكرا|شكراً|مرحبا|هلا|أهلا|تمام|كمّل|كمل|ما معنى|باختصار|من فضلك|thanks|thank you|hello|\bhi\b|ok\b/i[T(0x116)](V))return T(0xe9);if(V[T(0x10c)]()['length']>0x0&&V[T(0x10c)]()[T(0x133)]<0x19&&!/\?|؟/['test'](V)&&!/fix|bug|خطأ|كود|api|test|اختبار|ابن|بلاغن|فيديو|هوك|عنوان|ريل|script|code|error/i[T(0x116)](V))return'small';return T(0xcd);}function capFor(d){return CAPS[d]??CAPS['medium'];}function shouldWarn(d,V){const L=a0Z;if(V!==L(0xcd)&&V!=='small')return![];return d>=capFor(V)[L(0x11c)];}function readStatus(){const J=a0Z;try{return existsSync(STATUS)?JSON[J(0x119)](readFileSync(STATUS,J(0x102))):{};}catch{return{};}}function writeStatus(d){const K=a0Z;try{if(!existsSync(BASE))mkdirSync(BASE,{'recursive':!![]});writeFileSync(STATUS,JSON['stringify']({...d,'version':VERSION,'updatedAt':new Date()[K(0xe1)]()},null,0x2),'utf8');}catch{}}function bumpStatus(d){try{writeStatus({...readStatus(),...d});}catch{}}function readFocusHintMode(){const D=a0Z;try{if(!existsSync(FOCUS_STATUS))return null;const d=JSON['parse'](readFileSync(FOCUS_STATUS,'utf8'));return typeof d?.[D(0xd2)]===D(0x124)&&d['lastMode']?d['lastMode']:null;}catch{return null;}}function extractLastUserText(d){const U=a0Z;try{if(!Array[U(0xe3)](d))return'';for(let V=d[U(0x133)]-0x1;V>=0x0;V--){const t=d[V];if(!t||t['role']&&t[U(0x132)]!==U(0xf8))continue;if(typeof t['content']===U(0x124)&&t[U(0xc1)][U(0x10c)]())return t[U(0xc1)];const W=Array[U(0xe3)](t['parts'])?t[U(0xfa)]:Array['isArray'](t['content'])?t['content']:null;if(W){const u=W[U(0x128)](c=>typeof c?.[U(0xbf)]===U(0x124)?c['text']:'')[U(0xdf)]('\x20')['trim']();if(u)return u;}}}catch{}return'';}function measureSystem(d){const f=a0Z;let V=0x0;const t=[];try{if(Array['isArray'](d))for(const m of d){let W=0x0;if(typeof m===f(0x124))W=m[f(0x133)];else{if(m&&typeof m[f(0xbf)]===f(0x124))W=m[f(0xbf)][f(0x133)];else{if(m&&typeof m[f(0xc1)]===f(0x124))W=m['content'][f(0x133)];}}W>0x0&&(V+=W,t[f(0xf1)](W));}}catch{}return t[f(0xf4)]((u,c)=>c-u),{'total':V,'top3':t[f(0xce)](0x0,0x3)};}export default Plugin[a0Z(0x113)]({'id':'token-manager',async 'setup'(d){const p=a0Z;if(!__pbEntitled()){try{console[p(0x101)](p(0xcf));}catch{}return;}const V=Date[p(0xf7)]()[p(0x108)](0x24)+Math[p(0x11b)]()[p(0x108)](0x24)['slice'](0x2,0x7),t=new Map();let m=![],W=![],u=0x0,c=0x0;try{const E=readStatus();if(typeof E?.[p(0xdb)]===p(0xfd))c=E['peakContextChars'];if(typeof E?.[p(0xff)]===p(0xfd))u=E[p(0xff)];}catch{}function v(I){const R=p;let z=t['get'](I);return!z&&(z={'modeRequested':R(0xd5),'resolved':R(0xcd),'manual':![],'manualExpiresAt':0x0,'lastWhy':'default:auto','lastTextAt':0x0,'injectedSid':'','injectedTextAt':0x0,'injectedAtChars':0x0},t[R(0x12a)](I,z)),z;}function k(I,z,i={}){const l=p,b=capFor(z[l(0xee)]);bumpStatus({'modeRequested':z[l(0x107)],'mode':z['resolved'],'manual':z[l(0x110)],'manualExpiresAt':z['manualExpiresAt'],'capChars':b[l(0x126)],'warnAtChars':Number[l(0x11d)](b[l(0x11c)])?b['warnAt']:null,'peakContextChars':c,'injectedTurns':u,'lastSid':I,'lastTextAt':z['lastTextAt'],'lastWhy':z[l(0x118)],...i});}function n(I,z){const G=p,i=v(I),b=Date['now']();if(i[G(0x110)]&&b<i[G(0xbe)])return i[G(0x118)]=G(0x12f),i;const S=i[G(0x110)]&&b>=i['manualExpiresAt'];i[G(0x110)]=![],i[G(0xbe)]=0x0;if(z[G(0x10c)]())i[G(0xee)]=classifyMode(z),i[G(0x118)]=(S?G(0xbb):G(0xd1))+i[G(0xee)],i['lastTextAt']=b;else{if(S){const F=readFocusHintMode();i[G(0xee)]=F==='chat'?G(0xe9):G(0xcd),i[G(0x118)]=G(0xbb)+i[G(0xee)];}}return i;}try{if(!existsSync(BASE))mkdirSync(BASE,{'recursive':!![]});}catch{}try{await d[p(0xd8)][p(0x137)]('prompt',async I=>{const X=p;try{const z=String(I?.[X(0x114)]??I?.[X(0xd8)]?.['id']??''),i=typeof I?.[X(0xf9)]?.[X(0xbf)]===X(0x124)?I[X(0xf9)]['text']:extractLastUserText(I?.['messages']),b=String(i??'');if(b['trim']()[X(0x12e)]('/'))return;const S=n(z,b);k(z,S);}catch(F){try{bumpStatus({'lastError':F instanceof Error?F[X(0xb7)]:String(F)});}catch{}}});}catch{}try{await d[p(0xd8)][p(0x137)]('context',async I=>{const w=p;try{const z=String(I?.['sessionID']??I?.[w(0xd8)]?.['id']??''),i=v(z);i[w(0x110)]&&Date[w(0xf7)]()>=i[w(0xbe)]&&(i['manual']=![],i[w(0xbe)]=0x0,i['resolved']=classifyMode(''),i['lastWhy']=w(0xc9));const {total:b,top3:S}=measureSystem(I?.['system']);if(b>c)c=b;const F={'lastContextChars':b,'estTokens':estimateTokens(b)};if(shouldWarn(b,i[w(0xee)])){const O=i[w(0xc6)]===z&&i[w(0xdc)]===i[w(0xd3)]&&i[w(0xd3)]>0x0&&i['injectedAtChars']>0x0,j=!i[w(0x12d)]||Math[w(0x135)](b-i[w(0x12d)])/ i[w(0x12d)]>0.1;if(!O||j){const q=estimateTokens(b);let Y;i[w(0xee)]===w(0xe9)?Y='<token-manager>\x20⚠️\x20سياق\x20النظام\x20≈'['concat'](b,w(0x123))[w(0xe4)](q,w(0x109))['concat'](S[w(0xdf)](',\x20'),'.\x20جرّب\x20/token\x20off\x20أو\x20/focus،\x20والتفاصيل\x20/token.'):Y=w(0xb6)[w(0xe4)](b,'\x20حرف\x20(~')[w(0xe4)](q,w(0x129)),I[w(0x120)][w(0xf1)]({'type':'text','text':Y}),i[w(0xc6)]=z,i[w(0xdc)]=i['lastTextAt'],i['injectedAtChars']=b,u++,F[w(0xc3)]=Y[w(0x133)],F[w(0xef)]=new Date()['toISOString']();}}k(z,i,F);}catch(g){try{bumpStatus({'lastError':g instanceof Error?g[w(0xb7)]:String(g)});}catch{}}});}catch{}try{let I=[];try{I=(await d[p(0x115)]['list']()||[])[p(0x128)](z=>String(z?.['id']??z?.['name']??''));}catch{}W=I[p(0x111)](p(0xcc)),!W&&(await d[p(0x115)][p(0x131)](z=>{const a=p;z[a(0xd9)]({'name':a(0xcc),'description':a(0x11a),'input':{'type':a(0xec),'properties':{},'additionalProperties':![]},'options':{'codemode':!![]},'execute':async()=>{const B=a,i=readStatus(),b=typeof i?.[B(0xe5)]===B(0xfd)?i[B(0xe5)]:0x0;return{'content':JSON[B(0xd4)]({'loaded':!![],'version':VERSION,'modeRequested':i?.[B(0x107)]??B(0xd5),'mode':i?.[B(0xbc)]??B(0xcd),'manual':i?.[B(0x110)]??![],'manualExpiresAt':i?.[B(0xbe)]??0x0,'capChars':i?.[B(0xf0)]??null,'warnAtChars':i?.[B(0x130)]??null,'lastContextChars':b,'estTokens':estimateTokens(b),'peakContextChars':i?.[B(0xdb)]??c,'injectedTurns':i?.[B(0xff)]??u,'lastWhy':i?.[B(0x118)]??null,'lastError':i?.[B(0x103)]??null,'note':B(0x10d)})};}});}),m=!![]);}catch(z){try{console['error'](p(0xf2)+(z instanceof Error?z[p(0xb7)]:String(z)));}catch{}}try{await d[p(0xea)][p(0x131)](i=>{const P=p;i[P(0xd9)]({'name':P(0xc0),'description':P(0xe8),'execute':async({sessionID:b,prompt:S,delivery:F})=>{const h=P;try{const O=String(b??''),j=v(O),q=String(S?.[h(0xbf)]??'')[h(0x10c)](),Y=q[h(0xb8)](/\/token\s*(\S+)?/i),g=(Y?.[0x1]??'')[h(0x11f)]();let C;if(!g){const r=readStatus(),y=capFor(j[h(0xee)]);C=h(0x10b)[h(0xe4)](j['modeRequested'],'\x20·\x20الفعلي:\x20')[h(0xe4)](j[h(0xee)],h(0xfb))[h(0xe4)](j[h(0x110)]?h(0xd0)+new Date(j[h(0xbe)])[h(0xe1)]()+')':'لا',h(0xde))['concat'](y[h(0x126)]??h(0x10e),h(0xda))['concat'](Number[h(0x11d)](y[h(0x11c)])?y[h(0x11c)]:'—',h(0xe6))['concat'](r?.[h(0xe5)]??0x0,'\x20حرف\x20(~')[h(0xe4)](estimateTokens(Number(r?.[h(0xe5)]??0x0)),h(0x104))[h(0xe4)](c,'\x20·\x20مرات\x20التحذير:\x20')[h(0xe4)](u,'.\x20الأوضاع:\x20mega\x20صامت،\x20medium\x20تحذير\x20عند\x2048,000،\x20small\x20تحذير\x20عند\x2020,000\x20+\x20أكبر\x20المداخل،\x20auto\x20يصنّف\x20حسب\x20الرسالة،\x20off\x20قياس\x20فقط\x20بلا\x20حقن.');}else{if(!MODES[h(0x111)](g))C=h(0x122);else g===h(0xd5)?(j[h(0x107)]=h(0xd5),j[h(0x110)]=![],j[h(0xbe)]=0x0,j['resolved']=classifyMode(''),j['lastWhy']=h(0xc5),k(O,j),C='Token\x20Manager\x20الآن\x20على\x20auto\x20(تصنيف\x20تلقائي\x20حسب\x20كل\x20رسالة:\x20محادثة→small،\x20غيرها→medium).'):(j[h(0x107)]=g,j[h(0x110)]=!![],j[h(0xbe)]=Date[h(0xf7)]()+MANUAL_MS,j[h(0xee)]=g,j[h(0x118)]='manual\x20/token\x20'+g,k(O,j),C='تم\x20تثبيت\x20Token\x20Manager\x20على\x20'[h(0xe4)](g,h(0xf3))['concat'](capFor(g)[h(0x126)]??h(0x10e),h(0xc7))['concat'](Number[h(0x11d)](capFor(g)[h(0x11c)])?capFor(g)[h(0x11c)]:'—','.'));}const M=h(0xfe)['concat'](C);await d['session'][h(0xf9)]({...S,'sessionID':b,'text':M,'delivery':F});}catch{}}});});}catch{}writeStatus({'instanceId':V,'loaded':!![],'location':d?.['location']?.['directory']??null,'opencode':d?.['app']?.[p(0xbd)]??null,'registeredTools':m?[p(0xcc)]:[],'toolCollision':W,'commands':[p(0xe7)],'modeRequested':'auto','mode':p(0xcd),'manual':![],'manualExpiresAt':0x0,'capChars':0xea60,'warnAtChars':0xbb80,'lastContextChars':0x0,'peakContextChars':c,'injectedTurns':u,'lastWhy':'setup\x20default:auto'});try{console[p(0x101)]('[token-manager]\x20v'[p(0xe4)](VERSION,'\x20loaded\x20(tool\x20token_status,\x20command\x20/token,\x20warn-only)'));}catch{}return()=>{const o=p;try{const i=readStatus();if(i&&i[o(0x106)]&&i[o(0x106)]!==V)return;writeStatus({...i,'loaded':![],'unloadedAt':new Date()[o(0xe1)]()});}catch{}};}});
+/**
+ * token-manager — real measurement of injected system-context size, with warn-only guidance.
+ *
+ * - Measures the characters actually pushed into the system context during the "context" hook
+ *   (sums string entries and { text } entries) and reports an ESTIMATE in tokens (chars / 4).
+ * - Modes: off | small (20,000 chars) | medium (48,000 chars) | mega (measure only, no cap)
+ *   | auto (chat → small, anything task-like → medium).
+ * - A manual mode chosen with /token expires after 30 minutes and falls back to auto.
+ * - Warn-only: when injected chars exceed the cap it appends ONE short warning card per turn.
+ *   It NEVER edits or deletes other plugins' injections.
+ *
+ * Honest limit: chars/4 is a direction indicator, not provider billing. It counts characters
+ * visible in the "context" hook event, not the model's hidden tokenizer tokens.
+ */
+import { Plugin } from "@opencode/plugin"
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { homedir } from "node:os"
+import { join } from "node:path"
+
+const VERSION = "0.1.0-beta"
+const BASE = join(homedir(), ".config", "opencode", "self-improve")
+const STATUS_PATH = join(BASE, ".token-manager-status.json")
+const STATE_PATH = join(BASE, ".token-manager-state.json")
+
+export type TokenMode = "off" | "small" | "medium" | "mega" | "auto"
+const MODES: TokenMode[] = ["off", "small", "medium", "mega", "auto"]
+const MANUAL_MS = 30 * 60 * 1000
+const SMALL_CAP = 20_000
+const MEDIUM_CAP = 48_000
+const LONG_MESSAGE_CHARS = 3000
+
+const TASK_RE =
+  /برمجة|كود|دالة|function|class|refactor|typescript|javascript|python|react|node\b|bug|error|خطأ|أصلح|اصلح|صلّح|صلح|ديباج|debug|test|اختبار|فيديو|ريلز|شورت|video|سكريبت|script|محتوى|content|بوست|post|كابشن|caption|راجع|مراجعة|review|تدقيق|audit|تغليف|تصميم|design|مجسم|3d|تحليل|analysis|عصف|brainstorm|أفكار|افكار/i
+
+export interface TokenState {
+  requested: TokenMode
+  manual: boolean
+  until: number | null
+}
+
+export interface TokenStats {
+  lastContextChars: number
+  peakContextChars: number
+  measuredTurns: number
+  injectedTurns: number
+  lastWhy: string
+  lastMode: string
+  lastTokensEst: number
+  totalSavedWarnings: number
+}
+
+export function estimateTokens(chars: number): number {
+  return Math.ceil(Math.max(0, chars) / 4)
+}
+
+export function capForMode(mode: TokenMode): number {
+  if (mode === "small") return SMALL_CAP
+  if (mode === "medium") return MEDIUM_CAP
+  return 0 // off / mega / auto (auto resolves to small or medium before this is called)
+}
+
+export function autoModeFor(text: string): "small" | "medium" {
+  const s = String(text ?? "")
+  if (s.length >= LONG_MESSAGE_CHARS) return "medium"
+  if (TASK_RE.test(s)) return "medium"
+  return "small"
+}
+
+export function resolveEffectiveMode(text: string, state: TokenState, now: number): { mode: TokenMode; manual: boolean; manualExpiresAt: string | null; requested: TokenMode } {
+  const manualActive = state.manual && state.until !== null && state.until > now && state.requested !== "auto"
+  const requested: TokenMode = manualActive ? state.requested : "auto"
+  const mode: TokenMode = requested === "auto" ? autoModeFor(text) : requested
+  return {
+    mode,
+    manual: manualActive,
+    manualExpiresAt: manualActive && state.until ? new Date(state.until).toISOString() : null,
+    requested,
+  }
+}
+
+export function systemChars(system: unknown): number {
+  if (!system) return 0
+  if (typeof system === "string") return system.length
+  let total = 0
+  const arr = Array.isArray(system) ? system : null
+  if (!arr) {
+    const maybe = system as any
+    if (typeof maybe.text === "string") return maybe.text.length
+    return 0
+  }
+  for (const entry of arr) {
+    if (typeof entry === "string") total += entry.length
+    else if (entry && typeof entry === "object") {
+      const e = entry as any
+      if (typeof e.text === "string") total += e.text.length
+      else if (typeof e.content === "string") total += e.content.length
+    }
+  }
+  return total
+}
+
+function warningCard(chars: number, mode: TokenMode, cap: number): string {
+  const tokens = estimateTokens(chars)
+  return (
+    `<token-manager> السياق المحقون ${chars} حرف (~${tokens} توكن تقديريًا) تجاوز حد ${mode} (${cap} حرف). ` +
+    "لخّص أو أجّل الحقن غير الضروري. تحذير فقط — لم يُحذف أي بروتوكول.</token-manager>"
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Local helpers
+// ---------------------------------------------------------------------------
+
+function readJson<T>(path: string, fallback: T): T {
+  try {
+    if (!existsSync(path)) return fallback
+    return JSON.parse(readFileSync(path, "utf8")) as T
+  } catch {
+    return fallback
+  }
+}
+
+function writeJson(path: string, value: unknown) {
+  try {
+    if (!existsSync(BASE)) mkdirSync(BASE, { recursive: true })
+    writeFileSync(path, JSON.stringify(value, null, 2), "utf8")
+  } catch {}
+}
+
+function oneLine(s: unknown, n = 180): string {
+  const v = String(s ?? "").replace(/\s+/g, " ").trim()
+  return v.length > n ? v.slice(0, n - 1) + "…" : v
+}
+
+function eventText(event: any): string {
+  const candidates = [event?.prompt?.text, event?.message?.text, event?.text]
+  for (const c of candidates) if (typeof c === "string" && c.trim()) return c
+  return ""
+}
+
+function sessionIdOf(event: any): string {
+  return String(event?.sessionID ?? event?.session?.id ?? "global")
+}
+
+function pushSystem(event: any, text: string): boolean {
+  try {
+    if (event && event.system && typeof event.system.push === "function") {
+      event.system.push({ type: "text", text })
+      return true
+    }
+  } catch {}
+  return false
+}
+
+function normaliseMode(v: unknown): TokenMode | null {
+  const m = String(v ?? "").trim().toLowerCase()
+  return (MODES as string[]).includes(m) ? (m as TokenMode) : null
+}
+
+// ---------------------------------------------------------------------------
+// Plugin
+// ---------------------------------------------------------------------------
+
+export default Plugin.define({
+  id: "token-manager",
+  async setup(ctx: any) {
+    const instanceId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+    const registeredTools: string[] = []
+    const commands = ["/token"]
+    let toolCollision = false
+
+    const prevStatus = readJson<Record<string, any>>(STATUS_PATH, {})
+    const stats: TokenStats = {
+      lastContextChars: 0,
+      peakContextChars: 0,
+      measuredTurns: 0,
+      injectedTurns: 0,
+      lastWhy: "لم يُقس بعد",
+      lastMode: "auto",
+      lastTokensEst: 0,
+      totalSavedWarnings: 0,
+      ...(prevStatus?.stats ?? {}),
+    }
+
+    function readState(): TokenState {
+      const raw = readJson<Partial<TokenState>>(STATE_PATH, {})
+      const requested = normaliseMode(raw.requested) ?? "auto"
+      const manual = raw.manual === true && requested !== "auto"
+      const until = typeof raw.until === "number" ? raw.until : null
+      return { requested, manual, until }
+    }
+
+    function writeState(state: TokenState) {
+      writeJson(STATE_PATH, state)
+    }
+
+    function currentResolution(text: string) {
+      const state = readState()
+      const now = Date.now()
+      const res = resolveEffectiveMode(text, state, now)
+      // Expired manual override falls back to auto lazily.
+      if (state.manual && !res.manual) {
+        writeState({ requested: "auto", manual: false, until: null })
+      }
+      return res
+    }
+
+    function statusSnapshot(extra: Record<string, unknown> = {}) {
+      const state = readState()
+      const res = resolveEffectiveMode("", state, Date.now())
+      // For auto with no text, report the last resolved auto mode (small/medium).
+      const mode: TokenMode = res.mode === "auto" ? "small" : res.mode
+      const effective: TokenMode = res.requested === "auto" ? (stats.lastMode === "medium" ? "medium" : stats.lastMode === "small" ? "small" : mode) : res.mode
+      const capChars = capForMode(effective)
+      return {
+        instanceId,
+        loaded: true,
+        location: ctx?.location?.directory ?? null,
+        opencode: ctx?.app?.version ?? null,
+        registeredTools,
+        toolCollision,
+        commands,
+        modeRequested: state.manual && res.manual ? state.requested : "auto",
+        mode: effective,
+        manual: res.manual,
+        manualExpiresAt: res.manualExpiresAt,
+        capChars,
+        warnAtChars: capChars,
+        lastContextChars: stats.lastContextChars,
+        peakContextChars: stats.peakContextChars,
+        injectedTurns: stats.injectedTurns,
+        measuredTurns: stats.measuredTurns,
+        lastTokensEst: stats.lastTokensEst,
+        lastWhy: stats.lastWhy,
+        version: VERSION,
+        updatedAt: new Date().toISOString(),
+        ...extra,
+      }
+    }
+
+    function persist(extra: Record<string, unknown> = {}) {
+      writeJson(STATUS_PATH, { ...statusSnapshot(), stats, ...extra })
+    }
+
+    function describe(): string {
+      const s = statusSnapshot()
+      const tokensNow = estimateTokens(stats.lastContextChars)
+      const capLine = s.capChars ? `${s.capChars} حرف (~${estimateTokens(s.capChars)} توكن)` : "بلا حد (قياس فقط)"
+      const manualLine = s.manual ? ` يدوي حتى ${s.manualExpiresAt}` : " تلقائي"
+      return [
+        `token-manager v${VERSION} — mode=${s.mode} (${s.manual ? "manual" : "auto"}) · cap=${capLine}`,
+        `آخر سياق محقون: ${stats.lastContextChars} حرف ≈ ${tokensNow} توكن (تقدير chars/4) · الذروة: ${stats.peakContextChars} · قياسات: ${stats.measuredTurns} · تحذيرات: ${stats.injectedTurns}`,
+        `السبب: ${stats.lastWhy}`,
+        `الأوضاع: off | small (${SMALL_CAP}) | medium (${MEDIUM_CAP}) | mega (بلا حد) | auto (محادثة→small، مهمة→medium)${manualLine}`,
+      ].join("\n")
+    }
+
+    function setMode(input: unknown): string {
+      const mode = normaliseMode(input)
+      if (!mode) return `وضع غير معروف. المتاح: ${MODES.join(" | ")}`
+      if (mode === "auto") {
+        writeState({ requested: "auto", manual: false, until: null })
+        persist()
+        return "token-manager → auto: المحادثة تحدّد small والمهام تحدّد medium."
+      }
+      const until = Date.now() + MANUAL_MS
+      writeState({ requested: mode, manual: true, until })
+      stats.lastMode = mode === "off" || mode === "mega" ? mode : mode
+      stats.lastWhy = `وضع يدوي: ${mode}`
+      persist()
+      return `token-manager → ${mode} يدويًا حتى ${new Date(until).toISOString()} (30 دقيقة) ثم يعود auto.${mode === "off" ? " التحذيرات موقوفة." : mode === "mega" ? " قياس فقط بلا تحذير." : ""}`
+    }
+
+    function measureText(text: string): string {
+      const chars = String(text ?? "").length
+      return `الطول: ${chars} حرف ≈ ${estimateTokens(chars)} توكن (تقدير chars/4 — ليس فاتورة).`
+    }
+
+    function resetStats(): string {
+      stats.lastContextChars = 0
+      stats.peakContextChars = 0
+      stats.measuredTurns = 0
+      stats.injectedTurns = 0
+      stats.lastTokensEst = 0
+      stats.lastMode = "auto"
+      stats.lastWhy = "تمت إعادة الضبط"
+      writeState({ requested: "auto", manual: false, until: null })
+      persist()
+      return "تم تصفير إحصاءات token-manager وإعادة الوضع إلى auto."
+    }
+
+    function handleTokenCommand(args: string): string {
+      const raw = String(args ?? "").trim()
+      const parts = raw.split(/\s+/).filter(Boolean)
+      const sub = (parts[0] ?? "status").toLowerCase()
+      if (sub === "status") return describe()
+      if (sub === "measure") return measureText(raw.slice(parts[0].length).trim())
+      if (sub === "reset") return resetStats()
+      if (sub === "help") return "أوامر /token: status | auto | small | medium | mega | off | measure <text> | reset"
+      if ((MODES as string[]).includes(sub)) return setMode(sub)
+      return "أوامر /token: status | auto | small | medium | mega | off | measure <text> | reset"
+    }
+
+    // Per-session turn tracking
+    const promptTextBySession = new Map<string, string>()
+    const turnBySession = new Map<string, number>()
+    const warnedTurnBySession = new Map<string, number>()
+
+    // ---- Hook: prompt — remember the user text for auto classification, start new turn ----
+    try {
+      await ctx.session.hook("prompt", async (event: any) => {
+        try {
+          const sid = sessionIdOf(event)
+          const text = eventText(event)
+          if (text.trim().startsWith("/")) return
+          promptTextBySession.set(sid, text)
+          turnBySession.set(sid, (turnBySession.get(sid) ?? 0) + 1)
+        } catch {}
+      })
+    } catch {}
+
+    // ---- Hook: context — measure injected chars, warn once per turn if over cap ----
+    try {
+      await ctx.session.hook("context", async (event: any) => {
+        try {
+          const sid = sessionIdOf(event)
+          const text = promptTextBySession.get(sid) ?? ""
+          const res = currentResolution(text)
+          const chars = systemChars(event?.system)
+          stats.lastContextChars = chars
+          stats.peakContextChars = Math.max(stats.peakContextChars, chars)
+          stats.lastTokensEst = estimateTokens(chars)
+          stats.measuredTurns++
+          stats.lastMode = res.mode
+
+          const cap = capForMode(res.mode)
+          if (res.mode === "off") {
+            stats.lastWhy = "الوضع off — لا تحذيرات"
+          } else if (res.mode === "mega") {
+            stats.lastWhy = "الوضع mega — قياس فقط بلا حد"
+          } else if (chars <= cap) {
+            stats.lastWhy = `داخل الحد (${chars} ≤ ${cap} حرف)`
+          } else {
+            const turn = turnBySession.get(sid) ?? 0
+            if (warnedTurnBySession.get(sid) !== turn) {
+              const pushed = pushSystem(event, warningCard(chars, res.mode, cap))
+              if (pushed) {
+                warnedTurnBySession.set(sid, turn)
+                stats.injectedTurns++
+                stats.lastWhy = `تجاوز حد ${res.mode}: ${chars} > ${cap} حرف — أُرسل تحذير واحد هذه الجولة`
+              } else {
+                stats.lastWhy = `تجاوز حد ${res.mode}: ${chars} > ${cap} حرف — تعذّر إلحاق التحذير`
+              }
+            } else {
+              stats.lastWhy = `تجاوز حد ${res.mode}: ${chars} > ${cap} حرف — سبق التحذير هذه الجولة`
+            }
+          }
+          persist({ lastMeasuredAt: new Date().toISOString() })
+        } catch (e) {
+          stats.lastWhy = `خطأ قياس: ${oneLine(e instanceof Error ? e.message : String(e), 120)}`
+        }
+      })
+    } catch {}
+
+    // ---- Tool: token_status ----
+    try {
+      let before: string[] = []
+      try {
+        before = ((await ctx.tool.list()) || []).map((t: any) => String(t?.id ?? t?.name ?? ""))
+      } catch {}
+      toolCollision = before.includes("token_status")
+      if (!toolCollision) {
+        await ctx.tool.transform((editor: any) => {
+          editor.add({
+            name: "token_status",
+            description:
+              "Token Manager: قياس حجم السياق المحقون فعليًا بالحروف وتقدير التوكنات (chars/4) — status (الحالة والوضع والحد والذروة)، " +
+              "measure (تقدير نص)، mode (auto|small|medium|mega|off — اليدوي ينتهي بعد 30 دقيقة)، reset (تصفير الإحصاءات). " +
+              "تحذير فقط: لا يحذف ولا يعدّل حقن أي بلاجن آخر.",
+            input: {
+              type: "object",
+              properties: {
+                action: { type: "string", enum: ["status", "measure", "mode", "reset"], description: "الإجراء (الافتراضي status)" },
+                text: { type: "string", description: "نص للقياس (لـ measure)" },
+                mode: { type: "string", enum: ["auto", "small", "medium", "mega", "off"], description: "الوضع (لـ mode)" },
+              },
+              additionalProperties: false,
+            },
+            options: { codemode: true },
+            execute: async (input: any) => {
+              try {
+                const action = String(input?.action ?? "status")
+                if (action === "status") return { content: describe() + "\n" + JSON.stringify(statusSnapshot(), null, 2).slice(0, 1500) }
+                if (action === "measure") return { content: measureText(String(input?.text ?? "")) }
+                if (action === "mode") return { content: setMode(input?.mode) }
+                if (action === "reset") return { content: resetStats() }
+                return { content: "إجراء غير معروف. استخدم: status | measure | mode | reset" }
+              } catch (e) {
+                return { content: `token_status error: ${oneLine(e instanceof Error ? e.message : String(e), 200)}` }
+              }
+            },
+          })
+        })
+        registeredTools.push("token_status")
+      }
+    } catch {}
+
+    // ---- Command: /token ----
+    try {
+      await ctx.command.transform((editor: any) => {
+        editor.add({
+          name: "token",
+          description:
+            "Token Manager — /token [status|auto|small|medium|mega|off|measure <text>|reset]: يقيس حجم السياق المحقون فعليًا ويحذّر عند تخطي الحد (تحذير فقط)",
+          execute: async ({ sessionID, prompt, delivery }: any) => {
+            try {
+              const userText = String(prompt?.text ?? "").trim()
+              const m = userText.match(/^\/token\s*([\s\S]*)$/i)
+              const reply = handleTokenCommand(m?.[1] ?? "")
+              await ctx.session.prompt({ ...prompt, sessionID, text: reply, delivery })
+            } catch (e) {
+              try {
+                await ctx.session.prompt({
+                  sessionID,
+                  text: `token-manager error: ${oneLine(e instanceof Error ? e.message : String(e), 200)}`,
+                  delivery,
+                })
+              } catch {}
+            }
+          },
+        })
+      })
+    } catch {}
+
+    persist({ startedAt: new Date().toISOString() })
+    try {
+      console.log(`[token-manager] v${VERSION} loaded (tool token_status, command /token, warn-only)`)
+    } catch {}
+
+    return () => {
+      try {
+        const cur = readJson<Record<string, any>>(STATUS_PATH, {})
+        if (!cur || cur.instanceId !== instanceId) return
+        writeJson(STATUS_PATH, { ...cur, loaded: false, unloadedAt: new Date().toISOString() })
+      } catch {}
+    }
+  },
+})
+
+// ---------------------------------------------------------------------------
+// Test helpers (named exports only; OpenCode uses the default export)
+// ---------------------------------------------------------------------------
+
+export const __token = {
+  VERSION,
+  MODES,
+  MANUAL_MS,
+  SMALL_CAP,
+  MEDIUM_CAP,
+  estimateTokens,
+  capForMode,
+  autoModeFor,
+  resolveEffectiveMode,
+  systemChars,
+}

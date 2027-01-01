@@ -1,1 +1,438 @@
-const a0K=a0L;(function(Y,L){const F=a0L,p=Y();while(!![]){try{const j=-parseInt(F(0x196))/0x1+parseInt(F(0x1eb))/0x2+-parseInt(F(0x1b8))/0x3*(-parseInt(F(0x214))/0x4)+parseInt(F(0x19d))/0x5+parseInt(F(0x1e6))/0x6*(parseInt(F(0x1f0))/0x7)+parseInt(F(0x18e))/0x8+-parseInt(F(0x1db))/0x9;if(j===L)break;else p['push'](p['shift']());}catch(c){p['push'](p['shift']());}}}(a0Y,0x63ae1));import{createPublicKey as a0p,verify as a0j}from'node:crypto';import{existsSync as a0c,readFileSync as a0E}from'node:fs';import{homedir as a0z}from'node:os';import{join as a0P}from'node:path';const __PB_PRODUCT=a0K(0x215),__PB_PUB=a0K(0x1fd),__PB_BETA='PB1.eyJwcm9kdWN0IjoicHJvYmFjdCIsImN1c3RvbWVyIjoiQkVUQS1QVUJMSUMiLCJpc3N1ZWQiOiIyMDI2LTEyLTI3VDE3OjE0OjAzLjQ1NloiLCJleHBpcmVzIjoiMjAyNy0xMi0yN1QxNzoxNDowMy40NTZaIiwibGljZW5zZUlkIjoiYmV0YS0xeS0yMDI2In0.HZd7_RDHFb01nD4GnV-qiK-D8XHhizzNXomT71wiZyP_zGLEb7PoDwSk4zMwm07ADi_DWdD97gOB59yRiFmICw',__PB_FILE=a0P(a0z(),a0K(0x1ad),a0K(0x1f8),a0K(0x1af));function __pbCheck(Y){const H=a0K;try{const L=String(Y||'')[H(0x1d0)]()[H(0x20f)]('.');if(L['length']!==0x3||L[0x0]!==H(0x1ef))return![];const p=JSON[H(0x1c1)](Buffer[H(0x1bd)](L[0x1],H(0x1bb))['toString'](H(0x213)));if(!p||p['product']!==__PB_PRODUCT)return![];if(p[H(0x18f)]&&Date[H(0x1b3)]()>Date[H(0x1c1)](p[H(0x18f)]))return![];const j=a0p({'key':Buffer['from'](__PB_PUB,H(0x1c2)),'format':H(0x1d2),'type':'spki'});return a0j(null,Buffer[H(0x1bd)](H(0x1f7)+L[0x1],H(0x213)),j,Buffer[H(0x1bd)](L[0x2],'base64url'));}catch{return![];}}function __pbEntitled(){const G=a0K;try{const Y=String(process.env.PROBACT_LICENSE_KEY||'')[G(0x1d0)]();if(Y)return __pbCheck(Y);if(a0c(__PB_FILE)){const L=a0E(__PB_FILE,G(0x213))[G(0x1d0)]();if(L)return __pbCheck(L);}}catch{}return __pbCheck(__PB_BETA);}function a0Y(){const y=['Bg9JyxrPB24','CMfUzg9T','q2HLy2TSAxn0oG','w3zPzgvVlw1HA2vYxsb2','yMXPBMqTz3jHzgvY','q2fYDg9VBIaYrc1PBI0ZrcaO2ypySDIQ2yJzHIdyQ9Mg2kFyPTMkinIV2kFyRTMeinI52kFzHnMfinIR2ytyP9IR2yOP','DhjPBq','C2vSzI1PBxbYB3zL','zgvY','2yFyR9MbinIN2ytzGDMk2k/zITMiinIO2kFzHnMg2luG2kFzHnIT2leGknI52lhyQnMkl9IL2yByRnMe2yRySTMkkq','tw90Aw9UigDYyxbOAwnZic8GuMvTB3rPB24GknMf2yJyTnMginIS2lhyP9Mb2yRzGYK','2kRyUDIW2zhySsdyQTI02lRzITMeifnOywrVDYbwAwrLBYbnywTLCJOG','2ytyPYdySDMg2k/ySsdzHDIO2kFyTnIXinMf2yyG2yFySnMhinIN2ytyPDI22kFzGDIPiokaLcdyQTIU2lFzITI3inMi2kRzInIS2yRzHYdzGDMc2lCU','BgfZDfjVDxrL','ChjVBxb0','2yxzH9IN2lhyQsbHBMLTzs1TywTLCIaOy2fYDg9VBI0Zzc1ZAg9YDcKG2yFzIIdyP9Me2yxzHTMb2zhySnIBinIN2ytzGTIX2kFySsdyQnIN2ytzHDIZ2kFySsdzH9Mg2kCU','C2HHzg93x3zPzgvV','nJKYntqXmg56B2H6Aa','l3nOywrVDW','AM9PBG','Aw5ZDgfNCMfT','ywrK','2kFyS9IQ2lhyRnI5ihbSyxLIB29RinMf2yyGy3jLyxrVCL9WBgf5yM9VAYaOzwrPDgLUzYaRihrYyw5ZAxrPB25Zkq','BM90zxm','2kVzHsdyO9I52k8G2kFzHnIQ2yJyRnMk2yCG2kJyS9IQ2kFzITMeinMi2kFyTTIToIaVC2HHzg93ihjVDxrLihn0EwXLpwjSB2nREtnKFgnHCNrVB24YzdnKFhjLBw90Aw9UFhnOB3j0CW','2lhzHTIV2leGC3rPBgXZinMe2kxyT9IN2lhyP9IQinMf2yhyQTIN2k3zITIPinMi2kRyRDMc2yiG2kJyTDIX2yRzI9INicJzHTI1inI52lhyQnMkl9IU2lFzInI3ksdzGTIO2yqG2kFzHnIX2yByR9IXinIN2ytzG9IN2yxzHa','2lpyQTIN2yRzHcdyTDIX2yRyRsdzITIQ2kZyP9Mi2liG2kRyTDMg2yRzGsdyP9Me2yByTq','DgvZDa','mtjkuLfuAxe','lIdzHnMe2kFyS9IQ2k7yR9IN2yu6ic9ZAgfKB3CGCgXHBIa82yFyR9MbinIN2ytzGDMk2k/zITMipIdyO9MiinIO2kpyR9IN2kKGC2HHzg93x3zPzgvVlIdzHDMe2kFyRDI42kK6inMf2k7yT9Mr2lCV2yxzInIS2zhzHYdzGDMc2lCG4OcuinIN2ytySDMg2k/ySsdyUDIO2leG2yxzH9IN2lhyP9IQinIN2ytzHDIZ2kFySs4','zMfJzwjVB2STDMLYywWTC2vVlwHVB2S','y2fYDg9VBJjKm2q','uMvLBhmGlYbtAg9YDhmGCgfJA2fNAw5NicJyQTI62ytzITMbinMc2lxzITIXkq','odiWodKWA3jbtxfY','DhjHBNnMB3jT','BwvZC2fNzq','zxjYB3i','ueiX','nZCYodyZu1LQsMXj','u2HHzg93ifzPzgvVie1HA2vYicJyTnIN2k/zIcK','zhvYyxrPB25tzwm','2ylyS9Mr2yu6inMh2yJzGYaWltpyQ9IminMc2ytyQcaZltFyQ9IminIT2lpzHs/zHnMi2kGGnY0XmnIRicSGu0zyinI52yByRYdyP9Me2k3ySDMd2kFyQG','u2HHzg93ifzPzgvVie1HA2vYicJyTnIN2k/zIcdIGjqGuhjVyMfJDcbczxrHktOG2yxzInIS2zhzHYdzInMf2k7yT9Mr2lCG2yhzITIV2yRzIcdzHnMd2yqG2lpyQTIN2yRzHnIN2kRzHTINicHIBg9JA3KGm0qGC3rVCNNyJcdzG9IX2kRzInMgidjelwLUltne2iWGuMvTB3rPB24GBw90Aw9UigDYyxbOAwnZ2iWG2lhzITMe2liV2ltzInIX2kRyS9IminIQ2ylzITMk2yuG2kRyUTMe2yRzGsdzGTIO2yqG2kFzHnIQ2lxzInMk2lhyJcdzHDMi2yByQTIN2kWV2kFzHTIQ2ylyP9Me2kFyQIKUinMk2lhyRnI5inIN2ytzHDIZ2kFySsaRinIN2ytzHDMh2kFySDIN2kOG2ytzHnIQ2k3zHDMk2yqGkYbdAgvJA2XPC3qG2kRzHTMb2yRySc4G2ytyPYdzITIX2yByR9IXinMi2ytyPYdzITMi2ytzKDIVinMi2lpyP9IM2lCG2kJzHTMb2lpzHYdIGjqG2kFzHnIQ2yBzGDMk2laG2lNyQnIXinIN2ytzHDMh2kFySDIN2kOG2kFzHnMf2yJyRnMr2yFyQs4G2kpyS9Mf2kFyOsdcQ21HDMvUWRSG2kRzJ9I52lhyTIdyQnIN2lpzHsbtAgfKB3CGkgfSAwfZinI52lhyTIdzGDMc2lFyJcdyP9Me2kpyTDMi2yqG2ytyPYdyQTMp2ytzHDIZks4','CMvTB2nU','2k3yR9Mr2k8G2kFzHnMf2k/yQsdzInIN2ytyO9IO2lNyP9IVicJzHDIR2ytzI9INideWinIR2yJyP9Mg2y0G2lNzHDMi2k/zIIaXmdGWW5CXotiWieaZmgzWCYa9idmWmcdyPDI32kFySsK','ueiXlG','B3bLBMnVzgu','2k3yRYdyTDIX2yRyRtOG2yFySnMhinIN2ytyPDI22kFzGDIPinIQ2k7yT9Mr2lCG2yJyQTMi2kZzKDMhinMb2ylyTYdIGjqG2ytyPYdyQTIX2yByR9IXinMi2ytyPYdyQTMi2ytzKDIVinMi2lpyP9IM2lCUinIJ2yOG2kFyR9I52kFyOsdzHTIS2kFyRsdzITMd2yJzHIdyQnI52k8G2k/zHnMk2yqG2kRyTnI62yRzHcdzGDI52ytzIIdzHDMginIN2ytzHDMh2kFySDIPinIN2ytzHDMg2yhzKDIW2kKU','CM91DgvYl3bSyw5UzxiGB25SEsdIGjqGBMv2zxiGCMvUzgvYCYbKAxjLy3rSEtSGBwf2zw4TpLnOywrVDYbKAxnWBgf5igfSAwfZzxmGB25SEsWGB3jPz2LUywXZihvUDg91y2HLza','yMXVy2T5ltnKlxn0B3j5lxzPzgvV','CgXHBG','tunVD0jrwurlmLz3qxLfqwCVn2D3Bdr5CKPhvvjXtJHhn21pEur2yKyYtdDnsY8WzJfVtJbvr2y1mJq9','zgvMAw5L','z29HBa','2kFzHnMh2k/zGtOG','u2HHzg93','q2HHCMfJDgvYihnOzwv0CYaRigjLyxqGDgfIBguGkYbZDg9YEwjVyxjKinIR2yuG2lhzHTIV2le','yMXVy2T5m2q','u2HHzg93ifzPzgvVie1HA2vYicJyTnIN2k/zIcKG4OcuinIS2kFzH9IYlIdyP9Me2kpzHTMf2kFyTZOG','z2vUzxjPyW','Aw5ZDgfUy2vjza','2kFzHnMf2k/yQsdyP9Me2yxyT9Me2yJyQnIPoIa','C3r5Bgu','2ltyUTMr2yqGz3jHzgvFCgfJAZOGmYdzHDIT2ypzKDMf2yRzHIdyO9I52yxzIDIminIJ2k/zHnIPinIT2lhzGDMk2kNyJcdyUDMe2kFyRcdyP9Me2kpyTTI52yeG2yhzGTI3','Bwf0y2G','w3zPzgvVlw1HA2vYxsb0B29SoIa','CM91Dgu','CM91DgvYl3bSyw5UzxiGB25SEsdIGjqGCMvUzgvYAw5NihzPysbYB3v0zwqGC2TPBgXZlcbUzxzLCIbKAxjLy3q','rwrPDgLUzYaMihrYyw5ZAxrPB25ZicJzHDMi2yByQTIN2kWG2yJyP9Mg2kRzGTIN2ytyP9IQkq','C3bSAxq','2yxzHnIN2k3yUnIPoIa','2lhzHTIV2leG2ypyP9Mf2yqGkYbMzNbYB2jLicJzHDIV2kKV2kpyQnI52kFyRY/yTDMi2kOPicSG2kFyS9IQ2k7ySDIN2kWG2kxyT9IN2lhyP9IQinMe2ytzGDIT2lu','2ypyP9Mf2yRySDIN2kOG2yxzHTIY2ytzGTIPinMi2yxyPnIR2lhyP9IQinI12yJyQTMk2kKG2yxySDMd2zhyQnIPicHtrLGP','DxrMoa','mJmXndy4tfLQAhb2','ChjVyMfJDa','2kFzHnMf2lpyP9IXinMi2kFzHnMf2yFyP9IX2kFyQIaO2ytzHnIU2lFyQsdyP9Me2ypyP9Mf2ytyQsdyP9IZ2kRyRTIV2yuGCgXHBIK6','BNvTyMvY','2ylzITMr2yuG2kFzHnIQ2lRzHnMk2yeG2ylyQnMeinIN2ytyQTI12yJzITIXinIO2kpyR9IN2kKGz3jHzgvFCgfJAYaO2kpyTTI52yeG2yxyUDMk2kFySsaRinIL2lNyP9IV2kKG2ypyQTIN2kJyQsdzInIN2k3yR9IPksdIGjqG2kZzInIV2kKG4OMGinIN2yByQTI02kFySq','2kFzHnIX2yByR9IXinI52kJySsdyRTI3inIJ2yByP9IO2yRyQcdyP9Me2yxzH9IN2lhyQsaOvgHYzwuUANmVuMvTB3rPB24PiokaLcdzH9IW2yCG2kFzHnIL2lByP9Mb2kKG2kRyRTI32lCG2yJyQTMi2kZzKDMhinMb2ylyTY4','y3jLyxrVCI1ZDhvKAw8','C2HVCNrZ','C3rYAw5NAwz5','2ylyTDMrinIN2ytzHDMk2kOV2kFzHnIT2ltzIcdyUDMg2k8G2kFzHnI22lhyQnIN2kRyJcdyP9IT2yhyUcdyPDMk2ylyP9I5inIN2ytzH9Mi2ym','C2TPBgXZ','ExqTC2HVCNrZ','BgfIzwW','mti3mtCWnhjiy2jACG','zxHWAxjLCW','y2HLy2TSAxn0','2kRyRDMc2yiG2yxzHIdyTnIN2ltyP9IQinIO2k/zInMginI12yJyQIaOC2LSzw50ignOzwnRksdyO9Mi2yqGnsdyQ9Mi2kFzHTMn','u2HHzg93ifjLzwXZ','Ew91DhvIzq','ChvZAa','DMvYC2LVBG','mJKXode2z3rlvu1u','CMvTB3rPB24','CgfJA2fNAw5N','y29Uy2f0','2ylyTDIPinMc2lxzITIX2kKGFJu1ltCWinIR2kFzHTMk2kKG2lNzHDMi2k/zIIaRinIX2kFzInMninI12yJyQTMkicSG2yxzInIZ2yRzGTMjinMf2lpzITIX2kK','Dg9ju09tDhjPBMC','BwfW','mty2mdGZnwPOAKvXrG','uMvTB3rPB24G2yRyRDIQ2kFyRcdyQTIU2lFzII/zHDI52kFzITMg2kKG2kJzGhn0AwXSCYdyO9Mi2ytzI9INinIT2kRzIsdzHnINinIQ2lBzITI5inIN2ytzHDMi2kFySDIVinI52ytzIsdyO9IU2lFyP9IHinIO2lxySDMk2kKU','DMfSDwvZ','zMfJzwjVB2S','inIR2kFzHTMk2kK','Dg9tDhjPBMC','CgXHDgzVCM0','C3rHDhvZ','zM9YrwfJAa','ic0G','2yFzInMdinIJ2yJzHcaZinIR2yJyP9Mg2y0G2kJyQ9Me2kFyQYdyT9IO2ylyP9IQicJyQnI12lhzII/yTDMi2kRzII/zHTI12yOPicSG2lNzHTMi2kFzHIdzInMd2kFyQnI02yyGu0vp','A2v5CW','BgLZDa','u2HHzg93ifzPzgvVie1HA2vYiokaLcaVC2HHzg93ifTWBgfUFhjVDxrLxsa82yFyR9MbinIN2ytzGDMk2k/zITMipIaO2yxzInIS2zhzHYdyS9IQ2kFzITMe2kFyQIdyP9Me2yhzITIV2yRzIcaRinIU2lFyQDIBinIO2ytyPYdzInIZ2yRyTYa9inIN2ytyRDIN2ytyQsK','2kRyTDIV2yRySsdzInMf2lNyP9Mk2yByQsdyPDI32kFySDIN2kOG2yxzGDIQ2kFyRDMk2kKG2ylyQnMeinIN2ytzHTI02le','qMXVy2T5idneihn0B3j5ihnOB3j0icJzHDIS2lpzHDIN2kOGm0qP','lMnVBMzPzW','zwrPDgLUzW','ChjVyMfJDc5SAwnLBNnL','vMLKzw8GCgXHBIaO2k7yT9IPinI52kFzHDIPkq','Aw5JBhvKzxm','2kFzHnMf2k/yQsdyP9Me2yxyT9Me2yJyQnIPinIO2kFzHnIR2yJyP9Mg2yOGknIN2k7yQTMk2kFySDMkkq','BM93','imk3ia','2yFySnMhinIN2ytyPDI22kFzGDIPinIQ2lhyTnIVinMe2ytzHDMh2kFySDIPinMi2ytyPYdyQTMg2kRyRcdyP9Me2yhzITIV2yRzIcdyQnMg2yhyS9Mh2kCU','zgLYzwn0B3j5','CMvTB2nUlxzPzgvV','mtHWu1vOvxO','DMLKzw8TBwfRzxi','C3rYAw5N','yMfZzty0DxjS','2kFzHnIV2lhyRnIN2kOG2lhyO9MkinMg2yxyP9IW2kWG2yJyTDMb2yOG2lRzITIXinMf2lNyP9Mk2lhyMYdyP9Me2ylySDIN2leG2kFzHnMg2yFyP9IM2yOG2kJyTnIX2yOU','zNjVBq','2k7yT9IPinIN2ytyQTMg2yhzITIWoG','Bg9N','u2HHzg93ifjLzwXZicHKAxnWBgf5igfSAwfZksa9ig1HDMvUlxjLzwXZlxnRAwXSlwnYzwf0B3iG2kFzHnIJ2lxzHnMkinIV2yJzHIdyO9MkinIQ2lNyR9Mk2yqU','CgfYC2u','yMfZzty0','ywn0Aw9U','2kFzHnMf2yFyP9IX2kFyQIdzHnMe2kRyRDMf2yRzHdOG','CMvWBgfJzq','yw5PBwuTBwfRzxi','2ltyRTI12yRyP9IQinMd2lhyQTMi2yyG2yxyS9I32k3yQsdyR9IN2k7zHcdyUDIN2ytzHsaZrcdzHDMe2yJzHIdyQnIU2lFzInI3inIT2kJySsaRinI52yxzGIdzHDMk2k/yP9Mg2yO','2kFyRnMf2lKG2kFzHnIT2ylzInMeinIN2ytyPDMe2llyP9Mf2yRyQtOG2yFzInMdinMf2yByT9Mi2yiV2yByTsdyTnIN2ltyQs/yQnI12lhzITIminI52yBzInIN2yByJcdzG9IN2kJyTnMg2iWG2kVzHDMg2yRzHnIminMf2yByTDIP2iWG2ytyUTIP','u2HHzg93ifzPzgvVie1HA2vYicJyTnIN2k/zIcKG4OcuinIN2ytzHDIZ2kFyStOG'];a0Y=function(){return y;};return a0Y();}import{Plugin}from'@opencode/plugin';import{existsSync,mkdirSync,readFileSync,writeFileSync}from'node:fs';import{homedir}from'node:os';import{join}from'node:path';const VERSION='0.11.0-beta',BASE=join(homedir(),a0K(0x1ad),a0K(0x1f8),a0K(0x1d1)),STATUS=join(BASE,'.video-maker-status.json');function readStatus(){try{return existsSync(STATUS)?JSON['parse'](readFileSync(STATUS,'utf8')):{};}catch{return{};}}function writeStatus(Y){const h=a0K;try{if(!existsSync(BASE))mkdirSync(BASE,{'recursive':!![]});writeFileSync(STATUS,JSON['stringify']({...Y,'version':VERSION,'updatedAt':new Date()[h(0x19b)]()},null,0x2),h(0x213));}catch{}}function bumpStatus(Y){try{writeStatus({...readStatus(),...Y});}catch{}}const DISPLAY_ALIASES={'maven-reels-skill-creator':a0K(0x192)};function displayAlias(Y){const T=a0K;if(DISPLAY_ALIASES[Y])return DISPLAY_ALIASES[Y];if(/maven/i[T(0x1e5)](Y))return T(0x201)+Y[T(0x1c5)](/maven/gi,'')[T(0x1c5)](/^[-_\s]+/,T(0x1a6));return Y;}const ROUTES={'blocky3d':{'route':'blocky3d','label':a0K(0x1ac),'skills':[a0K(0x1fb)],'checklist':['عناوين/مرشحو\x20قصص\x20→\x20سكريبت\x20حسب\x20hook\x20قواعد\x20المنصة','تعليق\x20صوتي\x20(VO)\x20بالأسلوب\x20المطلوب\x20+\x20ترجمة\x20كلمة-كلمة',a0K(0x202),'مراجعة\x20جودة\x20مسجلة\x20الدرجات\x20قبل\x20أي\x20ادعاء\x20نجاح\x20(qa/align)'],'notes':[a0K(0x219)]},'cartoon2d3d':{'route':'cartoon2d3d','label':a0K(0x1cf),'skills':[a0K(0x1c6)],'checklist':[a0K(0x19a),a0K(0x1c7),a0K(0x212),a0K(0x1ab)],'notes':[a0K(0x1d9)]},'remotion':{'route':'remotion','label':a0K(0x1d4),'skills':[a0K(0x1f5),a0K(0x1b7)],'checklist':[a0K(0x1f6),a0K(0x1f3),a0K(0x1e3),a0K(0x211)],'notes':[a0K(0x19e)]},'shorts':{'route':a0K(0x188),'label':a0K(0x1ea),'skills':['ig-reel',a0K(0x18c),a0K(0x1e8),'youtube-viral-seo-hook'],'checklist':[a0K(0x1a7),'سكريبت\x20قصير\x20بضربات\x20زمنية\x20ونص\x20على\x20الشاشة',a0K(0x218)],'notes':[a0K(0x1c0)]},'packaging':{'route':a0K(0x198),'label':'Packaging\x20grade-before-film\x20(تقييم\x20قبل\x20التصوير)','skills':[a0K(0x21a),a0K(0x1ce)],'checklist':[a0K(0x1c8),a0K(0x209),'لا\x20ادعاءات\x20انتشار\x20—\x20الحكم\x20استشاري\x20و«جودة\x20تغليف\x20≠\x20انتشار»'],'notes':[a0K(0x1bc)]},'editing':{'route':a0K(0x1ae),'label':a0K(0x20e),'skills':[a0K(0x21a)],'checklist':[a0K(0x1e0),a0K(0x18a),a0K(0x191)],'notes':[a0K(0x1b5)]},'generic':{'route':a0K(0x205),'label':a0K(0x1b0),'skills':[a0K(0x21a)],'checklist':['حدّد:\x20المنصة؟\x20المدة؟\x20الستايل\x20(blocky\x203D\x20/\x20كرتون\x202D-in-3D\x20/\x20موشن\x20/\x20قصير)؟',a0K(0x1e2)],'notes':[a0K(0x1d6)]}},STYLE_ALIASES={'blocky3d':a0K(0x203),'blocky':'blocky3d','3d-story':a0K(0x203),'blocky-3d':a0K(0x203),'cartoon2d3d':a0K(0x1e9),'cartoon':a0K(0x1e9),'2d3d':a0K(0x1e9),'anime':a0K(0x1e9),'remotion':a0K(0x197),'motion':a0K(0x197),'remocn':'remotion','shorts':a0K(0x188),'reels':a0K(0x188),'short':a0K(0x188),'reel':a0K(0x188),'packaging':a0K(0x198),'grade':a0K(0x198),'grader':a0K(0x198),'editing':a0K(0x1ae),'edit':a0K(0x1ae)},KEYWORD_RULES=[{'route':a0K(0x203),'re':/blocky|روبلكس|مجسم|بلوك/i},{'route':a0K(0x1e9),'re':/كرتون|cartoon|2d.*3d|anime|أنمي/i},{'route':a0K(0x197),'re':/موشن|motion|remotion|remocn|جرافيك.*حركة/i},{'route':a0K(0x198),'re':/قيّم|قيم|تغليف|grade|grader|ثمنيل|عنوان.*قبل.*تصوير/i},{'route':'editing','re':/مونتاج|انتقالات|editing|transitions|قص.*فيديو/i},{'route':a0K(0x188),'re':/ريلز|شورتس|reels|shorts|هوك|hook/i}];function a0L(Y,L){Y=Y-0x188;const p=a0Y();let j=p[Y];if(a0L['TYxjwT']===undefined){var c=function(P){const U='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let f='',V='';for(let J=0x0,N,n,A=0x0;n=P['charAt'](A++);~n&&(N=J%0x4?N*0x40+n:n,J++%0x4)?f+=String['fromCharCode'](0xff&N>>(-0x2*J&0x6)):0x0){n=U['indexOf'](n);}for(let s=0x0,d=f['length'];s<d;s++){V+='%'+('00'+f['charCodeAt'](s)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(V);};a0L['ntwVLt']=c,a0L['cciAFZ']={},a0L['TYxjwT']=!![];}const E=p[0x0];a0L['ULcScx']!==E&&(a0L['cciAFZ']={},a0L['ULcScx']=E);const z=a0L['cciAFZ'][Y];return z===undefined?(j=a0L['ntwVLt'](j),a0L['cciAFZ'][Y]=j):j=z,j;}function routeVideo(Y){const Q=a0K,L=String(Y?.[Q(0x208)]||'')[Q(0x1d0)]()['toLowerCase']();if(L&&STYLE_ALIASES[L])return ROUTES[STYLE_ALIASES[L]];const j=String(Y?.['goal']||'');for(const E of KEYWORD_RULES){if(E['re']['test'](j))return ROUTES[E[Q(0x20c)]];}const c=String(Y?.['platform']||'')[Q(0x1d0)]()['toLowerCase']();if(c==='fb'||c==='yt'||c==='ig'||c===Q(0x1a0)||c===Q(0x193)||c===Q(0x1de)){if(/قصير|short|reel/i[Q(0x1e5)](j))return ROUTES[Q(0x188)];}return ROUTES[Q(0x205)];}function envAdaptNote(){return'تكيّف\x20البيئة:\x20أصلية\x20على\x20OpenCode\x20V2\x20فقط.\x20على\x20Claude\x20Code\x20يُستخدم\x20النموذج\x20الذي\x20يأمر\x20به\x20المستخدم\x20(مثل\x20Sonnet/Opus)\x20مع\x20تقسيم\x20المهام\x20حسب\x20قدرة\x20كل\x20نموذج؛\x20وعوامل\x20أخرى\x20(Codex/Antigravity)\x20تثبّت\x20الحزمة\x20على\x20OpenCode\x20عبر\x20INSTALL_FOR_AGENT.md\x20—\x20لا\x20يوجد\x20دعم\x20native\x20مُدّعى\x20للمنصات\x20الأخرى.';}function buildPlan(Y){const C=a0K,L=routeVideo(Y),p=L[C(0x18b)][C(0x19c)](c=>DISPLAY_ALIASES[c]?''[C(0x199)](displayAlias(c),'\x20(')['concat'](c,')'):c),j=[];j[C(0x194)](C(0x1c9)[C(0x199)](L[C(0x18d)],'\x20[')['concat'](L[C(0x20c)],']'));if(Y?.[C(0x1ff)])j['push'](C(0x200)[C(0x199)](String(Y[C(0x1ff)])[C(0x1d0)]()));if(typeof Y?.['durationSec']===C(0x217)&&Y['durationSec']>0x0)j[C(0x194)](C(0x207)[C(0x199)](Y[C(0x1f2)],C(0x1a1)));j[C(0x194)]('المهارات\x20للتحميل:\x20'[C(0x199)](p['join']('،\x20'))),j[C(0x194)](C(0x1be)),L[C(0x190)][C(0x1a5)]((E,z)=>j[C(0x194)](''[C(0x199)](z+0x1,'.\x20')[C(0x199)](E)));for(const c of L[C(0x1e1)])j[C(0x194)](C(0x210)['concat'](c));return j['push'](C(0x1f9)),j[C(0x194)](envAdaptNote()),j['join']('\x0a');}export default Plugin[a0K(0x1fe)]({'id':a0K(0x1b9),async 'setup'(Y){const a=a0K;if(!__pbEntitled()){try{console[a(0x1bf)]('[probact]\x20license\x20required\x20or\x20beta\x20expired\x20—\x20plugin\x20disabled\x20(see\x20/probact)');}catch{}return;}const L=Date[a(0x1b3)]()['toString'](0x24)+Math[a(0x1cb)]()[a(0x1a2)](0x24)['slice'](0x2,0x7);let p=![],j=![];try{let c=[];try{c=(await Y['tool'][a(0x1a9)]()||[])[a(0x19c)](E=>String(E?.['id']??E?.['name']??''));}catch{}j=c[a(0x1b1)](a(0x1da)),!j&&(await Y['tool'][a(0x1ec)](E=>{const R=a;E['add']({'name':R(0x1da),'description':R(0x1f4),'input':{'type':'object','properties':{'action':{'type':R(0x1ba),'enum':['status',R(0x20c),R(0x1fc)],'description':'status=حالة\x20وأنماط\x20متاحة\x20·\x20route=المسار\x20والمهارات\x20·\x20plan=خطة\x20تنفيذ\x20كاملة'},'goal':{'type':R(0x1ba),'description':R(0x1d3)},'platform':{'type':R(0x1ba),'enum':['fb','yt','ig',R(0x205)],'description':'المنصة\x20إن\x20عُرفت'},'style':{'type':'string','enum':['blocky3d',R(0x1e9),R(0x197),R(0x188),R(0x198),'editing'],'description':R(0x1e4)},'durationSec':{'type':R(0x217),'description':R(0x1b2)}},'additionalProperties':![]},'options':{'codemode':!![]},'execute':async z=>{const r=R;try{const P=String(z?.[r(0x1c3)]||r(0x20c)),U={'goal':typeof z?.['goal']===r(0x1ba)?z[r(0x1ff)]:undefined,'platform':typeof z?.[r(0x1a3)]===r(0x1ba)?z[r(0x1a3)]:undefined,'style':typeof z?.[r(0x208)]===r(0x1ba)?z[r(0x208)]:undefined,'durationSec':typeof z?.[r(0x1f2)]===r(0x217)?z[r(0x1f2)]:undefined};if(P===r(0x1a4)){const J=readStatus();return{'content':JSON[r(0x189)]({'loaded':!![],'version':VERSION,'displayName':r(0x1f1),'styles':Object[r(0x1a8)](ROUTES),'routes':Object[r(0x19f)](ROUTES)[r(0x19c)](N=>({'route':N[r(0x20c)],'label':N[r(0x18d)],'skills':N[r(0x18b)]})),'displayAliases':DISPLAY_ALIASES,'lastRoute':J?.[r(0x1d7)]??null,'note':r(0x20d),'env':envAdaptNote()})};}const f=routeVideo(U);bumpStatus({'lastRoute':f[r(0x20c)],'lastGoal':String(U[r(0x1ff)]||'')['slice'](0x0,0xc8),'lastAction':P});if(P===r(0x1fc))return{'content':buildPlan(U)};const V=f[r(0x18b)][r(0x19c)](N=>DISPLAY_ALIASES[N]?''[r(0x199)](displayAlias(N),'\x20(')[r(0x199)](N,')'):N);return{'content':['Shadow\x20Video\x20Maker\x20(شادو)\x20—\x20المسار:\x20'[r(0x199)](f['label'],'\x20[')['concat'](f[r(0x20c)],']'),r(0x1c4)[r(0x199)](V[r(0x1dd)]('،\x20')),r(0x1cc),...f[r(0x190)][r(0x19c)]((N,n)=>''[r(0x199)](n+0x1,'.\x20')[r(0x199)](N)),...f[r(0x1e1)][r(0x19c)](N=>'ملاحظة:\x20'[r(0x199)](N)),envAdaptNote()][r(0x1dd)]('\x0a')};}catch(N){return{'content':r(0x1d5)[r(0x199)](N instanceof Error?N['message']:String(N))};}}});}),p=!![]);}catch(E){try{console[a(0x1ee)](a(0x20b)+(E instanceof Error?E[a(0x1ed)]:String(E)));}catch{}}try{await Y['command'][a(0x1ec)](z=>{const x=a;z[x(0x1df)]({'name':'shadow','description':x(0x1aa),'execute':async({sessionID:P,prompt:U,delivery:f})=>{const b=x;try{const V=String(U?.['text']??'')[b(0x1d0)](),J=V[b(0x20a)](/^\/shadow\s*([\s\S]*)$/i),N=(J?.[0x1]??'')[b(0x1d0)]();let n;if(!N){const A=Object[b(0x19f)](ROUTES)['map'](s=>''['concat'](s[b(0x20c)],':\x20')[b(0x199)](s[b(0x18d)]))[b(0x1dd)](b(0x1b4));n=b(0x204)['concat'](A,b(0x1e7));}else{const s=/^plan\b/i[b(0x1e5)](N),d=N['replace'](/^(plan|route)\s*/i,'')['trim']()||N;n=buildPlan({'goal':d});if(!s)n=n[b(0x1c5)]('خطة\x20التنفيذ:',b(0x216));}await Y['session'][b(0x1d8)]({...U,'sessionID':P,'text':'أعرض\x20الرد\x20التالي\x20للمستخدم\x20كما\x20هو\x20(بلا\x20إضافة):\x0a'[b(0x199)](n),'delivery':f});}catch{}}});});}catch{}try{writeStatus({'instanceId':L,'loaded':!![],'location':Y?.[a(0x1ca)]?.[a(0x1b6)]??null,'opencode':Y?.['app']?.[a(0x195)]??null,'registeredTools':p?[a(0x1da)]:[],'toolCollision':j,'commands':[a(0x1dc)],'displayName':'Shadow\x20Video\x20Maker\x20(شادو)','styles':Object['keys'](ROUTES),'displayAliases':DISPLAY_ALIASES,'lastRoute':null,'lastGoal':null,'note':a(0x1fa)});}catch{}try{console[a(0x1bf)](a(0x1cd)[a(0x199)](VERSION,'\x20loaded\x20(Shadow\x20Video\x20Maker\x20شادو\x20—\x20tool\x20shadow_video,\x20command\x20/shadow,\x20router\x20only)'));}catch{}return()=>{const u=a;try{const z=readStatus();if(z&&z[u(0x206)]&&z[u(0x206)]!==L)return;writeStatus({...z,'loaded':![],'unloadedAt':new Date()[u(0x19b)]()});}catch{}};}});
+/**
+ * Shadow Video Maker — Probact Suite (Beta). Display name: Shadow (شادو).
+ * Style router + planner for video work: maps a goal/platform/style to the
+ * right installed skills and an execution checklist. It plans and routes
+ * only — it never renders, generates media, or runs FFmpeg/Remotion itself;
+ * rendering happens through the routed skills/pipelines, and any success
+ * claim requires real run evidence. Display aliases only: any original
+ * skill whose name contains "maven" is shown as "Shadow …"; originals are
+ * never renamed, edited, or deleted.
+ */
+import { Plugin } from "@opencode/plugin"
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
+import { homedir } from "node:os"
+import { delimiter, join } from "node:path"
+
+const VERSION = "0.11.0-beta"
+const BASE = join(homedir(), ".config", "opencode", "self-improve")
+const STATUS = join(BASE, ".video-maker-status.json")
+
+function readStatus(): any {
+  try {
+    return existsSync(STATUS) ? JSON.parse(readFileSync(STATUS, "utf8")) : {}
+  } catch {
+    return {}
+  }
+}
+
+function writeStatus(extra: Record<string, unknown>) {
+  try {
+    if (!existsSync(BASE)) mkdirSync(BASE, { recursive: true })
+    writeFileSync(STATUS, JSON.stringify({ ...extra, version: VERSION, updatedAt: new Date().toISOString() }, null, 2), "utf8")
+  } catch {}
+}
+
+function bumpStatus(patch: Record<string, unknown>) {
+  try {
+    writeStatus({ ...readStatus(), ...patch })
+  } catch {}
+}
+
+const DISPLAY_ALIASES: Record<string, string> = {
+  "maven-reels-skill-creator": "Shadow Reels",
+}
+
+function displayAlias(name: string): string {
+  if (DISPLAY_ALIASES[name]) return DISPLAY_ALIASES[name]
+  if (/maven/i.test(name)) return "Shadow" + name.replace(/maven/gi, "").replace(/^[-_\s]+/, " - ")
+  return name
+}
+
+type Route = {
+  route: string
+  label: string
+  skills: string[]
+  checklist: string[]
+  notes: string[]
+}
+
+const ROUTES: Record<string, Route> = {
+  blocky3d: {
+    route: "blocky3d",
+    label: "Blocky 3D story short (مجسمات 3D)",
+    skills: ["blocky-3d-story-video"],
+    checklist: [
+      "عناوين/مرشحو قصص → سكريبت حسب hook قواعد المنصة",
+      "تعليق صوتي (VO) بالأسلوب المطلوب + ترجمة كلمة-كلمة",
+      "Character sheets + beat table + storyboard ثم رندر",
+      "مراجعة جودة مسجلة الدرجات قبل أي ادعاء نجاح (qa/align)",
+    ],
+    notes: ["الرندر عبر خط أنابيب المهارة (Three.js/Remotion) — هذه الإضافة تخطط وتوجّه فقط."],
+  },
+  cartoon2d3d: {
+    route: "cartoon2d3d",
+    label: "Cartoon 2D-in-3D (كرتون ثنائي داخل عالم ثلاثي)",
+    skills: ["anime-maker"],
+    checklist: [
+      "قصة قصيرة ~55-70 ثانية عمودي + راوٍ صوتي + موسيقى مسيرة",
+      "شخصيات كرتون مسطحة داخل عالم 3D ملون بخطوط حبر + عمق ميداني",
+      "كاميرات منزلقة ومؤثرات صوتية مركّبة (SFX)",
+      "تصدير ومعاينة إطارات مفتاحية قبل النشر",
+    ],
+    notes: ["مهارة anime-maker (cartoon-3d-short) هي المنفّذ؛ القرار بالمسار هنا."],
+  },
+  remotion: {
+    route: "remotion",
+    label: "Motion graphics / Remotion (موشن جرافيك)",
+    skills: ["remocn", "remocn-video"],
+    checklist: [
+      "حدّد المدة والأبعاد (مثلًا 10 ثوانٍ عمودي 1080×1920 @30fps = 300 إطار)",
+      "قسّم: هوك 0-3ث، قلب 3-7ث، حسم/لوب 7-10ث + SFX عند الحركات",
+      "رندر stills لإطارات مفتاحية وتحقق بصريًا (نص عربي/خطوط) قبل الرندر الكامل",
+      "رندر كامل + ffprobe (مدة/أبعاد/صوت) + استخراج إطارات للفحص",
+    ],
+    notes: ["Remotion يحتاج تخطي/معاينة بـstills أولًا حتى لا تضيع الموارد على أخطاء بصرية."],
+  },
+  shorts: {
+    route: "shorts",
+    label: "Reels / Shorts packaging (تغليف قصير)",
+    skills: ["ig-reel", "yt-shorts", "facebook-viral-seo-hook", "youtube-viral-seo-hook"],
+    checklist: [
+      "هوك أول 3 ثوانٍ بثلاث طبقات (بصري/صوتي/نصي) + عنوان وكابشن SEO",
+      "سكريبت قصير بضربات زمنية ونص على الشاشة",
+      "قيّم التغليف قبل التصوير بأداة grade_pack (أضعف معيار + إعادة كتابة واحدة) — جودة ≠ انتشار",
+    ],
+    notes: ["Shadow Reels (display alias) = maven-reels-skill-creator الأصلي دون أي تعديل."],
+  },
+  packaging: {
+    route: "packaging",
+    label: "Packaging grade-before-film (تقييم قبل التصوير)",
+    skills: ["creator-studio", "blind-grader"],
+    checklist: [
+      "اجمع الحقول الإلزامية: هوك منطوق/نص شاشة/بصري، عنوان، كابشن، ثمنيل، منصة، لغة",
+      "شغّل grade_pack: 3 محكّمين أعمى، أدلة حرفية، علاج الأضعف فقط",
+      "لا ادعاءات انتشار — الحكم استشاري و«جودة تغليف ≠ انتشار»",
+    ],
+    notes: ["الدرجات رأي نماذج وصفي غير معاير؛ القرار النهائي بشري."],
+  },
+  editing: {
+    route: "editing",
+    label: "Editing & transitions (مونتاج وانتقالات)",
+    skills: ["creator-studio"],
+    checklist: [
+      "استرجع playbook من creator_playbook (editing + transitions)",
+      "قصّ الميت/الحشو عند الضربات، احفظ إيقاع الهوك",
+      "تحقق من شاشات بدون صوت (silent check) أول 5 ثوانٍ",
+    ],
+    notes: ["هذه الإضافة ترشد للمهارة ولا تنتج الفيديو بنفسها."],
+  },
+  generic: {
+    route: "generic",
+    label: "Video plan (خطة عامة)",
+    skills: ["creator-studio"],
+    checklist: [
+      "حدّد: المنصة؟ المدة؟ الستايل (blocky 3D / كرتون 2D-in-3D / موشن / قصير)؟",
+      "ثم أعد التوجيه بستايل واضح: /shadow route style=blocky3d|cartoon2d3d|remotion|shorts",
+    ],
+    notes: ["لا رندر مباشر من هذه الإضافة — تخطيط وتوجيه فقط."],
+  },
+}
+
+const STYLE_ALIASES: Record<string, string> = {
+  blocky3d: "blocky3d", blocky: "blocky3d", "3d-story": "blocky3d", "blocky-3d": "blocky3d",
+  cartoon2d3d: "cartoon2d3d", cartoon: "cartoon2d3d", "2d3d": "cartoon2d3d", anime: "cartoon2d3d",
+  remotion: "remotion", motion: "remotion", remocn: "remotion",
+  shorts: "shorts", reels: "shorts", short: "shorts", reel: "shorts",
+  packaging: "packaging", grade: "packaging", grader: "packaging",
+  editing: "editing", edit: "editing",
+}
+
+const KEYWORD_RULES: { route: string; re: RegExp }[] = [
+  { route: "blocky3d", re: /blocky|روبلكس|مجسم|بلوك/i },
+  { route: "cartoon2d3d", re: /كرتون|cartoon|2d.*3d|anime|أنمي/i },
+  { route: "remotion", re: /موشن|motion|remotion|remocn|جرافيك.*حركة/i },
+  { route: "packaging", re: /قيّم|قيم|تغليف|grade|grader|ثمنيل|عنوان.*قبل.*تصوير/i },
+  { route: "editing", re: /مونتاج|انتقالات|editing|transitions|قص.*فيديو/i },
+  { route: "shorts", re: /ريلز|شورتس|reels|shorts|هوك|hook/i },
+]
+
+function routeVideo(input: { goal?: string; platform?: string; style?: string }): Route {
+  const styleKey = String(input?.style || "").trim().toLowerCase()
+  if (styleKey && STYLE_ALIASES[styleKey]) return ROUTES[STYLE_ALIASES[styleKey]]
+  const g = String(input?.goal || "")
+  for (const r of KEYWORD_RULES) {
+    if (r.re.test(g)) return ROUTES[r.route]
+  }
+  const p = String(input?.platform || "").trim().toLowerCase()
+  if (p === "fb" || p === "yt" || p === "ig" || p === "facebook" || p === "youtube" || p === "instagram") {
+    if (/قصير|short|reel/i.test(g)) return ROUTES.shorts
+  }
+  return ROUTES.generic
+}
+
+function envAdaptNote(): string {
+  return "تكيّف البيئة: أصلية على OpenCode V2 فقط. على Claude Code يُستخدم النموذج الذي يأمر به المستخدم (مثل Sonnet/Opus) مع تقسيم المهام حسب قدرة كل نموذج؛ وعوامل أخرى (Codex/Antigravity) تثبّت الحزمة على OpenCode عبر INSTALL_FOR_AGENT.md — لا يوجد دعم native مُدّعى للمنصات الأخرى."
+}
+
+// ---------- safe external dependency detection (read-only: never installs, never spawns) ----------
+
+interface PathProbe {
+  found: boolean
+  path: string | null
+}
+
+interface RemotionProbe {
+  cwd: string
+  packageJsonFound: boolean
+  declaredInPackage: boolean
+  installed: boolean
+  version: string | null
+  cliInstalled: boolean
+}
+
+interface VideoDeps {
+  ffmpeg: PathProbe
+  ffprobe: PathProbe
+  remotion: RemotionProbe
+  optionalSkills: { name: string; installed: boolean }[]
+  note: string
+  checkedAt: string
+}
+
+function findOnPath(bin: string): PathProbe {
+  const dirs = String(process.env.PATH ?? "").split(delimiter).filter(Boolean)
+  const exts = process.platform === "win32" ? String(process.env.PATHEXT ?? ".EXE;.CMD;.BAT;.COM").split(";").filter(Boolean) : [""]
+  for (const dir of dirs) {
+    for (const ext of exts) {
+      try {
+        const cand = join(dir, bin + ext)
+        if (existsSync(cand) && statSync(cand).isFile()) return { found: true, path: cand }
+      } catch {}
+    }
+  }
+  return { found: false, path: null }
+}
+
+function readJsonFile(path: string): any | null {
+  try {
+    if (!existsSync(path)) return null
+    return JSON.parse(readFileSync(path, "utf8"))
+  } catch {
+    return null
+  }
+}
+
+function detectRemotion(cwd: string = process.cwd()): RemotionProbe {
+  const pkgPath = join(cwd, "package.json")
+  const pkg = readJsonFile(pkgPath)
+  const deps: Record<string, unknown> = { ...(pkg?.dependencies ?? {}), ...(pkg?.devDependencies ?? {}) }
+  const declaredInPackage = Object.keys(deps).some((k) => k === "remotion" || k.startsWith("@remotion/"))
+  const remotionPkg = readJsonFile(join(cwd, "node_modules", "remotion", "package.json"))
+  const cliPkg = readJsonFile(join(cwd, "node_modules", "@remotion", "cli", "package.json"))
+  return {
+    cwd,
+    packageJsonFound: existsSync(pkgPath),
+    declaredInPackage,
+    installed: !!remotionPkg,
+    version: typeof remotionPkg?.version === "string" ? remotionPkg.version : null,
+    cliInstalled: !!cliPkg,
+  }
+}
+
+function skillInstalled(id: string): boolean {
+  const h = homedir()
+  const roots = [
+    join(h, ".config", "opencode", "skills"),
+    join(h, ".claude", "skills"),
+    join(h, ".codex", "skills"),
+    join(h, ".agents", "skills"),
+  ]
+  return roots.some((r) => existsSync(join(r, id, "SKILL.md")))
+}
+
+function detectVideoDependencies(cwd: string = process.cwd()): VideoDeps {
+  return {
+    ffmpeg: findOnPath("ffmpeg"),
+    ffprobe: findOnPath("ffprobe"),
+    remotion: detectRemotion(cwd),
+    optionalSkills: ["blocky-3d-story-video", "anime-maker", "remocn-video", "video"].map((name) => ({ name, installed: skillInstalled(name) })),
+    note: "read-only detection (PATH scan + package.json/node_modules check). Nothing is installed, executed or modified.",
+    checkedAt: new Date().toISOString(),
+  }
+}
+
+function depsSummaryLine(d: VideoDeps): string {
+  const ff = d.ffmpeg.found ? "موجود" : "غير موجود"
+  const fp = d.ffprobe.found ? "موجود" : "غير موجود"
+  const rm = d.remotion.installed
+    ? `مثبت${d.remotion.version ? " v" + d.remotion.version : ""}`
+    : d.remotion.declaredInPackage
+      ? "معلن في package.json بلا node_modules"
+      : "غير موجود في المجلد الحالي"
+  const skills = d.optionalSkills.map((s) => `${s.name}=${s.installed ? "موجودة" : "غير مثبتة"}`).join(" · ")
+  return `فحص اعتماديات (قراءة فقط — بلا تثبيت/تشغيل): ffmpeg=${ff} · ffprobe=${fp} · remotion=${rm} · مهارات: ${skills}`
+}
+
+function buildPlan(input: { goal?: string; platform?: string; style?: string; durationSec?: number }): string {
+  const r = routeVideo(input)
+  const skillLabels = r.skills.map((s) => (DISPLAY_ALIASES[s] ? `${displayAlias(s)} (${s})` : s))
+  const lines: string[] = []
+  lines.push(`Shadow Video Maker (شادو) — المسار: ${r.label} [${r.route}]`)
+  if (input?.goal) lines.push(`الهدف: ${String(input.goal).trim()}`)
+  if (typeof input?.durationSec === "number" && input.durationSec > 0) lines.push(`المدة المطلوبة: ${input.durationSec} ثانية`)
+  lines.push(`المهارات للتحميل: ${skillLabels.join("، ")}`)
+  lines.push("خطة التنفيذ:")
+  r.checklist.forEach((c, i) => lines.push(`${i + 1}. ${c}`))
+  for (const n of r.notes) lines.push(`ملاحظة: ${n}`)
+  lines.push("حد صريح: هذه الإضافة تخطّط وتوجّه فقط — لا ترندر ولا تولّد وسائط. أي ادعاء نجاح يكون بعد دليل تشغيل فعلي من المهارة المنفّذة.")
+  lines.push(depsSummaryLine(detectVideoDependencies()))
+  lines.push(envAdaptNote())
+  return lines.join("\n")
+}
+
+export default Plugin.define({
+  id: "video-maker",
+  async setup(ctx: any) {
+    const instanceId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+    let registeredTool = false
+    let toolCollision = false
+
+    try {
+      let before: string[] = []
+      try {
+        before = ((await ctx.tool.list()) || []).map((t: any) => String(t?.id ?? t?.name ?? ""))
+      } catch {}
+      toolCollision = before.includes("shadow_video")
+      if (!toolCollision) {
+        await ctx.tool.transform((editor: any) => {
+          editor.add({
+            name: "shadow_video",
+            description:
+              "Shadow Video Maker (شادو — Probact Beta): موجّه ومخطّط فيديو لكل ستايلاتنا (blocky 3D story، كرتون 2D-in-3D، Remotion motion graphics، ريلز/شورتس، تقييم تغليف قبل التصوير، مونتاج/انتقالات). يرجع المسار + المهارات للتحميل + Checklist تنفيذ. لا يرندر ولا يولّد وسائط بنفسه — التنفيذ عبر المهارات الموجّهة. " +
+              "action=deps يفحص الاعتماديات الخارجية (ffmpeg/ffprobe على PATH وRemotion في المجلد الحالي) فحص قراءة فقط بلا تثبيت أو تشغيل. أسماء «maven» تُعرض باسم Shadow (alias عرض فقط، الأصول لا تُلمس).",
+            input: {
+              type: "object",
+              properties: {
+                action: { type: "string", enum: ["status", "route", "plan", "deps"], description: "status=حالة وأنماط متاحة · route=المسار والمهارات · plan=خطة تنفيذ كاملة · deps=فحص اعتماديات ffmpeg/Remotion (قراءة فقط)" },
+                goal: { type: "string", description: "هدف الفيديو بالنص الحر (عربي/إنجليزي)" },
+                platform: { type: "string", enum: ["fb", "yt", "ig", "generic"], description: "المنصة إن عُرفت" },
+                style: { type: "string", enum: ["blocky3d", "cartoon2d3d", "remotion", "shorts", "packaging", "editing"], description: "ستايل صريح يتجاوز تصنيف النص" },
+                durationSec: { type: "number", description: "المدة المطلوبة بالثواني (اختياري)" },
+              },
+              additionalProperties: false,
+            },
+            options: { codemode: true },
+            execute: async (input: any) => {
+              try {
+                const action = String(input?.action || "route")
+                const payload = {
+                  goal: typeof input?.goal === "string" ? input.goal : undefined,
+                  platform: typeof input?.platform === "string" ? input.platform : undefined,
+                  style: typeof input?.style === "string" ? input.style : undefined,
+                  durationSec: typeof input?.durationSec === "number" ? input.durationSec : undefined,
+                }
+                if (action === "status") {
+                  const st = readStatus()
+                  return {
+                    content: JSON.stringify({
+                      loaded: true,
+                      version: VERSION,
+                      displayName: "Shadow Video Maker (شادو)",
+                      styles: Object.keys(ROUTES),
+                      routes: Object.values(ROUTES).map((r) => ({ route: r.route, label: r.label, skills: r.skills })),
+                      displayAliases: DISPLAY_ALIASES,
+                      lastRoute: st?.lastRoute ?? null,
+                      dependencies: detectVideoDependencies(),
+                      note: "router/planner only — rendering via routed skills, never direct",
+                      env: envAdaptNote(),
+                    }),
+                  }
+                }
+                if (action === "deps") {
+                  const d = detectVideoDependencies()
+                  bumpStatus({ lastAction: "deps", lastDepsAt: d.checkedAt })
+                  return { content: JSON.stringify(d, null, 2) + "\n" + depsSummaryLine(d) }
+                }
+                const r = routeVideo(payload)
+                bumpStatus({ lastRoute: r.route, lastGoal: String(payload.goal || "").slice(0, 200), lastAction: action })
+                if (action === "plan") return { content: buildPlan(payload) }
+                const skillLabels = r.skills.map((s) => (DISPLAY_ALIASES[s] ? `${displayAlias(s)} (${s})` : s))
+                return {
+                  content: [
+                    `Shadow Video Maker (شادو) — المسار: ${r.label} [${r.route}]`,
+                    `المهارات للتحميل: ${skillLabels.join("، ")}`,
+                    "Checklist:",
+                    ...r.checklist.map((c, i) => `${i + 1}. ${c}`),
+                    ...r.notes.map((n) => `ملاحظة: ${n}`),
+                    envAdaptNote(),
+                  ].join("\n"),
+                }
+              } catch (e) {
+                return { content: `تعذّر تشغيل Shadow Video Maker: ${e instanceof Error ? e.message : String(e)}` }
+              }
+            },
+          })
+        })
+        registeredTool = true
+      }
+    } catch (e) {
+      try { console.error("[video-maker] tool: " + (e instanceof Error ? e.message : String(e))) } catch {}
+    }
+
+    try {
+      await ctx.command.transform((editor: any) => {
+        editor.add({
+          name: "shadow",
+          description: "Shadow Video Maker — /shadow [plan|route|deps] <هدف الفيديو> (موجّه ستايلات الفيديو + خطة؛ deps=فحص ffmpeg/Remotion قراءة فقط؛ بلا وسيط = الحالة)",
+          execute: async ({ sessionID, prompt, delivery }: any) => {
+            try {
+              const userText = String(prompt?.text ?? "").trim()
+              const m = userText.match(/^\/shadow\s*([\s\S]*)$/i)
+              const rest = (m?.[1] ?? "").trim()
+              let reply: string
+              if (!rest) {
+                const styles = Object.values(ROUTES).map((r) => `${r.route}: ${r.label}`).join(" · ")
+                reply = `Shadow Video Maker (شادو) — جاهز. الأنماط: ${styles}. للاستخدام: /shadow plan <هدف الفيديو> أو /shadow deps (فحص ffmpeg/Remotion) أو بأداة shadow_video. ملاحظة: مخطّط/موجّه فقط — الرندر عبر مهارات المسار.`
+              } else if (/^deps\b/i.test(rest)) {
+                reply = depsSummaryLine(detectVideoDependencies())
+              } else {
+                const isPlan = /^plan\b/i.test(rest)
+                const goal = rest.replace(/^(plan|route)\s*/i, "").trim() || rest
+                reply = buildPlan({ goal })
+                if (!isPlan) reply = reply.replace("خطة التنفيذ:", "المسار والمهارات (للخطة الكاملة استخدم plan):")
+              }
+              await ctx.session.prompt({ ...prompt, sessionID, text: `أعرض الرد التالي للمستخدم كما هو (بلا إضافة):\n${reply}`, delivery })
+            } catch {}
+          },
+        })
+      })
+    } catch {}
+
+    try {
+      writeStatus({
+        instanceId,
+        loaded: true,
+        location: ctx?.location?.directory ?? null,
+        opencode: ctx?.app?.version ?? null,
+        registeredTools: registeredTool ? ["shadow_video"] : [],
+        toolCollision,
+        commands: ["/shadow"],
+        displayName: "Shadow Video Maker (شادو)",
+        styles: Object.keys(ROUTES),
+        displayAliases: DISPLAY_ALIASES,
+        lastRoute: null,
+        lastGoal: null,
+        note: "router/planner only — never renders directly; maven->Shadow display aliases only, originals untouched",
+      })
+    } catch {}
+    try { console.log(`[video-maker] v${VERSION} loaded (Shadow Video Maker شادو — tool shadow_video, command /shadow, router only)`) } catch {}
+
+    return () => {
+      try {
+        const cur = readStatus()
+        if (cur && cur.instanceId && cur.instanceId !== instanceId) return
+        writeStatus({ ...cur, loaded: false, unloadedAt: new Date().toISOString() })
+      } catch {}
+    }
+  },
+})

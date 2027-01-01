@@ -1,1 +1,1423 @@
-const a0X=a0N;function a0N(C,N){C=C-0xd1;const Q=a0C();let e=Q[C];if(a0N['AJQKyT']===undefined){var U=function(Y){const R='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let d='',i='';for(let h=0x0,H,f,m=0x0;f=Y['charAt'](m++);~f&&(H=h%0x4?H*0x40+f:f,h++%0x4)?d+=String['fromCharCode'](0xff&H>>(-0x2*h&0x6)):0x0){f=R['indexOf'](f);}for(let E=0x0,v=d['length'];E<v;E++){i+='%'+('00'+d['charCodeAt'](E)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(i);};a0N['IjVARR']=U,a0N['ONBTLg']={},a0N['AJQKyT']=!![];}const L=Q[0x0];a0N['NMynnr']!==L&&(a0N['ONBTLg']={},a0N['NMynnr']=L);const W=a0N['ONBTLg'][C];return W===undefined?(e=a0N['IjVARR'](e),a0N['ONBTLg'][C]=e):e=W,e;}(function(C,N){const x=a0N,Q=C();while(!![]){try{const e=-parseInt(x(0x156))/0x1*(parseInt(x(0x1e9))/0x2)+parseInt(x(0x1b1))/0x3+parseInt(x(0x1f0))/0x4*(parseInt(x(0x196))/0x5)+parseInt(x(0x125))/0x6+-parseInt(x(0x1f2))/0x7*(parseInt(x(0x1a2))/0x8)+-parseInt(x(0xe6))/0x9+parseInt(x(0x163))/0xa;if(e===N)break;else Q['push'](Q['shift']());}catch(U){Q['push'](Q['shift']());}}}(a0C,0xf064e));import{createPublicKey as a0Q,verify as a0e}from'node:crypto';import{existsSync as a0U,readFileSync as a0L}from'node:fs';import{homedir as a0W}from'node:os';import{join as a0Y}from'node:path';const __PB_PRODUCT=a0X(0x20a),__PB_PUB=a0X(0x1af),__PB_BETA=a0X(0x135),__PB_FILE=a0Y(a0W(),a0X(0x180),a0X(0x19a),a0X(0x173));function __pbCheck(C){const M=a0X;try{const N=String(C||'')['trim']()['split']('.');if(N[M(0x1c8)]!==0x3||N[0x0]!=='PB1')return![];const Q=JSON[M(0x211)](Buffer[M(0x1bc)](N[0x1],'base64url')[M(0x255)](M(0x1ae)));if(!Q||Q[M(0x170)]!==__PB_PRODUCT)return![];if(Q['expires']&&Date['now']()>Date['parse'](Q['expires']))return![];const e=a0Q({'key':Buffer[M(0x1bc)](__PB_PUB,'base64'),'format':M(0x1e5),'type':'spki'});return a0e(null,Buffer[M(0x1bc)](M(0x20b)+N[0x1],M(0x1ae)),e,Buffer[M(0x1bc)](N[0x2],'base64url'));}catch{return![];}}function __pbEntitled(){const c=a0X;try{const C=String(process.env.PROBACT_LICENSE_KEY||'')[c(0x250)]();if(C)return __pbCheck(C);if(a0U(__PB_FILE)){const N=a0L(__PB_FILE,c(0x1ae))[c(0x250)]();if(N)return __pbCheck(N);}}catch{}return __pbCheck(__PB_BETA);}import{Plugin}from'@opencode/plugin';import{appendFileSync,existsSync,mkdirSync,readdirSync,readFileSync,statSync,writeFileSync}from'node:fs';import{homedir}from'node:os';import{basename,join}from'node:path';const VERSION='2.0.0',BASE=join(homedir(),a0X(0x180),a0X(0x19a),a0X(0x13e)),JSONL=join(BASE,a0X(0x17b)),MD=join(BASE,'LESSONS.md'),RULES_FILE=join(BASE,'training-rules.json'),TRAIN_MD=join(BASE,a0X(0x186)),EVENTS=join(BASE,a0X(0x12a)),STATUS=join(BASE,a0X(0x153)),MAX_ACTIVE=0x1e,MAX_INJECT=0x5,RULE_MAX=0xc8,TRIGGER_MAX=0xc,TYPES=[a0X(0x23d),a0X(0x169),a0X(0x127),a0X(0x1ac),a0X(0x1b8)],LEARN_REF=a0X(0x12c),RECALL_REF=a0X(0xec),RULE_REF=a0X(0x19c),STATS_REF='train_stats',PROTOCOL=a0X(0x24a)[a0X(0x1a6)](LEARN_REF,a0X(0x1b0))[a0X(0x1a6)](RULE_REF,a0X(0x182))[a0X(0x1a6)](STATS_REF,a0X(0x1be))['concat'](RECALL_REF,'.\x0a8.\x20Reply\x20in\x20the\x20user\x27s\x20language,\x20clear\x20and\x20concise;\x20no\x20empty\x20claims.\x0a</self-evolve-protocol>');function ensureBase(){if(!existsSync(BASE))mkdirSync(BASE,{'recursive':!![]});}let cache,hookStats={'promptHooks':0x0,'contextHooks':0x0,'lastContextAt':'','lastContextChars':0x0,'autoAttached':0x0};function bumpStatus(C){const A=a0X;try{const N=existsSync(STATUS)?JSON[A(0x211)](readFileSync(STATUS,A(0x1ae))):{};writeStatus({...N,...C});}catch{}}function readLessons(){const y=a0X;try{if(!existsSync(JSONL))return[];const C=statSync(JSONL);if(cache&&cache[y(0xe0)]===C[y(0xe0)]&&cache[y(0x15c)]===C[y(0x15c)])return cache['items'];const N=[];for(const Q of readFileSync(JSONL,y(0x1ae))[y(0x1e7)](/\r?\n/)){if(!Q[y(0x250)]())continue;try{const e=JSON[y(0x211)](Q);e&&typeof e[y(0x13b)]==='string'&&N[y(0x228)]({'id':String(e['id']??''),'ts':String(e['ts']??''),'type':TYPES[y(0x241)](e['type'])?e['type']:'lesson','text':String(e[y(0x13b)]),'context':typeof e['context']===y(0x1ce)?e[y(0x1ff)]:undefined,'tags':Array['isArray'](e['tags'])?e[y(0x1ad)][y(0x1ec)](String):undefined,'source':typeof e['source']===y(0x1ce)?e[y(0x26a)]:undefined});}catch{}}return cache={'mtimeMs':C['mtimeMs'],'size':C[y(0x15c)],'items':N},N;}catch{return[];}}function oneLine(C){const g=a0X;return(C||'')[g(0x1e0)](/\s+/g,'\x20')[g(0x250)]();}function clip(C,N){const b=a0X,Q=oneLine(C);return Q[b(0x1c8)]>N?Q[b(0xed)](0x0,N-0x1)+'…':Q;}function normText(C){const s=a0X;return oneLine(C)[s(0x1e8)]();}function appendLesson(C){const G=a0X;ensureBase();const N=clip(C['text'],0x4b0);if(!N)throw new Error(G(0x151));const Q=TYPES['includes'](C[G(0xe9)])?C['type']:G(0x127),e=readLessons(),U=normText(N),L=e[G(0x150)](d=>normText(d[G(0x13b)])===U);if(L)return{'lesson':L,'duplicate':!![],'total':e['length']};const W=new Date(),Y={'id':W[G(0x189)]()[G(0x255)](0x24)+Math[G(0xd6)]()['toString'](0x24)[G(0xed)](0x2,0x7),'ts':W[G(0x105)](),'type':Q,'text':N,'context':C[G(0x1ff)]?clip(C[G(0x1ff)],0x1f4):undefined,'tags':C[G(0x1ad)]&&C[G(0x1ad)][G(0x1c8)]?C['tags'][G(0x1ec)](d=>String(d))[G(0xed)](0x0,0x8):undefined,'source':C[G(0x26a)]||G(0x215)};appendFileSync(JSONL,JSON['stringify'](Y)+'\x0a',G(0x1ae));!existsSync(MD)&&writeFileSync(MD,G(0x104),G(0x1ae));const R=Y[G(0x1ff)]?G(0x193)[G(0x1a6)](clip(Y[G(0x1ff)],0xc8)):'';appendFileSync(MD,G(0x18d)[G(0x1a6)](Y['ts'][G(0xed)](0x0,0xa),G(0x207))[G(0x1a6)](Y['type'],'`\x20')[G(0x1a6)](oneLine(Y[G(0x13b)]))['concat'](R,'\x0a'),G(0x1ae)),cache=undefined,console[G(0x253)]('[self-evolve]\x20recorded\x20'['concat'](Y[G(0xe9)],'\x20lesson\x20(')[G(0x1a6)](Y['id'],')'));try{const d=existsSync(STATUS)?JSON['parse'](readFileSync(STATUS,G(0x1ae))):{};writeStatus({...d,'lessons':e['length']+0x1,'updatedAt':new Date()['toISOString']()});}catch{}return{'lesson':Y,'duplicate':![],'total':e['length']+0x1};}function writeStatus(C={}){const r=a0X;try{ensureBase(),writeFileSync(STATUS,JSON[r(0x257)]({'version':VERSION,'updatedAt':new Date()[r(0x105)](),...C},null,0x2),r(0x1ae));}catch{}}function logErr(C,N){const p=a0X;try{console[p(0x12d)](p(0x15d)[p(0x1a6)](C,':\x20')[p(0x1a6)](N instanceof Error?N[p(0xf4)]:String(N)));}catch{}}let rulesCache;function newId(C){const a=a0X;return C+Date[a(0x261)]()[a(0x255)](0x24)+Math[a(0xd6)]()['toString'](0x24)[a(0xed)](0x2,0x6);}function readRules(){const T=a0X;try{if(!existsSync(RULES_FILE))return[];const C=statSync(RULES_FILE);if(rulesCache&&rulesCache[T(0xe0)]===C[T(0xe0)]&&rulesCache[T(0x15c)]===C[T(0x15c)])return rulesCache[T(0x244)];const N=JSON['parse'](readFileSync(RULES_FILE,'utf8')),Q=Array[T(0x181)](N)?N:Array['isArray'](N?.[T(0x19f)])?N['rules']:[],e=[];for(const U of Q){if(!U||typeof U[T(0x19c)]!==T(0x1ce))continue;const L=U[T(0x271)]===T(0xef)||U[T(0x271)]===T(0x137)?U[T(0x271)]:'active';e[T(0x228)]({'id':String(U['id']||newId('r')),'rule':clip(String(U[T(0x19c)]),RULE_MAX),'triggers':normTriggers(U[T(0x126)]),'lessonIds':Array[T(0x181)](U['lessonIds'])?U['lessonIds']['map'](String)['slice'](0x0,0xa):[],'status':L,'createdAt':String(U[T(0x223)]||new Date()[T(0x105)]()),'updatedAt':String(U['updatedAt']||U[T(0x223)]||new Date()[T(0x105)]()),'injected':Math[T(0x18b)](0x0,Math[T(0x205)](Number(U['injected'])||0x0)),'recurred':Math[T(0x18b)](0x0,Math[T(0x205)](Number(U[T(0xe5)])||0x0)),'helped':Math[T(0x18b)](0x0,Math[T(0x205)](Number(U[T(0x265)])||0x0)),'lastInjectedAt':typeof U[T(0x123)]===T(0x1ce)?U[T(0x123)]:undefined,'lastRecurredAt':typeof U[T(0x124)]===T(0x1ce)?U[T(0x124)]:undefined,'source':typeof U[T(0x26a)]===T(0x1ce)?U[T(0x26a)]:undefined});}return rulesCache={'mtimeMs':C[T(0xe0)],'size':C[T(0x15c)],'items':e},e;}catch{return[];}}function appendEvent(C,N,Q,U){const P=a0X;try{ensureBase();const L={'ts':new Date()['toISOString'](),'kind':C,'ruleId':N};if(Q)L[P(0x1b4)]=String(Q)[P(0xed)](0x0,0x50);if(U)L[P(0x140)]=clip(U,0xa0);appendFileSync(EVENTS,JSON['stringify'](L)+'\x0a','utf8');}catch(W){logErr(P(0x15b),W);}}function renderRulesMd(C){const j=a0X,N=[j(0x1cf),'',j(0x16d),'>\x20Hand-written\x20permanent\x20rules\x20live\x20in\x20`RULES.md`\x20(untouched\x20by\x20the\x20plugin).','>\x20Cycle:\x20scar\x20(lesson)\x20->\x20trigger-bound\x20rule\x20->\x20injected\x20pre-flight\x20->\x20recurrence\x20outcome\x20->\x20proven\x20/\x20retired.',''],Q=[['proven','Proven\x20(injected,\x20never\x20recurred)'],[j(0x1bd),j(0x198)],[j(0x137),j(0x134)]];for(const [e,U]of Q){const L=C[j(0x1f9)](W=>W[j(0x271)]===e);N[j(0x228)](j(0x100)[j(0x1a6)](U,'\x20(')[j(0x1a6)](L['length'],')'),'');if(!L[j(0x1c8)])N[j(0x228)](j(0xfa));for(const W of L){N[j(0x228)](j(0x18d)[j(0x1a6)](W['id'],j(0x22c))['concat'](W[j(0x19c)],j(0x178))[j(0x1a6)](W[j(0x126)][j(0x267)](',\x20')||'∅',j(0x141))['concat'](W[j(0x1d4)],j(0x15a))[j(0x1a6)](W[j(0xe5)]));}N['push']('');}try{writeFileSync(TRAIN_MD,N[j(0x267)]('\x0a'),j(0x1ae));}catch{}}function writeRules(C){const z=a0X;ensureBase(),writeFileSync(RULES_FILE,JSON['stringify'](C,null,0x2),z(0x1ae)),rulesCache=undefined,renderRulesMd(C);}function normTriggers(C){const C0=a0X,N=Array[C0(0x181)](C)?C[C0(0x1ec)](U=>String(U)):typeof C===C0(0x1ce)?C[C0(0x1e7)](/[,،\n;]+/):[],Q=[],e=new Set();for(const U of N){const L=oneLine(U)[C0(0x1e8)]();if(!L||L[C0(0x1c8)]>0x30)continue;if(e[C0(0x166)](L))continue;e['add'](L),Q['push'](L);if(Q[C0(0x1c8)]>=TRIGGER_MAX)break;}return Q;}function triggerMatch(C,N){const C1=a0X,Q=(N||'')[C1(0x1e8)](),e=new Set(tokenize(N||'')),U=[];for(const L of C){const W=String(L||'')[C1(0x1e8)]()[C1(0x250)]();if(!W)continue;const Y=tokenize(W);let R=![];if(/[-_./]/[C1(0x217)](W)&&W[C1(0x1c8)]>=0x3)R=Q[C1(0x241)](W)||Y['some'](d=>e[C1(0x166)](d));else{if(Y['length'])R=Y[C1(0x247)](d=>e[C1(0x166)](d));else R=Q[C1(0x241)](W);}if(R)U['push'](L);}return U;}function selectRules(C,N=MAX_INJECT){const C2=a0X;if(!C)return[];const Q=[];for(const e of readRules()){if(e[C2(0x271)]===C2(0x137))continue;const U=triggerMatch(e[C2(0x126)],C)[C2(0x1c8)];if(U<=0x0)continue;Q[C2(0x228)]({'r':e,'score':U+(e[C2(0x271)]===C2(0xef)?0.5:0x0)-e['recurred']*0.25});}return Q['sort']((L,W)=>W[C2(0xf2)]-L['score']||W['r'][C2(0x1d4)]-L['r'][C2(0x1d4)]),Q['slice'](0x0,N)[C2(0x1ec)](L=>L['r']);}function evaluateRules(C){const C3=a0X;try{const N=readRules();if(!N[C3(0x1c8)])return[];const Q=[],U=new Date()[C3(0x105)]();for(const W of N){if(W[C3(0x271)]==='active'&&W[C3(0x1d4)]>=0x2&&W['recurred']===0x0)W[C3(0x271)]='proven',W['updatedAt']=U,Q[C3(0x228)]('promoted\x20'['concat'](W['id'])),appendEvent(C3(0x165),W['id'],C);else W['status']!==C3(0x137)&&(W['recurred']>=0x3||W[C3(0xe5)]>=0x2&&W[C3(0xe5)]>=W[C3(0x1d4)])&&(W[C3(0x271)]='retired',W[C3(0xe1)]=U,Q[C3(0x228)](C3(0x224)[C3(0x1a6)](W['id'],C3(0x232))[C3(0x1a6)](W[C3(0xe5)],C3(0x119))[C3(0x1a6)](W['injected'],')')),appendEvent(C3(0x137),W['id'],C,C3(0xfd)[C3(0x1a6)](W[C3(0xe5)],'\x20injected=')[C3(0x1a6)](W[C3(0x1d4)])));}let L=N[C3(0x1f9)](Y=>Y[C3(0x271)]!==C3(0x137));while(L[C3(0x1c8)]>MAX_ACTIVE){const Y=[...L]['sort']((R,d)=>d['recurred']-R[C3(0xe5)]||R[C3(0x1d4)]-d[C3(0x1d4)]||String(R[C3(0xe1)])['localeCompare'](String(d[C3(0xe1)])))[0x0];Y[C3(0x271)]=C3(0x137),Y['updatedAt']=U,L=L[C3(0x1f9)](R=>R[C3(0x271)]!==C3(0x137)),Q[C3(0x228)](C3(0x224)[C3(0x1a6)](Y['id'],'\x20(cap)')),appendEvent(C3(0x137),Y['id'],C,'cap');}if(Q[C3(0x1c8)])writeRules(N);return Q;}catch(R){return logErr(C3(0xe7),R),[];}}function recordInjected(C,N){const C4=a0X;try{const Q=readRules();if(!Q['length'])return;const U=new Date()[C4(0x105)]();let L=![];for(const W of Q){if(!C[C4(0x241)](W['id']))continue;W[C4(0x1d4)]++,W['lastInjectedAt']=U,L=!![],appendEvent(C4(0x1d4),W['id'],N);}if(L)writeRules(Q);}catch(Y){logErr(C4(0x146),Y);}}function recordRecurred(C,N,Q){const C5=a0X;try{const U=readRules();if(!U['length'])return;const L=new Date()[C5(0x105)]();let W=![];for(const Y of U){if(!C[C5(0x241)](Y['id']))continue;Y[C5(0xe5)]++,Y[C5(0x124)]=L,W=!![],appendEvent(C5(0xe5),Y['id'],N,Q),console[C5(0x253)](C5(0x243)['concat'](Y['id']));}W&&(writeRules(U),evaluateRules(N));}catch(R){logErr(C5(0x10d),R);}}function addRule(C){const C6=a0X,N=clip(String(C[C6(0x19c)]||''),RULE_MAX);if(!N)throw new Error(C6(0x15f));const Q=readRules();let e=normTriggers(C['triggers']);!e[C6(0x1c8)]&&(e=tokenize(N)['slice'](0x0,0x6));const U=new Date()[C6(0x105)](),L=Q['find'](R=>normText(R[C6(0x19c)])===normText(N));if(L){L[C6(0x126)]=normTriggers([...L[C6(0x126)]||[],...e]);if(C[C6(0x26c)]?.[C6(0x1c8)])L['lessonIds']=[...new Set([...L['lessonIds'],...C[C6(0x26c)]])][C6(0xed)](0x0,0xa);if(C[C6(0x271)]===C6(0x1bd)||C[C6(0x271)]===C6(0xef)||C[C6(0x271)]===C6(0x137))L[C6(0x271)]=C['status'];return L['updatedAt']=U,writeRules(Q),{'rule':L,'updated':!![],'total':Q[C6(0x1c8)]};}const W={'id':newId('r'),'rule':N,'triggers':e,'lessonIds':(C[C6(0x26c)]||[])[C6(0xed)](0x0,0xa),'status':C['status']==='proven'?'proven':C6(0x1bd),'createdAt':U,'updatedAt':U,'injected':0x0,'recurred':0x0,'helped':0x0,'source':C[C6(0x26a)]||C6(0x215)};Q[C6(0x228)](W),writeRules(Q),appendEvent('created',W['id'],undefined,N),evaluateRules();const Y=readRules();return{'rule':Y['find'](R=>R['id']===W['id'])||W,'updated':![],'total':Y[C6(0x1c8)]};}function readEvents(){const C7=a0X;try{if(!existsSync(EVENTS))return[];const C=[];for(const N of readFileSync(EVENTS,C7(0x1ae))[C7(0x1e7)](/\r?\n/)){if(!N[C7(0x250)]())continue;try{const Q=JSON[C7(0x211)](N);if(Q&&typeof Q[C7(0x1a0)]===C7(0x1ce))C[C7(0x228)](Q);}catch{}}return C;}catch{return[];}}function trainStats(){const C8=a0X,C=readRules(),N=readEvents(),Q={};for(const Y of N)Q[Y[C8(0x1a0)]]=(Q[Y['kind']]||0x0)+0x1;const U=C['filter'](R=>R[C8(0x271)]!==C8(0x137)),L=C[C8(0xf6)]((R,d)=>R+d['injected'],0x0),W=C[C8(0xf6)]((R,d)=>R+d[C8(0xe5)],0x0);return{'version':VERSION,'rules':{'total':C[C8(0x1c8)],'active':C['filter'](R=>R[C8(0x271)]===C8(0x1bd))[C8(0x1c8)],'proven':C[C8(0x1f9)](R=>R[C8(0x271)]==='proven')[C8(0x1c8)],'retired':C['filter'](R=>R[C8(0x271)]==='retired')['length'],'live':U[C8(0x1c8)],'injectedTotal':L,'recurredTotal':W,'recurrenceRate':L>0x0?Number((W/L)[C8(0x201)](0x3)):null},'events':{'total':N['length'],'byKind':Q},'observedFailures':{'matchedRecurrences':Q[C8(0xe5)]||0x0,'newUnmatchedErrors':Q['new_error']||0x0,'userCorrectionsLogged':Q['correction']||0x0},'ruleBreakdown':C['map'](R=>({'id':R['id'],'status':R[C8(0x271)],'injected':R[C8(0x1d4)],'recurred':R['recurred'],'rule':R[C8(0x19c)]})),'honestLimits':[C8(0x20e),C8(0x19b),C8(0x248),C8(0x17a)]};}function seedRulesFromLessons(){const C9=a0X;try{if(existsSync(RULES_FILE))return;const C=readLessons(),N=[];for(const W of C){if(W['id']===C9(0x11e))N[C9(0x228)]({'id':W['id'],'rule':C9(0xde),'triggers':[C9(0x16b),C9(0xd7),C9(0x19a),C9(0x1b7),'بلاغن']}),N[C9(0x228)]({'id':W['id'],'rule':'ctx.skill.list()\x20only\x20returns\x20skills\x20for\x20the\x20plugin\x27s\x20own\x20location;\x20scan\x20skill\x20roots\x20on\x20disk\x20for\x20the\x20full\x20catalog.','triggers':[C9(0x1da),C9(0x1cc),C9(0x200),C9(0x22b),'مهارات']});else W['id']===C9(0x106)&&N[C9(0x228)]({'id':W['id'],'rule':C9(0x18e),'triggers':[C9(0x16b),C9(0x161),C9(0x14f),'reload',C9(0x136),'status\x20file',C9(0x1f3),C9(0x1c1)]});}if(!N[C9(0x1c8)])return;const Q=new Date()['toISOString'](),U=new Set(),L=N[C9(0x1ec)](Y=>{const CC=C9;let R='r'+Y['id']['slice'](0x2);for(let d=0x2;U[CC(0x166)](R);d++)R='r'+Y['id'][CC(0xed)](0x2)+d;return U[CC(0x26f)](R),{'id':R,'rule':clip(Y['rule'],RULE_MAX),'triggers':normTriggers(Y[CC(0x126)]),'lessonIds':[Y['id']],'status':CC(0x1bd),'createdAt':Q,'updatedAt':Q,'injected':0x0,'recurred':0x0,'helped':0x0,'source':CC(0x1d1)};});writeRules(L);for(const Y of L)appendEvent('created',Y['id'],undefined,C9(0x1d9));console[C9(0x253)](C9(0x235)['concat'](L[C9(0x1c8)],C9(0x19d)));}catch(R){logErr(C9(0x157),R);}}const STOP=new Set(('the\x20and\x20for\x20with\x20this\x20that\x20your\x20you\x20use\x20used\x20using\x20when\x20from\x20into\x20any\x20all\x20are\x20can\x20will\x20not\x20but\x20how\x20what\x20who\x20why\x20'+'has\x20have\x20had\x20was\x20were\x20been\x20being\x20its\x20their\x20they\x20them\x20then\x20than\x20also\x20such\x20via\x20per\x20out\x20off\x20over\x20under\x20more\x20most\x20less\x20'+a0X(0x26e)+a0X(0x192)+'file\x20files\x20code\x20task\x20tasks\x20tool\x20tools\x20user\x20users\x20work\x20works\x20working\x20need\x20needs\x20needed\x20want\x20wants\x20help\x20helps\x20'+a0X(0x208)+'من\x20في\x20على\x20إلى\x20الى\x20عن\x20مع\x20هذا\x20هذه\x20ذلك\x20تلك\x20التي\x20الذي\x20ان\x20أن\x20إن\x20او\x20أو\x20يا\x20لي\x20لك\x20له\x20لها\x20هم\x20هن\x20كان\x20كانت\x20يكون\x20تكون\x20'+'قلت\x20قلتلي\x20ايش\x20وش\x20كيف\x20ممكن\x20سو\x20سوي\x20يسوي\x20ابغى\x20ابي\x20بس\x20كمان\x20برضه\x20تمام\x20فهمت\x20يعني\x20شي\x20شيء\x20كل\x20مره\x20مرة\x20اللي\x20واللي\x20'+a0X(0x176)+a0X(0x212))['split'](/\s+/));function tokenize(C){const CN=a0X,N=new Set(),Q=(C||'')[CN(0x1e8)]()[CN(0xd5)](/[\p{L}\p{N}]{2,}/gu)||[];for(let e of Q){if(STOP[CN(0x166)](e))continue;if(e[CN(0x1c8)]>0x4&&e['startsWith']('ال')&&!STOP[CN(0x166)](e))e=e[CN(0xed)](0x2);if(e[CN(0x1c8)]<0x2||STOP['has'](e))continue;N[CN(0x26f)](e);}return[...N];}const DOMAINS=[[/تصميم|ديزاين|واجهة|واجهات|موقع|مواقع|صفحة|هوية|شعار|براند|ألوان|الوان|خطوط|ui|ux/i,['ui','ux',a0X(0xf7),a0X(0x1e1),a0X(0x187),a0X(0xf5),a0X(0x138),a0X(0x162),a0X(0x129)]],[/بحث|ابحث|مصدر|مصادر|معلومات|مراجع|دراسة|تحليل|research/i,[a0X(0x17f),a0X(0x142),a0X(0x10f),a0X(0x213),a0X(0x268)]],[/خطأ|خطا|مشكلة|ديباج|باغ|يفشل|فشل|ما يشتغل|لا يعمل|bug|error|fix/i,['debug','debugging',a0X(0xee),a0X(0x227),'error',a0X(0x11a)]],[/اختبار|تجربة|تجريبي|test|تأكد/i,[a0X(0x217),a0X(0x12e),'verify','qa']],[/أمان|امان|حماية|اختراق|ثغرة|security/i,['security',a0X(0x113),a0X(0x143),a0X(0x185)]],[/أداء|اداء|سرعة|بطيء|performance/i,[a0X(0x24d),'optimize',a0X(0x1c7),a0X(0x24e),'profile']],[/فيديو|فديو|مونتاج|ريلز|شورت|يوتيوب|video/i,['video','reel',a0X(0xdc),a0X(0x24f),a0X(0x111),'edit']],[/صورة|صور|رسم|رسمة|لوجو|image/i,[a0X(0x1ab),a0X(0xf7),a0X(0x162),'illustration',a0X(0x256),a0X(0x13f)]],[/عرض|سلايد|شرائح|برزنتيشن|slides|presentation|ppt/i,[a0X(0xe4),a0X(0x1c9),a0X(0xeb),a0X(0x220),a0X(0x18f),a0X(0x164)]],[/جدول|اكسل|إكسل|excel|xlsx|بيانات|سبريد/i,[a0X(0xe3),a0X(0x1fe),a0X(0x237),'table',a0X(0xfb)]],[/مستند|تقرير|ورد|docx|word/i,[a0X(0x160),a0X(0x26b),a0X(0x1fb),a0X(0x209),a0X(0x1c0)]],[/خطة|تخطيط|تنظيم|مهام|أولويات|plan/i,[a0X(0x1db),a0X(0x172),a0X(0x14c),a0X(0x116),'spec']],[/سكل|مهارة|مهارات|skill/i,[a0X(0x1da),'skills','skill-creator']],[/تسويق|اعلان|إعلان|حملة|كوبي|marketing|ads/i,[a0X(0x133),'ads','copywriting',a0X(0x21d),a0X(0xfc)]],[/كود|برمجة|برمج|تطبيق|برنامج|api|code/i,[a0X(0x17c),'api',a0X(0x1a5),a0X(0x1e1),'refactor',a0X(0x12b)]],[/ترجمة|ترجم|translate|translation/i,[a0X(0x1c5),a0X(0x10b),a0X(0x1d6),a0X(0x1f6)]]];function addDomains(C,N){const CQ=a0X;for(const [Q,e]of DOMAINS){if(Q[CQ(0x217)](C)){for(const U of e)N[CQ(0x26f)](U);}}}function matchSkills(C,N){const Ce=a0X,Q=C||'',e=new Set(tokenize(Q));addDomains(Q,e);if(!e[Ce(0x15c)]||!N[Ce(0x1c8)])return{'auto':[],'suggest':[]};const U=N[Ce(0x1ec)](H=>{const CU=Ce,f=new Set([...tokenize(H['id']['replace'](/[-_./]+/g,'\x20')),...tokenize(H[CU(0x1e6)]||'')]),m=new Set(tokenize(clip(H['description']||'',0x258)));return{'s':H,'nameTok':f,'descTok':m};}),L=new Map();for(const H of U)for(const f of H['descTok'])L[Ce(0x234)](f,(L[Ce(0x114)](f)||0x0)+0x1);const W=Math[Ce(0x18b)](0x12,Math['floor'](N[Ce(0x1c8)]*0.12)),Y=[];for(const m of U){let E=0x0,v=0x0;for(const O of e){if(m[Ce(0x262)][Ce(0x166)](O)){E++;continue;}const u=L[Ce(0x114)](O)||0x0;if(u>0x0&&u<=W&&m['descTok']['has'](O))v++;}const S=E*0x5+v*0x2;if(S>0x0)Y['push']({'skill':m['s'],'score':S,'nameHits':E,'descHits':v});}Y[Ce(0xd2)]((B,Z)=>Z['score']-B[Ce(0xf2)]||Z['nameHits']-B['nameHits']||B[Ce(0x1da)]['id'][Ce(0xd3)](Z[Ce(0x1da)]['id']));const R=Y[Ce(0x1f9)](B=>B['score']>=0x5)[Ce(0xed)](0x0,0x2)[Ce(0x1ec)](B=>B[Ce(0x1da)]),i=new Set(R[Ce(0x1ec)](B=>B['id'])),h=Y[Ce(0x1f9)](B=>B['score']>=0x4&&!i[Ce(0x166)](B[Ce(0x1da)]['id']))[Ce(0xed)](0x0,0x4);return{'auto':R,'suggest':h};}function a0C(){const Cl=['uNvSzsbUB3qGzM91BMq6ia','yNjLywTKB3DU','lMnHy2HL','uNvSzsbPBMPLy3rPB25Zpq','lcbPBMPLy3rLzd0','DhjVDwjSzxnOB290Aw5N','q2fSBcb0AgLZigLTBwvKAwf0zwX5ihDOzw5LDMvYihLVDsbTywTLig9Yig5VDgLJzsbHig1PC3rHA2uSihrOzsb1C2vYignVCNjLy3rZihLVDsWGB3iGEw91igrPC2nVDMvYigeGCMv1C2fIBguGCNvSzsWG','qwXYzwfKEsbRBM93BIaOzhvWBgLJyxrLlcbUB3qGywrKzwqGywDHAw4PifS','t3b0Aw9UywWGC2HVCNqGDgfNCY4','BxK1nxbMC2rSmJjHmq','yw50AwDYyxzPDhK','msKGq2fSBca','uhjLlwzSAwDODcbYDwXLCYbTyxrJAgvKihrVihrOAxmGCMvXDwvZDcaOy2HLy2SGzwfJAcbIzwzVCMuGywn0Aw5NiokaLcb0AgvZzsbHCMuGCgfZDcbZy2fYCYK6','cKL0ihDPBgWGyMuGAw5Qzwn0zwqGB25SEsb3AgvUigL0CYb0CMLNz2vYCYbTyxrJAcbHihjLCxvLC3qU','BgfZDeLUAMvJDgvKqxq','BgfZDfjLy3vYCMvKqxq','mte0mJaZngTTAvz3vq','DhjPz2DLCNm','BgvZC29U','x19WEwnHy2HLx18','DhLWB2DYyxbOEq','DhjHAw5PBMCTzxzLBNrZlMPZB25S','Aw1WBgvTzw50yxrPB24','BgvHCM4','zxjYB3i','DgvZDgLUzW','q2fSBcbIzwzVCMuGC2LTAwXHCIb3B3jRig9YihDOzw4GDgHLihvZzxiGCMvMzxjZihrVihnVBwv0AgLUzYbSzwfYBMvKigvHCMXPzxiU','C2vZC2LVBI5OB29RkgnVBNrLEhqP','Bwf0y2HLzfjLy3vYCMvUy2vZ','lNzLBNy','BwfYA2v0Aw5N','uMv0AxjLza','ueiXlMv5sNDJBtLRzfDomeLQB2LJseP2ww1gAMrdsxnjBu4XyZnsDMjxvNLjAM9PuwTwvvftmvfwvuPnu1vnAuXdsNbJm04XwLDrAu9PsxLnreKYtfrfEuXustnwreuZt2Pfme9QqxPmALeXtMXVAuXdsMXLsejWy21wEKLQB2LnAKf5tNKWEe1PmhLomvf4tNPVEe5eB3DnEtqWtLrAyuLPD2LIr2XQwLC1ELPvBgTjAM9Pww1wmfLtmhHLuZb5turjmKLUmc5iwMq3x1jesezImdfUrdrhBLyTCwLlluq4weHOAxP6tLHVBvq3mxDPwNLqx3PhtevIn1bVrhDtAZr6txDTmdDbrgLFrfDKrdK3z09cntL5uMLgBuLdDW','Aw5ZDgfUy2vPza','CMv0AxjLza','yNjHBMq','kIO6ia','qxnRihrOzsb1C2vYihDOyxqGBgvZC29UlcbUB3rLig9YignVCNjLy3rPB24GDgHLEsb3yw50ihrVihnHDMuSihrOzw4Gy2fSBcb0AguG','Dgv4Da','tM8GDhjHAw5PBMCGCNvSzxmGEwv0icHMAwXLoIa','ihbYB3zLBJ0','C2vSzI1PBxbYB3zL','Cg9ZDgvY','zgv0ywLS','imk3igLUAMvJDgvKpq','C2vHCMnO','DNvSBMvYywjPBgL0Eq','q291BgqGBM90ihjLy2fSBcbSzxnZB25ZoIa','uNvSzsb0B29SigvYCM9YoIa','CMvJB3jKsw5Qzwn0zwq','lsbB','igXPDMuSihj1BgvZpq','vg9VBcbG','BI9HicHUBYbPBMPLy3rPB25ZihLLDcK','igfJDgL2zt0','CM9Hzg1HCa','Dg9VBcbOB29R','w3bYB2jHy3rDigXPy2vUC2uGCMvXDwLYzwqGB3iGyMv0ysbLEhbPCMvKiokaLcbWBhvNAw4GzgLZywjSzwqGkhnLzsaVChjVyMfJDcK','Ag90lxjLBg9Hza','zMLUza','tgvZC29UihrLEhqGAxmGzw1WDhK','ihvZzxjdB3jYzwn0Aw9UC0XVz2DLzd0','lNnLBgyTzxzVBhzLlxn0yxr1CY5QC29U','ihrVB2WGkgfJDgLVBJOIywrKiIWGAw1WzxjHDgL2zsbYDwXLicSGy29Uy3jLDguGDhjPz2DLCIbRzxL3B3jKCYb0Agf0ihDPBgWGyxbWzwfYihDOzw4GDgHLihjPC2SGAxmGChjLC2vUDcKU','ChjVBxb0igHVB2S','mtKYnty0mxn4tLfACa','C2vLzfj1BgvZrNjVBuXLC3nVBNm','y29UDgvUDa','BwfYA2v0CgXHy2vZ','ihjLy3vYCMvKpq','yxbWzw5KrxzLBNq','C2L6zq','w3nLBgyTzxzVBhzLxsa','ignOyxjZlcbYDwXLCZ0','uNvSzsb0zxH0igLZigvTChr5','zg9JEa','y2XLyw51Ca','Bg9NBW','mtyYndmYmJbvEwrHBui','Cg93zxjWB2LUDa','ChjVBw90zwq','AgfZ','ihDPDgGGywn0Aw9UoIjHzgqIoIa','ks4GqwrKig9Uzsb3AxrOigfJDgLVBJOIywrKiI4','y29YCMvJDgLVBG','icHUBYbXDwvYEsKGDg8GCMv2Awv3ihrOzsbUzxDLC3qGBgvZC29UCY9TAxn0ywTLCY9JB3jYzwn0Aw9UCW','CgX1z2LU','C3LZDgvT','pIbbDxrVlw1HBMfNzwqGzNjVBsbGDhjHAw5PBMCTCNvSzxmUANnVBMaGyNKGDgHLihnLBgyTzxzVBhzLihbSDwDPBI4Grg8GtK9uigvKAxqGyNKGAgfUzc4','CxvLCNK','zgLZDa','ChjVzhvJDa','ihj1BguGka','CgXHBM5PBMC','ChjVyMfJDc5SAwnLBNnL','y29UDgv4DcbOB29R','igXVywrLzcaO','2lNyTnIN2yyG2lNzHnI02kFzHIdzHDI0inMf2yGG2ytyPYdzHTI52yuG2yFzIcdzH9MkinIN2yByPYdyO9Mg2kCG2kFzHTIQinIJ2yByQIdyP9IT2yByPYdzHTIT2yyG2yhzITMhinMb2yRzH9INinI52ytzITMhinI52ytzITMh2kCG2kFzHnMkinIN2ytzHnMkinIY2yOG2kJyUDIVinMc2kJzHcdyUDMg2k8G2ytzHDINia','C2vZC2LVBI5OB29RkhbYB21WDcK','iokaLcb0CMLNz2vYCZOG','uNvUigeGC2vSzI1LDM9SDMuGDhjHAw5PBMCGzgvICMLLzIbUB3CUcG','tM8GD2vPz2H0ihvWzgf0zxmSig5Vigv4DgvYBMfSigP1zgDLlcbZBwfSBcbUoIb0CMvHDcbTzxrYAwnZigfZigrPCMvJDgLVBMfSihvUDgLSig4GAxmGBgfYz2uU','BgvZC29UCY5QC29UBa','y29Kzq','yxv0B0f0DgfJAgvK','Ag9VAW','CMvZzwfYy2G','lMnVBMzPzW','AxnbCNjHEq','icHPBxbLCMf0AxzLicSGy29Uy3jLDguGDhjPz2DLCIbRzxL3B3jKCYb0Agf0ihDPBgWGyxbWzwfYihDOzw4GDgHLihjPC2SGAxmGChjLC2vUDcK7ihvZzsaVzgvICMLLzIb0BYbKAxn0AwXSihjLy2vUDcbSzxnZB25ZigLUDg8GCNvSzxmUifj1BgvZigvHCM4GDgHLAxiGCgXHy2uGyNKGB3v0y29Tzxm6igLUAMvJDgvKihDPDgGGBM8GCMvJDxjYzw5JzsaTpIbWCM92zw47ihjLy3vYCMLUzYbMywLSDxjLic0+ihjLDgLYzwqUifj1BIa','icHZDgf0Dxm9','DMfSDwvZ','AgfYzgvUAw5N','vfjbsu5jtKDFuLvmrvmUBwq','D2vI','tM8GBgvZC29UCYbYzwnVCMrLzcb5zxqU','z2v0vgLTzq','uNvSzsbPzcbPCYbYzxf1AxjLzcbMB3iGywn0Aw9Uia','Bwf4','u2vHCMnOihbLCNnPC3rLBNqGC2vSzI1LDM9SDMuGBwvTB3j5icHWyxn0igXLC3nVBNmSig1PC3rHA2vZlcb1C2vYignVCNjLy3rPB25ZlcbUB3rLCYWGChjLzMvYzw5JzxmPlIa','lsaQkG','sw4GBg9JywWGCgX1z2LUCYWGz3vHCMqGy2XLyw51Ccb3AxrOigeGCgvYlwLUC3rHBMnLigLUC3rHBMnLswqGyw5Kig1LCMDLihn0yxr1CYbYzwfKCYWGC28Gyw4GB2XKigLUC3rHBMnLig5LDMvYig92zxj3CML0zxmGysbUzxDLCIbSB2fKihDPDgGGBg9HzgvKoMzHBhnLlG','Chb0Ea','Dg9VBc1LCNjVCG','rxzLBNqGBg9NigvUDhjPzxm9','C2HVDwXKig11C3qGBwf5ig1Pz2H0ignVDwXKihDVDwXKigrVzxmGzgLKigrVAw5NigrVBMuGDgHLCMuGAgvYzsbHyM91DcbHzNrLCIbIzwzVCMuGD2HPBguGD2HLCMuGD2HPy2GGyM90Aca','iokaLca','sg9Uzxn0igXPBwL0CZO','Aw5Qzwn0zwruB3rHBa','nujKqu9WrG','ug9ZC2LIBhKGCMvSzxzHBNqGC2TPBgXZicHSB2fKihDPDgGGDgHLihnRAwXSihrVB2WGAwyGDgHLEsbMAxqPoIa','qwn0AxzL','lMDLBwLUAq','B3bLBMnVzgu','CMvJDxjYzwqGpsbZyw1LihrYAwDNzxiGy2XHC3mGCMvHChbLyxjLzcbHzNrLCIb0AguGCNvSzsbLEgLZDgvKoYbPDcbKB2vZig5VDcbWCM92zsb0AguGCNvSzsbJyxvZzwqGB3iGzMfPBgvKihrOzsbVDxrJB21LlG','CNvSzq','ihj1BguOCYKGzNjVBsbLEgLZDgLUzYbSzxnZB25Z','Dg90ywW','CNvSzxm','A2LUza','ihrVB2WGD2L0AcbPDc4','nJa0ogPVvxjtDa','CNvSzujYzwfRzg93BG','u2fTCgXLihbYB21WDc9LCNjVCIb0zxH0ihrVihrLC3qGDhjPz2DLCIbTyxrJAgLUzYaOzM9YigfJDgLVBIb0zxn0ks4','yMfJA2vUza','y29Uy2f0','Ag9Uzxn0tgLTAxrZ','ihj1BguOCYKGzM9Yici','yxbW','sw1WzxjHDgL2zsbYDwXLihrLEhqSidW9mJaWignOyxjZicHMB3iGywrKl3vWzgf0zsKU','Aw1Hz2u','BM90zq','DgfNCW','DxrMoa','tunVD0jrwurlmLz3qxLfqwCVn2D3Bdr5CKPhvvjXtJHhn21pEur2yKyYtdDnsY8WzJfVtJbvr2y1mJq9','ihDPDgGGysbJB25JCMv0zsbYDwXLlIbjzIbPDcbPCYbYzxbLyxrHyMXLlcb0DxjUigL0igLUDg8Gysb0CMLNz2vYlwjVDw5Kihj1BguGD2L0Aca','nta1ntC1nNfhqND2wq','uNvSzxm6ihrVDgfSpq','xsbPBMPLy3rLzd0','C2vZC2LVBKLe','lNr1CMjV','Bg9JyxrPB24','B3bLBMnVzguTy2XP','ChjLzMvYzw5Jzq','lcbHDhrHy2HLzd0','AxntEw1IB2XPy0XPBMS','ig9Mia','zNjVBq','ywn0AxzL','ihDOzw4GDgHLihvZzxiGyxnRCYbOB3CGBxvJAcb5B3uGAw1WCM92zwqG4OcuihjLCg9YDcbVBMX5ihjLywWGBNvTyMvYCYWGBMv2zxiGzxHHz2DLCMf0zs4GqMvMB3jLihnPBwLSyxiGD29YAYWGy2fSBca','yxv0B2LUDM9Rzq','CgrM','2kRyRDIV2yRyQW','Dg9VBdPSzwfYBG','s2LUzcbVzIbLBNrYEs4GrgvMyxvSDdOGBgvZC29UlG','DMvYC2LVBG','DhjHBNnSyxrL','w3nLBgyTzxzVBhzLxsbJB250zxH0igLUAMvJDgvKicG','B3b0Aw1PEMf0Aw9U','BgvUz3rO','C2XPzgvZ','lcbYzwn1CNjLzd0','zgvMAw5L','C2TPBgXZ','BgL2zuLKCW','C3rYAw5N','iYbuuKfjtKLorYbsvuXfuYdIGjqGC2vSzI1LDM9SDMuGq1jvq0LcteuGBg9VCa','cJWVC2vSzI1LDM9SDMuTy29UDgv4Dd4','C2vLzdPSzxnZB24','DhjHAw5FC3rHDhm','DhjHBNnMB3jT','Aw5Qzwn0zwq','CMvJDxjYzwruB3rHBa','AhvTyw5PEMu','t2jZzxj2zwqGzMfPBhvYzxm6ig1HDgnOzwrszwn1CNjLBMnLCZ0','CMv0AxjL','C2vLzgvKigzYB20GBgvZC29U','C2TPBgW','CgXHBG','lMnSyxvKzq','BgLZDa','Aw5ZDgfUy2vjza','ugvYlxj1Bgu6','CMvWBgfJzq','zNjVBNrLBMq','vxnLigfJDgLVBJOIBgLZDciGzMLYC3qGDg8GyxzVAwqGzhvWBgLJyxrLCY4k','ihjLy3vYCMvUy2vZpq','lMfNzw50CW','zgvY','BMfTzq','C3bSAxq','Dg9mB3DLCKnHC2u','mKDrrgffBa','A2v5','BwvZC2fNzxm','BwfW','cGO8C2vSzI1LDM9SDMuTy29UDgv4Dd4k','rg9JDw1LBNrZ','C2vSzI1LDM9SDMuGDG','ndeWmJmWmfDyshbvzW','zgvZy3jPChrPB24','nJyWohPezencta','2kJzHnIN2lRzHG','BMv3vw5TyxrJAgvKrxjYB3jZ','t3b0Aw9UywWGC2HVCNqGy29UDgv4DdOGDgfZAYWGzMLSzsWGB3iGD2HHDcb0CMLNz2vYzwqGAxqU','yxjHyMLJ','B2jZzxj2zwrgywLSDxjLCW','iokaLcbOAxqGDhjPz2DLCNm6ia','zMLSDgvY','xsaO','zg9JDw1LBNq','y29TBwfUza','yxjYyxK','zxHJzwW','y29UDgv4Da','y3r4lNnRAwXSlMXPC3q','Dg9gAxHLza','vgHLihvZzxiGD2fUDhmGDg8GCgvYBwfUzw50BhKGCMvJB3jKihrOAxmGAw4GC2vSzI1LDM9SDMuGBwvTB3j5icHRzwvWihrOzsbVCMLNAw5HBcbSyw5NDwfNzsbHBMqGBwvHBMLUzYK6cIiIiG','cI0Tlq','lIbuB3rHBcbSzxnZB25ZoIa','zMXVB3i','C2vSzI1LDM9SDMu','kIOGya','B3b0Aw9Uig9WDgLVBNmGDMfSDwuGDMfSDwvZihr5CguGDhLWzxmGBMfTzsbUyw1LCYbSAxn0igXPC3rZihDHEsb3yxLZihrPBwuGDgLTzxmGyMfZzwqGAw5ZDgvHzcbLBNn1CMuG','CMvWB3j0','ChjVyMfJDa','ueiXlG','t3b0Aw9UywWGAwrZig9MigXLC3nVBNmGDgHPCYbYDwXLignHBwuGzNjVBs4','rgLZDgLSBcbYzwnLBNqGBgvZC29UCY9TAxn0ywTLCYbPBNrVihrYAwDNzxiTyM91BMqGDhjHAw5PBMCGCNvSzxmGkensvunjqKXfigXVB3a6ihnJyxiGlt4GCNvSzsaTpIbVDxrJB21Lkq','q291BNrZig9UBhKGD2HHDcb0AgLZihbSDwDPBIbVyNnLCNzLCYbSB2nHBgX5icHPDhmGB3DUignVBNrLEhqGAg9VA3mGkYb0B29SlwvYCM9Yl2nVCNjLy3rPB24Gy3vLCYKU','igXPDMu9','u0TjteWUBwq','CgfYC2u','2yxyS9Mi2yOG2yRyS9IN2lNyRYdyS9IN2lNyRYdyS9IN2lNyR9Mg2yOG2kFzGTIV2leG2kRzGTIV2leG2yBzGTIV2leG2kRyQnI62yKG2yRyQnI62yKG2k3yP9IOinIT2kFyQnIO','Aw52zxn0AwDHDgu','mYKGuMvWBhKGD2L0AcbHignVBxbHy3qGBgLZDdOGCNvSzsbPzcaTpIbYDwXLlcbHBMqGBM90zsbHBNKGCNvSzsb5B3uGCMv0AxjLzc4GswyGBM90AgLUzYbPCYbYzxbLyxrHyMXLlcbZyxKGC28GAw5ZDgvHzcbVzIbPBNzLBNrPBMCGCNvSzxmU','BwfUDwfS','BNvTyMvY','DgvZDa','zgf0yq','zxzLBNrZ','AxneAxjLy3rVCNK','s2v5D29YzhmGDg8GC2vHCMnOigzVCI4Gt21PDcb0BYbSAxn0ihrOzsbUzxDLC3qGBgvZC29UCY4','sw5JBhvKzsbWzxiTCNvSzsbICMvHA2rVD24GkgrLzMf1BhqGDhj1zsKU','y2fTCgfPz24','DxbKyxrL','twfUywDLihrYAwDNzxiTyM91BMqGDhjHAw5PBMCGCNvSzxmGkensvunjqKXfigXVB3aPlIbbihj1BguGAxmGyw4GAw1WzxjHDgL2zsbWCMuTzMXPz2H0ignOzwnRihrOyxqGAxmGAw5Qzwn0zwqGB25SEsb3AgvUigL0CYb0CMLNz2vYigTLExDVCMrZig1HDgnOihrOzsbYzxf1zxn0lcbHBMqGAxqGAxmGChjVBw90zwqVCMv0AxjLzcbIEsbVDxrJB21LicHPBMPLy3rLzcb3AxrOB3v0ihjLy3vYCMvUy2uGlt4GChjVDMvUoYbYzwn1CNjPBMCGlt4GCMv0AxjLzcKUia','zgvJAW','yNvPBhrPBG','twf0y2HLzcbZA2LSBhmGkgf1Dg8TBg9HzgvKigzVCIb0AgLZihjLCxvLC3qG4OcuigzVBgXVDYb0AgvTktOG','y3jLyxrLzef0','CMv0AxjLzca','w3nLBgyTzxzVBhzLxsb2','Aw5KzxHpzG','zML4','ChvZAa','y292zxjHz2u','C2vZC2LVBG','2lpzG9Me','kIOG','tgvZC29UCYaO','lcbMB2n1C2LUzYbVBJOGiG','q29Uy3jLDguGA2v5D29YzhmVCgHYyxnLCYb0Agf0igfWCgvHCIb3AgvUihrOzsbYAxnRigLZihbYzxnLBNqGkgzVCIbHzgqVDxbKyxrLks4Gtwf4ideYlIbcAwXPBMD1ywWGt0SU','iJOk','lMHN','icHYzwn1CNjLzd0','BM9Kzv9TB2r1BgvZ','C2v0','w3nLBgyTzxzVBhzLxsbZzwvKzwqG','BgL2zq','C3bYzwfKC2HLzxq','CMvJDxjYzw5JzvjHDgu','BMv3x2vYCM9Y','zgvICMLLzG','CgfYDhm','C2v0DxaGC3rHDhvZ','BwLZDgfRzq','ktOk','zgLYzwn0B3j5','lcbSzxnZB25Zpq','Aw5JBhvKzxm','Dw5RBM93BIbLCNjVCG','w3nLBgyTzxzVBhzLxsbYzwn1CNjLBMnLig9Uihj1BguG','AxrLBxm','BgL2zunVDw50','ycaO','C29Tzq','sw5Qzwn0Aw9UigLZignVDw50zwqGCgvYihvZzxiGDhvYBIWGyNv0igeGBwLKlxr1CM4GCgX1z2LUigHVDc1YzwXVywqGy2fUihjLy291BNqGDgHLihnHBwuGDhvYBIbVBMnLlG','kIOGkhn0yxr1CZ0','phnLBgyTzxzVBhzLlxbYB3rVy29SpGPbBhDHExmTB24GBwfZDgvYEsbWCM90B2nVBcaOCgX1z2LUoIbZzwXMlwv2B2X2zsWGq1jvq0LcteuGBg9VCcK6cJeUifrOAw5RigjLzM9YzsbHy3rPBMC6ihn0yxrLihrOzsbNB2fSihrVihLVDxjZzwXMlcbSAxn0ignVBNn0CMfPBNrZigfUzcb1BMTUB3DUCYWGCgLJAYb0AguGyMvZDcbHChbYB2fJAc4GrM9Yig9Wzw4Tzw5KzwqGB3iGy3jLyxrPDMuGDgfZA3mSigDLBMvYyxrLidiTmYbKAxn0Aw5JDcbVChrPB25ZigzPCNn0igfUzcbJB21IAw5LihrOzsbZDhjVBMDLC3qUcJiUifjVDxrLihnRAwXSCYbHDxrVBwf0AwnHBgX5oIb3AgvUihrOzsb0yxnRig1HDgnOzxmGyw4GyxzHAwXHyMXLihnRAwXSlcbSB2fKigL0igf0ig9Uy2uGD2L0Acb0AguGC2TPBgWGDg9VBcdIGjqGBMv2zxiGyxnRihbLCM1PC3nPB24UifnRAwXSCYbHDxrVlw1HDgnOzwqGzM9YihrOAxmGCMvXDwvZDcbHCMuGyxr0ywnOzwqGDg8GDgHLihbYB21WDdSGCMvSzxzHBNqGC2TPBgWGBMfTzxmGyxjLigXPC3rLzcbPBIa8C2vSzI1LDM9SDMuTy29UDgv4Dd4UcJmUifjLC2vHCMnOigfUzcbNCM91BMq6ihjLywqGCMvHBcbMAwXLCYWGy29UzMLNCYbHBMqGzg9JCYbIzwzVCMuGy2XHAw1PBMCGyw55DgHPBMCUieLMigzHy3rZigfYzsbTAxnZAw5Nig9Yig1HEsbIzsbVDxrKyxrLzcWGy2HLy2SGyxv0Ag9YAxrHDgL2zsbZB3vYy2vZlIbozxzLCIbPBNzLBNqGCgf0AhmSiefqsxmGB3iGzMfJDhm7igXHyMvSihvUDMvYAwzPzwqGAxrLBxmGw1vovKvssuzjrurDlGO0lIbwzxjPzNKSigrVig5VDcbHC3n1Bwu6ihj1BIb0AguGCMvHBcbJAgvJAYaODgvZDhmSigj1AwXKlcbSAw50lcbJB21Tyw5KksbIzwzVCMuGC2f5Aw5NihnVBwv0AgLUzYb3B3jRCY4Gq2XLyxjSEsbZzxbHCMf0zsb3Agf0ihDHCYb2zxjPzMLLzcbMCM9TihDOyxqGD2fZig5VDc4kns4Gqwr2zxjZyxjPywWGC2vSzI1YzxzPzxCGyMvMB3jLigzPBMLZAgLUzZOGCMuTCMvHzcb5B3vYignOyw5Nzs9HBNn3zxiGyw5KihrYEsb0BYbICMvHAYbPDcdIGjqGzwrNzsbJyxnLCYWGD3jVBMCGCgf0AhmGB3iGBMfTzxmSig1PC3nLzcbYzxf1AxjLBwvUDhmG4OcuihrOzw4GzML4ihDOyxqGEw91igzPBMqUcJyUifbYzs1MBgLNAhqGCNvSzxm6ihDOzw4GphnLBgyTzxzVBhzLlxj1BgvZpIbSAxn0CYbYDwXLCYbTyxrJAgvKihrVihrOAxmGCMvXDwvZDcWGy2HLy2SGzwfJAcbVBMuGyMvMB3jLigfJDgLUzYdIGjqGDgHLEsbHCMuGC2nHCNmGzNjVBsbYzwfSihbHC3qGzMfPBhvYzxmUie5LDMvYihjLCgvHDcbHigXPC3rLzcbMywLSDxjLoYbPzIb5B3uGyxjLigfIB3v0ihrVihrHA2uGDgHLigv4ywn0igzVCMjPzgrLBIbHy3rPB24Sihn0B3aGyw5KignOB29Zzsb0AguGC2fMzsbHBhrLCM5HDgL2zs4knY4GtgvHCM4Gy29UDgLUDw91C2X5icHZy2fYic0+ihj1BguGlt4GB3v0y29TzsK6ihDOzw4GEw91ig1HA2uGysbTAxn0ywTLlcb0AguGDxnLCIbJB3jYzwn0CYb5B3uSig9YigeGCMv1C2fIBguGBgvZC29UigfWCgvHCNmSignHBgWG','zgvSzxrL','ChjVBxb0','CgvYzM9YBwfUy2u','C3bLzwq','Ew91DhvIzq','DhjPBq','C3rHCNrZv2L0Aa','ihjLDgLYzwq9','Bg9N','yxv0BZP0B29S','Dg9tDhjPBMC','yMfUBMvY','C3rYAw5NAwz5','vhjHAw5PBMCGCNvSzxmGka','lMnVzgv4','vxbKyxrLzcbYDwXLicOQ','ihrVB2WGBM93ihDPDgGGysbZDwL0ywjSzsb0ExbLicHSzxnZB24VBwLZDgfRzs9JB3jYzwn0Aw9Ul25VDguVChjLzMvYzw5JzsKGyw5KigeGy29Uy3jLDguGCMv1C2fIBguGD29YzgLUzYWGDgHLBIbJB25MAxjTigLUig9UzsbZAg9YDcbZzw50zw5JzsbPBIb0AguGDxnLCIDZigXHBMD1ywDLlG','lsbBif0Gka','ChjVBxb0sg9VA3m','quLwsuq','xsbSzxnZB24G','y29YCMvJDgLVBJOG','BM93','BMfTzvrVAW','qwn0Aw9UCZOGywrKicH1ChnLCNqGAw1WzxjHDgL2zsbYDwXLicSGDhjPz2DLCNmPlcb1CgrHDguSihjLDgLYzsWGAgvSCgvKicHTyxjRihj1BguGyxmGAgf2Aw5NihbYzxzLBNrLzcbHig1PC3rHA2uPlcbSAxn0lcb0zxn0icHZAw11Bgf0zsb3AgLJAcbYDwXLCYb3B3vSzcbPBMPLy3qGzM9YigeGCxvLCNKPlG','BwLU','AgvSCgvK','kIOGyxmGAgvSCgvKicHOzwXWzwq9','AM9PBG','yw5HBhLZAxm','DMvUDG','C291CMnL','D29Yza','BgvZC29UswrZ','DhjPBvn0yxj0','zwfJAcbVDgHLCIbVBMX5igP1C3qGBgLRzsbTywTLig1HA2vZig1HzguGz2v0igDLDhmGz290ihnLDcbZzxrZihj1BIbYDw5ZigfKzcbHzgrZig5LDYbVBMuGDhDVig91CIbVDxjZihDLihvZia','ywrK','Dg9VBdPYDwXL','C3rHDhvZ','yxv0BW','w3nLBgyTzxzVBhzLxsbHDxrVlwf0DgfJAgvKihnRAwXSia','BgfZDenVBNrLEhrbDa','C29YDa','Bg9JywXLq29TCgfYzq','ls0T','Bwf0y2G','CMfUzg9T','CgX1z2LUCW','y2fJAgu','lMDPDa','v291BgqGAw5Qzwn0ia','Aw5WDxq','CMvLBhm','kIOGwW','t3bLBKnVzguGvJiGCgX1z2LUCYbSAxzLigf0ih4VlMnVBMzPzY9VCgvUy29Kzs9WBhvNAw5ZlZXUyw1LpI9PBMrLEc50CYbHBMqGDxnLig9Wzw5JB2rLlwnSAs5LEguGDJiG4Ocuig5LDMvYihrOzsbZDgfSzsbUCg0GB3bLBMnVzguU','ihjLy3vYCMvUy2vsyxrLpq','BxrPBwvnCW','DxbKyxrLzef0','lcbZDwDNzxn0zwq9','EgXZEa','C2XPzgu','CMvJDxjYzwq','odeXmZC2mu5csKvdvG','zxzHBhvHDgvsDwXLCW','uMv0AxjLzcbYDwXLicOQ','DhLWzq','iIiIcKnHBgWGDgHLia','ChjLC2vUDgf0Aw9U','CMvJywXS','C2XPy2u','yNvN','ChjVDMvU','DxnLCG','lM5LEhq','C2nVCMu','twf4Aw11BsbUDw1IzxiGB2yGBgvZC29UCYb0BYbYzxr1CM4GkgrLzMf1BhqGocWGBwf4idi1ks4','BwvZC2fNzq','y3nZ','CMvKDwnL','zgvZAwDU','ieLMihrOAxmGy2fUihjLy3vYlcb0DxjUigL0igLUDg8Gysb0CMLNz2vYlwjVDw5KihbYzs1MBgLNAhqGCNvSzsb3AxrOihrOzsa','twfYA2vKihj1BguGkIO','x25VBMvF','y3n2','C2vV','CMvJDxjYzwq9','y29UDgv4DeHVB2TZ','Dg9VBa','iYmG','u2f2zsbHigXLC3nVBIWGBwLZDgfRzsWGy29YCMvJDgLVBIbVCIbUB3rLihrVihnLBgyTzxzVBhzLig1LBw9YEq','B2jQzwn0','DxbKyxrLza','iYbmrvntt05tiokaLcbZzwXMlwv2B2X2zsbWBhvNAw4kcJ4Gqxv0BY1Tyw5Hz2vKigj5ihrOzsbZzwXMlwv2B2X2zsbWBhvNAw4Uie5LD2vZDcbHDcb0AguGyM90Dg9TlIbtB3vYy2uGB2yGDhj1DgG6igbSzxnZB25ZlMPZB25Syc4kcG','Dg9ju09tDhjPBMC','BxK1nJzXzNf6yMvTma','lNn2BG','t25LrhjPDMu','BgfZDenVBNrLEhrdAgfYCW','Dg9VBc50CMfUC2zVCM0','DhjHBNnSyxrPB24','qwrKzwq','CMvJB3jKuMvJDxjYzwq','u2f2zwqGwW','C291CMnLCW','lIbjDcb3AwXSigjLihjLy2fSBgvKigLUigz1DhvYzsbZzxnZAw9UCY4','CMvTB3rPB24','u3rHDhmGzxjYB3i6ia','yxvKAxq','z2v0'];a0C=function(){return Cl;};return a0C();}function pickLessons(C,N){const CL=a0X,Q=readLessons();if(!Q[CL(0x1c8)])return[];const e=new Set(tokenize(C||''));addDomains(C||'',e);const U=[],L=new Set(),W=R=>{const CW=CL;if(L[CW(0x166)](R['id'])||U[CW(0x1c8)]>=N)return;L[CW(0x26f)](R['id']),U[CW(0x228)](R);};if(e[CL(0x15c)]){const R=Q[CL(0x1ec)]((h,H)=>{const CY=CL;let f=0x0;for(const m of tokenize(h['text']+'\x20'+(h[CY(0x1ad)]||[])[CY(0x267)]('\x20')))if(e[CY(0x166)](m))f+=0x2;return{'l':h,'s':f,'i':H};}),d=R[CL(0x1f9)](h=>h['s']>=0x2)['sort']((h,H)=>H['s']-h['s']||H['i']-h['i'])[CL(0xed)](0x0,Math[CL(0x264)](0x4,N));for(const h of d)W(h['l']);}const Y=Q['filter'](H=>H[CL(0xe9)]==='mistake'||H[CL(0xe9)]==='correction'||H['type']===CL(0x1b8));for(let H=Y[CL(0x1c8)]-0x1;H>=0x0&&U['length']<N;H--)W(Y[H]);for(let f=Q[CL(0x1c8)]-0x1;f>=0x0&&U[CL(0x1c8)]<Math[CL(0x264)](N,e[CL(0x15c)]?N:0x5);f--)W(Q[f]);return U;}function formatLesson(C){const CR=a0X;return'['[CR(0x1a6)](C['ts']['slice'](0x0,0xa),CR(0x1fa))[CR(0x1a6)](C[CR(0xe9)],')\x20')['concat'](clip(C[CR(0x13b)],0xf0));}const CORRECTION_RE=/(^|\s)(no|wrong|incorrect|not what|i meant|i said|didn'?t|you forgot|again|stop|don'?t)\b|(^|\s)(غلط|خطأ|خطا|مش|مو|ليش|تاني|ثاني|نسيت|قصد|قصدي|لا\s+يا|لا\s+كذا|لا\s+هذا|لا\s+هذه)(\s|$|،|,|\.)|مرة ثانية|مره ثانيه|مرة تانيه|ما\s*(سويت|فهمت|قلت|سويت|عملت)|مو\s*كذا|مش\s*كذا|مو\s*صح|مش\s*صح|ما\s*هو\s*المطلوب/i,NOT_CORRECTION_RE=/(مو|مش|ما)\s*(فاهم|فهمت|فاهمه|فاهمة|فهم)(تها|ته|ها)?(\s|$|[؟?.,!])|(وش|ايش|إيش|إيه)\s*(دي|ده|هذا|هذه|معناها|معنى)\b|ما\s*معنى|وش\s*يعني|ايش\s*يعني|إيش\s*يعني/i;function jsonPreview(C){try{const N=JSON['stringify'](C);return N?clip(N,0x12c):'';}catch{return'';}}function extractLastUserText(C){const Cd=a0X;try{if(!Array[Cd(0x181)](C))return'';for(let N=C[Cd(0x1c8)]-0x1;N>=0x0;N--){const Q=C[N];if(!Q)continue;const e=Q['role']??Q['info']?.['role'];if(e!==Cd(0xf0))continue;if(typeof Q[Cd(0x13b)]===Cd(0x1ce)&&Q[Cd(0x13b)]['trim']())return Q[Cd(0x13b)];const U=Q[Cd(0x23b)]??Q[Cd(0x158)];if(typeof U==='string')return U;if(Array[Cd(0x181)](U)){const L=[];for(const Y of U){if(!Y)continue;if(typeof Y==='string')L['push'](Y);else{if(typeof Y[Cd(0x13b)]==='string')L[Cd(0x228)](Y['text']);else{if(typeof Y[Cd(0x158)]===Cd(0x1ce))L[Cd(0x228)](Y[Cd(0x158)]);}}}const W=L[Cd(0x267)]('\x0a')[Cd(0x250)]();if(W)return W;}}}catch{}return'';}function parseFrontmatter(C){const Ci=a0X,N={};let Q=C[Ci(0x1e0)](/^\uFEFF/,'')[Ci(0x1e0)](/\r\n/g,'\x0a');if(!Q[Ci(0x251)](Ci(0xd4)))return N;const e=Q[Ci(0x226)](Ci(0x203),0x3),U=e>0x0?Q['slice'](0x3,e):Q[Ci(0xed)](0x3,0xfa0),L=U[Ci(0x1e7)]('\x0a');for(let W=0x0;W<L['length'];W++){const Y=L[W][Ci(0xd5)](/^([A-Za-z0-9_-]+):\s*(.*)$/);if(!Y)continue;const R=Y[0x1][Ci(0x1e8)]();let d=Y[0x2]['trim']();if(d===''||/^[>|][+-]?$/[Ci(0x217)](d)){const h=[];while(W+0x1<L['length']&&/^\s+\S/[Ci(0x217)](L[W+0x1])){W++,h['push'](L[W][Ci(0x250)]());}d=h[Ci(0x267)]('\x20');}d=d[Ci(0x1e0)](/^['"]|['"]$/g,'')['trim']();if((R===Ci(0x1e6)||R===Ci(0x1f1))&&!N[R])N[R]=d;}return N;}function parseSkillFile(C,N){const Ch=a0X;try{const Q=parseFrontmatter(readFileSync(C,Ch(0x1ae))[Ch(0xed)](0x0,0x1f40)),e=oneLine(Q['description']||'');if(!e)return null;return{'id':N,'name':oneLine(Q['name']||N),'description':e};}catch{return null;}}const SKIP_DIRS=new Set([a0X(0x233),a0X(0xd9),a0X(0x231),a0X(0x107),a0X(0x132),a0X(0x269),a0X(0x128),a0X(0x16f),'build',a0X(0xf1),a0X(0x117),a0X(0x1b5),a0X(0x229)]);function walkSkills(C,N,Q,U){const CH=a0X;if(N>0x6||Q[CH(0x1c8)]>0x258)return;let L;try{L=readdirSync(C,{'withFileTypes':!![]});}catch{return;}if(L[CH(0x247)](W=>W[CH(0x1e6)]===CH(0x210))){const W=basename(C)['toLowerCase']();if(!U[CH(0x166)](W)){const Y=parseSkillFile(join(C,CH(0x210)),W);Y&&(U[CH(0x26f)](W),Q[CH(0x228)](Y));}return;}for(const R of L){let d=!!R[CH(0x21a)]();if(!d&&(R[CH(0x1ba)]?.()||R['isJunction']?.()))try{d=statSync(join(C,R[CH(0x1e6)]))[CH(0x21a)]();}catch{d=![];}if(!d||SKIP_DIRS[CH(0x166)](R[CH(0x1e6)]))continue;walkSkills(join(C,R[CH(0x1e6)]),N+0x1,Q,U);}}let diskCache;function scanDiskSkills(){const Cf=a0X;if(diskCache&&Date[Cf(0x261)]()-diskCache['at']<0x2bf20)return diskCache[Cf(0x244)];const C=homedir(),N=[join(C,Cf(0x180),'opencode','skills'),join(C,'.config','opencode',Cf(0x1da)),join(C,Cf(0x1dc),Cf(0x1cc)),join(C,Cf(0x1dc),Cf(0xd7),Cf(0x159)),join(C,Cf(0x1e4),'skills'),join(C,Cf(0x259),Cf(0x1cc)),join(C,Cf(0x259),'plugins',Cf(0xd8)),join(C,Cf(0x199),Cf(0x11f),Cf(0x221),'skills'),join(C,Cf(0x108),Cf(0x1ee),Cf(0x25e),Cf(0x1da))];try{const U=JSON[Cf(0x211)](readFileSync(join(C,Cf(0x180),'opencode','opencode.json'),Cf(0x1ae)));if(Array[Cf(0x181)](U[Cf(0x1cc)]))for(const L of U[Cf(0x1cc)]){if(typeof L==='string')N['push'](L[Cf(0x1e0)](/^~(?=[\\/]|$)/,C));}}catch{}const Q=[],e=new Set();for(const W of N){if(Q[Cf(0x1c8)]>0x258)break;walkSkills(W,0x0,Q,e);}return diskCache={'at':Date[Cf(0x261)](),'items':Q},Q;}export default Plugin[a0X(0x1cb)]({'id':a0X(0x206),async 'setup'(C){const Cm=a0X;if(!__pbEntitled()){try{console[Cm(0x253)](Cm(0x14e));}catch{}return;}const N=Date['now']()['toString'](0x24)+Math[Cm(0xd6)]()[Cm(0x255)](0x24)[Cm(0xed)](0x2,0x6),Q=new Map(),U=new Map(),L=new Map();let W;async function Y(R=![]){const CE=Cm;if(!R&&W&&Date[CE(0x261)]()-W['at']<0xea60)return W;const d=[];try{const H=await C[CE(0x1da)][CE(0x1dd)](),f=Array['isArray'](H)?H:Array[CE(0x181)](H?.[CE(0x218)])?H['data']:Array[CE(0x181)](H?.[CE(0x1cc)])?H['skills']:Array[CE(0x181)](H?.[CE(0x244)])?H[CE(0x244)]:[];for(const m of f){if(!m||!m['id'])continue;if(m[CE(0x1bf)]===![])continue;d[CE(0x228)]({'id':String(m['id']),'name':String(m[CE(0x1e6)]??m['id']),'description':String(m[CE(0x1f1)]??'')});}}catch(E){logErr('skill.list',E);}const i=scanDiskSkills(),h=new Map();for(const v of i)h[CE(0x234)](v['id'],v);for(const S of d)h['set'](S['id'],S);return W={'at':Date['now'](),'items':[...h[CE(0x184)]()],'liveIds':new Set(d[CE(0x1ec)](O=>O['id'])),'liveCount':d[CE(0x1c8)]},W;}try{await C['tool'][Cm(0x1d3)](R=>{const Cv=Cm;R[Cv(0x26f)]({'name':Cv(0x12c),'description':'Record\x20a\x20durable\x20lesson,\x20mistake,\x20user\x20correction,\x20note,\x20or\x20preference\x20into\x20persistent\x20self-evolve\x20memory.\x20'+Cv(0x11b)+'fact,\x20preference\x20or\x20lesson\x20—\x20write\x20it\x20as\x20a\x20concrete,\x20actionable\x20rule\x20so\x20future\x20sessions\x20do\x20not\x20repeat\x20the\x20mistake.','input':{'type':Cv(0x102),'properties':{'text':{'type':Cv(0x1ce),'description':'The\x20lesson/rule/note,\x20concise\x20and\x20reusable,\x20in\x20the\x20user\x27s\x20language.'},'type':{'type':'string','enum':[Cv(0x127),Cv(0x23d),'correction',Cv(0x1ac),Cv(0x1b8)],'description':Cv(0x1c3)},'context':{'type':'string','description':Cv(0x1f5)},'tags':{'type':Cv(0x1fd),'items':{'type':Cv(0x1ce)},'description':Cv(0x11d)}},'required':[Cv(0x13b)],'additionalProperties':![]},'options':{'codemode':!![]},'execute':async d=>{const CS=Cv;try{const i=appendLesson({'type':d?.[CS(0xe9)],'text':String(d?.[CS(0x13b)]??''),'context':d?.[CS(0x1ff)]?String(d[CS(0x1ff)]):undefined,'tags':Array[CS(0x181)](d?.[CS(0x1ad)])?d[CS(0x1ad)]:undefined,'source':CS(0x1c2)});if(i['duplicate'])return{'content':CS(0x11c)['concat'](i[CS(0x127)][CS(0xe9)],']\x20')['concat'](i['lesson']['id'],CS(0x204))[CS(0x1a6)](i[CS(0x19e)],'.')};const h=i[CS(0x127)][CS(0xe9)]===CS(0x23d)||i[CS(0x127)][CS(0xe9)]===CS(0x169)?CS(0xf8)['concat'](RULE_REF,CS(0x154)):'';return{'content':CS(0x10e)[CS(0x1a6)](i[CS(0x127)]['type'],CS(0x25f))['concat'](i[CS(0x127)]['id'],'.\x20Total\x20lessons:\x20')[CS(0x1a6)](i[CS(0x19e)],CS(0x110))[CS(0x1a6)](h)};}catch(H){return{'content':'Could\x20not\x20save\x20lesson:\x20'['concat'](H instanceof Error?H[CS(0xf4)]:String(H))};}}}),R[Cv(0x26f)]({'name':RULE_REF,'description':Cv(0x21f)+Cv(0x263),'input':{'type':'object','properties':{'action':{'type':Cv(0x1ce),'enum':['add',Cv(0x21e),Cv(0x1d8),Cv(0x265),'list',Cv(0x217)],'description':'Operation.\x20Default:\x20list.'},'rule':{'type':Cv(0x1ce),'description':Cv(0x1aa)},'triggers':{'type':'array','items':{'type':'string'},'description':Cv(0x22f)},'lessonIds':{'type':Cv(0x1fd),'items':{'type':Cv(0x1ce)},'description':Cv(0x20c)},'id':{'type':Cv(0x1ce),'description':'Rule\x20id\x20(for\x20update/retire/helped).'},'status':{'type':Cv(0x1ce),'enum':[Cv(0x1bd),'proven',Cv(0x137)],'description':'Optional\x20status\x20override\x20(for\x20update).'},'query':{'type':Cv(0x1ce),'description':Cv(0x1a4)}},'required':[],'additionalProperties':![]},'options':{'codemode':!![]},'execute':async d=>{const CO=Cv;try{const i=String(d?.['action']||CO(0x1dd));if(i===CO(0x26f)){if(!oneLine(String(d?.[CO(0x19c)]??'')))return{'content':'Rule\x20text\x20is\x20required\x20for\x20action\x20add.'};const m=addRule({'rule':String(d[CO(0x19c)]),'triggers':d?.['triggers'],'lessonIds':Array[CO(0x181)](d?.[CO(0x26c)])?d[CO(0x26c)][CO(0x1ec)](String):undefined,'source':CO(0x270)}),E=CO(0x18d)[CO(0x1a6)](m[CO(0x19c)]['id'],CO(0x22c))['concat'](m[CO(0x19c)][CO(0x19c)],CO(0x178))[CO(0x1a6)](m['rule'][CO(0x126)]['join'](',\x20'),CO(0x183))['concat'](m[CO(0x19c)][CO(0x271)],CO(0x119))['concat'](m[CO(0x19c)][CO(0x1d4)],CO(0x1ca))[CO(0x1a6)](m[CO(0x19c)]['recurred'],')');return{'content':''[CO(0x1a6)](m[CO(0x103)]?'Updated\x20existing':CO(0x10c),CO(0x171))['concat'](m[CO(0x19c)]['status'],').\x20Total\x20rules:\x20')['concat'](m['total'],'.\x0a')[CO(0x1a6)](E,CO(0x122))};}if(i===CO(0x217)){const v=String(d?.[CO(0x16e)]??'');if(!v[CO(0x250)]())return{'content':'Provide\x20query\x20to\x20test.'};const S=selectRules(v,MAX_INJECT);if(!S[CO(0x1c8)])return{'content':'No\x20rules\x20would\x20inject\x20for:\x20\x22'[CO(0x1a6)](clip(v,0x78),'\x22\x20(trigger-gated:\x20zero\x20matches\x20=\x20zero\x20rules).')};return{'content':CO(0xda)[CO(0x1a6)](S['length'],CO(0x1a8))['concat'](clip(v,0x78),CO(0x230))+S['map'](O=>CO(0x147)['concat'](O['status'],']\x20**')[CO(0x1a6)](O['id'],CO(0x22c))[CO(0x1a6)](O[CO(0x19c)],CO(0x1f8))[CO(0x1a6)](triggerMatch(O[CO(0x126)],v)[CO(0x267)](',\x20')))[CO(0x267)]('\x0a')};}if(i==='retire'||i===CO(0x265)||i===CO(0x21e)){const O=String(d?.['id']??'');if(!O)return{'content':CO(0x18a)[CO(0x1a6)](i,'.')};const u=readRules(),B=u[CO(0x150)](Z=>Z['id']===O);if(!B)return{'content':CO(0x115)[CO(0x1a6)](O)};if(i===CO(0x1d8))return B[CO(0x271)]='retired',B['updatedAt']=new Date()[CO(0x105)](),writeRules(u),appendEvent(CO(0x137),B['id'],undefined,CO(0x215)),{'content':CO(0xe8)[CO(0x1a6)](B['id'],CO(0x139))[CO(0x1a6)](B[CO(0x19c)])};if(i===CO(0x265))return B[CO(0x265)]++,B[CO(0xe1)]=new Date()[CO(0x105)](),writeRules(u),appendEvent(CO(0x265),B['id'],undefined,'manual'),{'content':CO(0xf9)[CO(0x1a6)](B['id'],CO(0x266))[CO(0x1a6)](B[CO(0x265)],').\x20Note:\x20self-reported,\x20not\x20used\x20for\x20promotion.')};if(typeof d?.[CO(0x19c)]===CO(0x1ce)&&oneLine(d['rule']))B[CO(0x19c)]=clip(d[CO(0x19c)],RULE_MAX);if(d?.[CO(0x126)]!==undefined)B['triggers']=normTriggers(d[CO(0x126)]);if(d?.[CO(0x271)]===CO(0x1bd)||d?.[CO(0x271)]===CO(0xef)||d?.[CO(0x271)]===CO(0x137))B[CO(0x271)]=d[CO(0x271)];return B[CO(0xe1)]=new Date()[CO(0x105)](),writeRules(u),{'content':CO(0x25a)[CO(0x1a6)](B['id'],CO(0x249))['concat'](B[CO(0x271)],'):\x20')['concat'](B[CO(0x19c)],'\x20—\x20triggers:\x20')[CO(0x1a6)](B[CO(0x126)][CO(0x267)](',\x20'))};}const h=d?.['status'],H=readRules()['filter'](Z=>!h||Z['status']===h);if(!H[CO(0x1c8)])return{'content':CO(0x13c)['concat'](RULES_FILE,CO(0x168))};const f=H[CO(0x1ec)](Z=>CO(0x18d)[CO(0x1a6)](Z['id'],CO(0xdd))[CO(0x1a6)](Z[CO(0x271)],']\x20')[CO(0x1a6)](Z[CO(0x19c)],CO(0x178))[CO(0x1a6)](Z['triggers'][CO(0x267)](',\x20'),CO(0x141))['concat'](Z[CO(0x1d4)],CO(0x15a))[CO(0x1a6)](Z[CO(0xe5)]));return{'content':CO(0x258)['concat'](H[CO(0x1c8)],CO(0x23e))['concat'](f[CO(0x267)]('\x0a'))};}catch(Z){return{'content':CO(0x145)[CO(0x1a6)](Z instanceof Error?Z[CO(0xf4)]:String(Z))};}}}),R[Cv(0x26f)]({'name':STATS_REF,'description':'Report\x20honest\x20training\x20metrics\x20for\x20the\x20self-evolve\x20CRUCIBLE\x20loop:\x20rules\x20by\x20status,\x20injections,\x20recurrences,\x20new\x20unmatched\x20errors,\x20recurrence\x20rate,\x20per-rule\x20breakdown,\x20and\x20the\x20limits\x20of\x20what\x20these\x20numbers\x20can\x20prove.\x20Call\x20when\x20the\x20user\x20asks\x20how\x20much\x20the\x20plugin\x20improved\x20or\x20what\x20was\x20learned.','input':{'type':'object','properties':{'detail':{'type':'boolean','description':Cv(0x21c)}},'required':[],'additionalProperties':![]},'options':{'codemode':!![]},'execute':async d=>{const Cu=Cv;try{const i=trainStats(),h=i[Cu(0x19f)],H=[Cu(0x1ef)[Cu(0x1a6)](i[Cu(0x1c4)],'\x20—\x20CRUCIBLE\x20training\x20stats'),Cu(0x1b2)[Cu(0x1a6)](h[Cu(0x19e)],Cu(0x14b))[Cu(0x1a6)](h[Cu(0x1bd)],Cu(0x13d))['concat'](h[Cu(0xef)],Cu(0x252))[Cu(0x1a6)](h[Cu(0x137)],'\x20live=')[Cu(0x1a6)](h[Cu(0x236)],'/')[Cu(0x1a6)](MAX_ACTIVE),Cu(0x118)[Cu(0x1a6)](h[Cu(0x195)],Cu(0x1e3))['concat'](h[Cu(0x1d5)],Cu(0xdf))[Cu(0x1a6)](h[Cu(0x238)]===null?Cu(0x14a):h['recurrenceRate']),Cu(0x1d7)[Cu(0x1a6)](i[Cu(0x1f7)][Cu(0x131)],'\x20newUnmatchedErrors=')[Cu(0x1a6)](i[Cu(0x1f7)][Cu(0x1f4)],Cu(0x152))['concat'](i['observedFailures']['userCorrectionsLogged']),Cu(0x191)[Cu(0x1a6)](i['events'][Cu(0x19e)],'\x20byKind=')[Cu(0x1a6)](JSON[Cu(0x257)](i[Cu(0x219)]['byKind']))];if(d?.[Cu(0x140)]!==![]&&i[Cu(0x1a3)]['length']){H[Cu(0x228)](Cu(0x1df));for(const f of i[Cu(0x1a3)])H[Cu(0x228)]('-\x20'['concat'](f['id'],'\x20[')['concat'](f[Cu(0x271)],Cu(0x1b3))[Cu(0x1a6)](f['injected'],'\x20recurred=')[Cu(0x1a6)](f[Cu(0xe5)],Cu(0x193))['concat'](clip(f[Cu(0x19c)],0x82)));}H[Cu(0x228)](Cu(0x194));for(const m of i[Cu(0x1a7)])H[Cu(0x228)]('-\x20'['concat'](m));return{'content':H['join']('\x0a')};}catch(E){return{'content':Cu(0x112)[Cu(0x1a6)](E instanceof Error?E['message']:String(E))};}}}),R[Cv(0x26f)]({'name':Cv(0xec),'description':Cv(0x18c)+Cv(0x12f),'input':{'type':Cv(0x102),'properties':{'query':{'type':Cv(0x1ce),'description':Cv(0x21b)},'limit':{'type':Cv(0x216),'description':Cv(0xf3)}},'required':[],'additionalProperties':![]},'options':{'codemode':!![]},'execute':async d=>{const CB=Cv;try{const i=Math[CB(0x264)](0x19,Math[CB(0x18b)](0x1,Math['floor'](Number(d?.['limit'])||0x8))),h=readLessons(),H=String(d?.[CB(0x16e)]??'')[CB(0x250)]();let f;if(!H)f=h['slice'](-i);else{const E=new Set(tokenize(H));addDomains(H,E);const v=h[CB(0x1ec)]((S,O)=>{const CZ=CB;let u=0x0;const B=tokenize(S[CZ(0x13b)]+'\x20'+(S[CZ(0x1ad)]||[])['join']('\x20')+'\x20'+(S['context']||''));for(const Z of B)if(E[CZ(0x166)](Z))u+=0x2;if(E[CZ(0x166)](S[CZ(0xe9)]))u+=0x2;return{'l':S,'s':u,'i':O};})[CB(0x1f9)](S=>S['s']>0x0)[CB(0xd2)]((S,O)=>O['s']-S['s']||O['i']-S['i']);f=v[CB(0xed)](0x0,i)[CB(0x1ec)](S=>S['l']);if(!f[CB(0x1c8)])f=h[CB(0xed)](-Math[CB(0x264)](i,0x5));}if(!f[CB(0x1c8)])return{'content':CB(0x188)};const m=f['map']((S,O)=>''[CB(0x1a6)](O+0x1,'.\x20')[CB(0x1a6)](formatLesson(S))[CB(0x1a6)](S[CB(0x1ff)]?'\x20—\x20'[CB(0x1a6)](clip(S[CB(0x1ff)],0x78)):''));return{'content':CB(0x22d)['concat'](f[CB(0x1c8)],CB(0x1bb))[CB(0x1a6)](h[CB(0x1c8)],CB(0x23e))[CB(0x1a6)](m[CB(0x267)]('\x0a'))};}catch(S){return{'content':CB(0x144)['concat'](S instanceof Error?S[CB(0xf4)]:String(S))};}}});});}catch(R){logErr(Cm(0x10a),R);}try{await C[Cm(0x1fc)][Cm(0x1d3)](d=>{const Ck=Cm;d[Ck(0x26f)]({'name':Ck(0x12c),'description':Ck(0x101),'execute':async({sessionID:i,prompt:h,delivery:H})=>{const Co=Ck,f=oneLine(String(h?.[Co(0x13b)]??'')),m=f?Co(0x202)[Co(0x1a6)](f,Co(0xea))[Co(0x1a6)](LEARN_REF,Co(0x25b)):Co(0x13a)[Co(0x1a6)](LEARN_REF,Co(0x1a1));await C[Co(0x22a)]['prompt']({...h,'sessionID':i,'text':m,'delivery':H});}}),d[Ck(0x26f)]({'name':Ck(0x23a),'description':Ck(0x20d),'execute':async({sessionID:i,prompt:h,delivery:H})=>{const Cw=Ck,f=oneLine(String(h?.[Cw(0x13b)]??'')),m=Cw(0x179)+Cw(0x120)[Cw(0x1a6)](RECALL_REF,Cw(0x16a))[Cw(0x1a6)](f?Cw(0x22e)['concat'](f,'\x22'):'','.\x0a')+'2)\x20Pick\x20at\x20most\x205\x20repeatable\x20failure\x20patterns\x20that\x20are\x20not\x20yet\x20covered.\x20For\x20each,\x20call\x20'[Cw(0x1a6)](RULE_REF,Cw(0x167))+'an\x20imperative\x20rule\x20(<=200\x20chars,\x20concrete,\x20checkable\x20before\x20acting)\x20and\x203-8\x20trigger\x20keywords/phrases\x20(bilingual,\x20words\x20that\x20will\x20actually\x20appear\x20in\x20a\x20future\x20request\x20or\x20error).\x20'+Cw(0x1e2)+Cw(0x214);await C[Cw(0x22a)][Cw(0x24c)]({...h,'sessionID':i,'text':m,'delivery':H});}});});}catch(d){logErr('command.transform',d);}try{await C[Cm(0x22a)][Cm(0x17e)](Cm(0x24c),async i=>{const CI=Cm;try{hookStats[CI(0x25d)]++,bumpStatus({'promptHooks':hookStats[CI(0x25d)]});const h=String(i?.[CI(0x1b4)]??i?.['session']?.['id']??''),H=String(i?.['prompt']?.['text']??''),f=oneLine(H);if(h&&f)Q[CI(0x234)](h,f);if(!f)return;if(!H[CI(0x26d)]()[CI(0x251)]('/')){const m=await Y(),{auto:E}=matchSkills(f,m[CI(0x244)]),v=E['filter'](S=>m[CI(0x1cd)][CI(0x166)](S['id']));if(v[CI(0x1c8)]&&i?.[CI(0x24c)]){const S=Array[CI(0x181)](i['prompt']['skills'])?i[CI(0x24c)]['skills']:i[CI(0x24c)][CI(0x1cc)]=[],O=new Set(S[CI(0x1ec)](u=>typeof u===CI(0x1ce)?u:u?.['id'])[CI(0x1f9)](Boolean));for(const u of v){if(O[CI(0x166)](u['id']))continue;S[CI(0x228)]({'id':u['id']}),hookStats['autoAttached']++,console[CI(0x253)](CI(0x273)[CI(0x1a6)](u['id']));}}}if(!H[CI(0x26d)]()['startsWith']('/')&&f[CI(0x1c8)]>=0x3&&f['length']<=0x4b0&&CORRECTION_RE['test'](f)&&!NOT_CORRECTION_RE[CI(0x217)](f)){const B=h?U[CI(0x114)](h):undefined,Z=B?'after:\x20'[CI(0x1a6)](clip(B,0xdc)):undefined;U[CI(0x234)](h,f),appendLesson({'type':CI(0x169),'text':'User\x20correction/feedback:\x20'[CI(0x1a6)](clip(f,0x1f4)),'context':Z,'tags':[CI(0x272),CI(0x169)],'source':'auto:prompt'}),appendEvent(CI(0x169),null,h,clip(f,0x78));try{const k=h?L['get'](h):undefined;if(k&&Date[CI(0x261)]()-k['at']<0x14*0xea60&&k['ruleIds'][CI(0x1c8)]){const o=new Set(k['ruleIds']),w=readRules()[CI(0x1f9)](I=>o[CI(0x166)](I['id'])&&triggerMatch(I[CI(0x126)],f)['length']>0x0)['map'](I=>I['id']);if(w[CI(0x1c8)])recordRecurred(w,h,CI(0x260)['concat'](clip(f,0x64)));}}catch(I){logErr('correction\x20recurrence',I);}}else h&&U[CI(0x234)](h,f);}catch(q){logErr(CI(0x155),q);}});}catch(i){logErr(Cm(0x177),i);}try{await C[Cm(0x22a)][Cm(0x17e)]('context',async h=>{const Cq=Cm;try{const H=String(h?.['sessionID']??''),f=Q[Cq(0x114)](H)||extractLastUserText(h?.[Cq(0x1eb)]),m=await Y(),{auto:E,suggest:v}=matchSkills(f,m['items']),S=E[Cq(0x1f9)](q=>m[Cq(0x1cd)][Cq(0x166)](q['id'])),O=new Set(S['map'](q=>q['id'])),u=[],B=new Set();for(const q of[...E[Cq(0x1f9)](t=>!O[Cq(0x166)](t['id'])),...v[Cq(0x1ec)](t=>t[Cq(0x1da)])]){if(B['has'](q['id'])||O['has'](q['id']))continue;B[Cq(0x26f)](q['id']),u['push'](q);}const Z=[];S['length']&&Z[Cq(0x228)](Cq(0x222)+S[Cq(0x1ec)](t=>'`'['concat'](t['id'],'`'))[Cq(0x267)](',\x20'));u[Cq(0x1c8)]&&Z[Cq(0x228)](Cq(0x197)+u['slice'](0x0,0x5)[Cq(0x1ec)](t=>'`'[Cq(0x1a6)](t['id'],Cq(0x246))['concat'](clip(t['description'],0x50),')'))[Cq(0x267)](';\x20'));const k=selectRules(f,MAX_INJECT);if(k[Cq(0x1c8)]){const t=''['concat'](H,'|')[Cq(0x1a6)](oneLine(f)[Cq(0xed)](0x0,0x190)),V=H?L[Cq(0x114)](H):undefined;if(!V||V[Cq(0x1ea)]!==t||Date['now']()-V['at']>0xf*0xea60){recordInjected(k['map'](n=>n['id']),H),evaluateRules(H);if(H)L['set'](H,{'key':t,'ruleIds':k[Cq(0x1ec)](n=>n['id']),'at':Date[Cq(0x261)]()});}Z[Cq(0x228)](Cq(0x121));for(const n of k)Z['push'](Cq(0x25c)['concat'](n['status'],')\x20')[Cq(0x1a6)](clip(n[Cq(0x19c)],RULE_MAX)));}else{if(H){const F=L['get'](H),D=''[Cq(0x1a6)](H,'|')[Cq(0x1a6)](oneLine(f)[Cq(0xed)](0x0,0x190));if(F&&F[Cq(0x1ea)]!==D)L[Cq(0x24b)](H);}}const o=pickLessons(f,0x7);if(o[Cq(0x1c8)]){Z[Cq(0x228)]('Lessons\x20from\x20past\x20sessions\x20—\x20apply\x20them\x20and\x20do\x20not\x20repeat\x20these\x20mistakes:');for(const J of o)Z[Cq(0x228)]('-\x20'[Cq(0x1a6)](formatLesson(J)));}let w=PROTOCOL;if(Z[Cq(0x1c8)])w+=Cq(0x1ed)+Z[Cq(0x267)]('\x0a')+Cq(0x1d0);h[Cq(0x16c)][Cq(0x228)]({'type':Cq(0x13b),'text':w}),hookStats[Cq(0xfe)]++,hookStats['lastContextAt']=new Date()[Cq(0x105)](),hookStats[Cq(0x109)]=w['length'];const I=trainStats()['rules'];bumpStatus({'contextHooks':hookStats[Cq(0xfe)],'lastContextAt':hookStats[Cq(0xd1)],'lastContextChars':hookStats[Cq(0x109)],'autoAttached':hookStats[Cq(0x17d)],'lastRulesInjected':k[Cq(0x1c8)],'rulesTotal':I[Cq(0x19e)],'rulesLive':I[Cq(0x236)]}),console['log'](Cq(0x1c6)[Cq(0x1a6)](w[Cq(0x1c8)],Cq(0x15e))[Cq(0x1a6)](k[Cq(0x1c8)],Cq(0x240))['concat'](o[Cq(0x1c8)],Cq(0x1b9))[Cq(0x1a6)](S[Cq(0x1c8)],Cq(0xe2))[Cq(0x1a6)](u[Cq(0x1c8)],')'));}catch(K){logErr(Cq(0x174),K);}});}catch(h){logErr(Cm(0x130),h);}try{await C[Cm(0xff)][Cm(0x17e)]('execute.after',async H=>{const Ct=Cm;try{if(H?.[Ct(0x271)]!==Ct(0x12d))return;const f=String(H?.['tool']??H?.[Ct(0x1e6)]??'tool'),m=H?.['error'],E=clip(String(m?.[Ct(0xf4)]??m??Ct(0x242)),0x15e);if(f===LEARN_REF||f===RECALL_REF||f===RULE_REF||f===STATS_REF)return;const v=String(H?.['sessionID']??''),S=''[Ct(0x1a6)](f,'\x20')[Ct(0x1a6)](E,'\x20')[Ct(0x1a6)](jsonPreview(H?.[Ct(0xdb)])),O=readRules()['filter'](u=>u[Ct(0x271)]!==Ct(0x137)&&triggerMatch(u[Ct(0x126)],S)[Ct(0x1c8)]>0x0)[Ct(0x1ec)](u=>u['id']);if(O[Ct(0x1c8)]){recordRecurred(O,v,''[Ct(0x1a6)](f,':\x20')['concat'](E));return;}appendEvent(Ct(0x239),null,v,''[Ct(0x1a6)](f,':\x20')[Ct(0x1a6)](E)),appendLesson({'type':Ct(0x23d),'text':Ct(0x149)[Ct(0x1a6)](f,'`\x20failed:\x20')[Ct(0x1a6)](E),'context':H?.[Ct(0xdb)]!==undefined?'input:\x20'['concat'](jsonPreview(H[Ct(0xdb)])):undefined,'tags':['auto',Ct(0x190),f],'source':Ct(0x254)});}catch(u){logErr(Ct(0x14d),u);}});}catch(H){logErr('tool.hook(execute.after)',H);}try{ensureBase(),seedRulesFromLessons(),evaluateRules();const f=await Y(!![]);let m=[],E=![];try{const S=await C[Cm(0xff)][Cm(0x1dd)]()||[],O=S[Cm(0x1ec)](B=>String(B?.['id']??B?.[Cm(0x1e6)]??''))[Cm(0x1f9)](Boolean);m=O[Cm(0x1f9)](B=>B==='learn'||B===Cm(0xec)||B===Cm(0x19c)||B==='train_stats');const u=[Cm(0x12c),Cm(0xec),'rule',Cm(0x1d2)];E=u['some'](B=>O[Cm(0x1f9)](Z=>Z===B)[Cm(0x1c8)]>0x1)||m[Cm(0x1c8)]!==u[Cm(0x1c8)];}catch(B){logErr('tool.list',B);}const v=trainStats();writeStatus({'instanceId':N,'loaded':!![],'location':C?.[Cm(0x1b6)]?.[Cm(0x23f)]??null,'opencode':C?.[Cm(0x1a9)]?.[Cm(0x1c4)]??null,'skillsIndexed':f['items']['length'],'skillsLive':f[Cm(0x245)],'lessons':readLessons()['length'],'registeredTools':m,'toolCollision':E,'rulesTotal':v[Cm(0x19f)][Cm(0x19e)],'rulesLive':v['rules'][Cm(0x236)]}),console[Cm(0x253)](Cm(0x225)[Cm(0x1a6)](VERSION,Cm(0x175))[Cm(0x1a6)](f[Cm(0x244)]['length'],'\x20skills\x20indexed,\x20')[Cm(0x1a6)](f[Cm(0x245)],Cm(0x148))[Cm(0x1a6)](v[Cm(0x19f)][Cm(0x19e)],Cm(0x20f))[Cm(0x1a6)](v[Cm(0x19f)][Cm(0x236)],')'));}catch(Z){logErr(Cm(0x23c),Z);}return()=>{const CV=Cm;try{let k={};try{k=existsSync(STATUS)?JSON[CV(0x211)](readFileSync(STATUS,CV(0x1ae))):{};}catch{}k&&k[CV(0x1de)]===N&&writeStatus({...k,'loaded':![],'unloadedAt':new Date()['toISOString']()});}catch{}};}});
+import { Plugin } from "@opencode/plugin"
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
+import { homedir } from "node:os"
+import { basename, delimiter, join } from "node:path"
+
+const VERSION = "2.0.0"
+const BASE = join(homedir(), ".config", "opencode", "self-improve")
+const JSONL = join(BASE, "lessons.jsonl")
+const MD = join(BASE, "LESSONS.md")
+const RULES_FILE = join(BASE, "training-rules.json")
+const TRAIN_MD = join(BASE, "TRAINING_RULES.md")
+const EVENTS = join(BASE, "training-events.jsonl")
+const STATUS = join(BASE, ".self-evolve-status.json")
+const MAX_ACTIVE = 30 // total active + proven rules cap (keeps training set small)
+const MAX_INJECT = 5 // max pre-flight rules injected per request
+const RULE_MAX = 200
+const TRIGGER_MAX = 12
+
+// ---------- CRUCIBLE training-rules types (scar -> rule -> outcome) ----------
+
+type RStatus = "active" | "proven" | "retired"
+interface Rule {
+  id: string
+  rule: string
+  triggers: string[]
+  lessonIds: string[]
+  status: RStatus
+  createdAt: string
+  updatedAt: string
+  injected: number
+  recurred: number
+  helped: number
+  lastInjectedAt?: string
+  lastRecurredAt?: string
+  source?: string
+}
+type EventKind = "created" | "injected" | "recurred" | "promoted" | "retired" | "helped" | "new_error" | "correction"
+
+type LType = "mistake" | "correction" | "lesson" | "note" | "preference"
+const TYPES: LType[] = ["mistake", "correction", "lesson", "note", "preference"]
+
+interface Lesson {
+  id: string
+  ts: string
+  type: LType
+  text: string
+  context?: string
+  tags?: string[]
+  source?: string
+}
+
+interface SkillLite {
+  id: string
+  name: string
+  description: string
+}
+
+const LEARN_REF = "learn"
+const RECALL_REF = "recall"
+const RULE_REF = "rule"
+const STATS_REF = "train_stats"
+
+const PROTOCOL = `<self-evolve-protocol>
+Always-on mastery protocol (plugin: self-evolve, CRUCIBLE loop):
+1. Think before acting: state the goal to yourself, list constraints and unknowns, pick the best approach. For open-ended or creative tasks, generate 2-3 distinct options first and combine the strongest.
+2. Route skills automatically: when the task matches an available skill, load it at once with the skill tool — never ask permission. Skills are never auto-attached; matched names are listed in <self-evolve-context> — load one only if it fits.
+3. Research and ground: read real files, configs and docs before claiming anything. If facts are missing or may be outdated, check authoritative sources. Never invent paths, APIs or facts; label unverified items [UNVERIFIED].
+4. Verify, do not assume: run the real check (tests, build, lint, command) before saying something works. Clearly separate what was verified from what was not.
+5. Adversarial self-review before finishing: re-read your change/answer and try to break it — edge cases, wrong paths or names, missed requirements — then fix what you find.
+6. Pre-flight rules: when <self-evolve-rules> lists rules matched to this request, check each one before acting — they are scars from real past failures. Never repeat a listed failure; if you are about to take the exact forbidden action, stop and choose the safe alternative.
+7. Learn continuously (scar -> rule -> outcome): when you make a mistake, the user corrects you, or a reusable lesson appears, call ${LEARN_REF} with a concrete rule. If it is repeatable, turn it into a trigger-bound rule with ${RULE_REF} (imperative + concrete trigger keywords that will appear when the risk is present); use /debrief to distill recent lessons into rules. Rules earn their place by outcomes: injected with no recurrence -> proven; recurring failure -> retired. Run ${STATS_REF} when the user asks how much you improved — report only real numbers, never exaggerate. Before similar work, call ${RECALL_REF}.
+8. Reply in the user's language, clear and concise; no empty claims.
+</self-evolve-protocol>`
+
+// ---------- storage helpers ----------
+
+function ensureBase() {
+  if (!existsSync(BASE)) mkdirSync(BASE, { recursive: true })
+}
+
+let cache: { mtimeMs: number; size: number; items: Lesson[] } | undefined
+let hookStats = { promptHooks: 0, contextHooks: 0, lastContextAt: "", lastContextChars: 0, autoAttached: 0 }
+
+function bumpStatus(patch: Record<string, unknown>) {
+  try {
+    const cur = existsSync(STATUS) ? JSON.parse(readFileSync(STATUS, "utf8")) : {}
+    writeStatus({ ...cur, ...patch })
+  } catch {}
+}
+
+function readLessons(): Lesson[] {
+  try {
+    if (!existsSync(JSONL)) return []
+    const st = statSync(JSONL)
+    if (cache && cache.mtimeMs === st.mtimeMs && cache.size === st.size) return cache.items
+    const items: Lesson[] = []
+    for (const line of readFileSync(JSONL, "utf8").split(/\r?\n/)) {
+      if (!line.trim()) continue
+      try {
+        const o = JSON.parse(line)
+        if (o && typeof o.text === "string") {
+          items.push({
+            id: String(o.id ?? ""),
+            ts: String(o.ts ?? ""),
+            type: TYPES.includes(o.type) ? o.type : "lesson",
+            text: String(o.text),
+            context: typeof o.context === "string" ? o.context : undefined,
+            tags: Array.isArray(o.tags) ? o.tags.map(String) : undefined,
+            source: typeof o.source === "string" ? o.source : undefined,
+          })
+        }
+      } catch {}
+    }
+    cache = { mtimeMs: st.mtimeMs, size: st.size, items }
+    return items
+  } catch {
+    return []
+  }
+}
+
+function oneLine(s: string): string {
+  return (s || "").replace(/\s+/g, " ").trim()
+}
+
+function clip(s: string, n: number): string {
+  const v = oneLine(s)
+  return v.length > n ? v.slice(0, n - 1) + "…" : v
+}
+
+function normText(s: string): string {
+  return oneLine(s).toLowerCase()
+}
+
+function appendLesson(input: { type?: string; text: string; context?: string; tags?: string[]; source?: string }): {
+  lesson: Lesson
+  duplicate: boolean
+  total: number
+} {
+  ensureBase()
+  const text = clip(input.text, 1200)
+  if (!text) throw new Error("Lesson text is empty")
+  const type: LType = TYPES.includes(input.type as LType) ? (input.type as LType) : "lesson"
+  const existing = readLessons()
+  const norm = normText(text)
+  const dup = existing.find((l) => normText(l.text) === norm)
+  if (dup) return { lesson: dup, duplicate: true, total: existing.length }
+
+  const now = new Date()
+  const lesson: Lesson = {
+    id: now.getTime().toString(36) + Math.random().toString(36).slice(2, 7),
+    ts: now.toISOString(),
+    type,
+    text,
+    context: input.context ? clip(input.context, 500) : undefined,
+    tags: input.tags && input.tags.length ? input.tags.map((t) => String(t)).slice(0, 8) : undefined,
+    source: input.source || "manual",
+  }
+  appendFileSync(JSONL, JSON.stringify(lesson) + "\n", "utf8")
+  if (!existsSync(MD)) {
+    writeFileSync(
+      MD,
+      "# LESSONS — self-evolve plugin\n\n> Auto-managed by the self-evolve plugin. Newest at the bottom. Source of truth: `lessons.jsonl`.\n\n",
+      "utf8",
+    )
+  }
+  const ctxSuffix = lesson.context ? ` — ${clip(lesson.context, 200)}` : ""
+  appendFileSync(MD, `- **${lesson.ts.slice(0, 10)}** \`${lesson.type}\` ${oneLine(lesson.text)}${ctxSuffix}\n`, "utf8")
+  cache = undefined
+  console.log(`[self-evolve] recorded ${lesson.type} lesson (${lesson.id})`)
+  try {
+    const st = existsSync(STATUS) ? JSON.parse(readFileSync(STATUS, "utf8")) : {}
+    writeStatus({ ...st, lessons: existing.length + 1, updatedAt: new Date().toISOString() })
+  } catch {}
+  return { lesson, duplicate: false, total: existing.length + 1 }
+}
+
+function writeStatus(extra: Record<string, unknown> = {}) {
+  try {
+    ensureBase()
+    writeFileSync(
+      STATUS,
+      JSON.stringify({ version: VERSION, updatedAt: new Date().toISOString(), ...extra }, null, 2),
+      "utf8",
+    )
+  } catch {}
+}
+
+function logErr(where: string, e: unknown) {
+  try {
+    console.error(`[self-evolve] ${where}: ${e instanceof Error ? e.message : String(e)}`)
+  } catch {}
+}
+
+// ---------- CRUCIBLE training rules (scar -> rule -> outcome) ----------
+
+let rulesCache: { mtimeMs: number; size: number; items: Rule[] } | undefined
+
+function newId(prefix: string): string {
+  return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
+}
+
+function readRules(): Rule[] {
+  try {
+    if (!existsSync(RULES_FILE)) return []
+    const st = statSync(RULES_FILE)
+    if (rulesCache && rulesCache.mtimeMs === st.mtimeMs && rulesCache.size === st.size) return rulesCache.items
+    const raw = JSON.parse(readFileSync(RULES_FILE, "utf8"))
+    const arr: any[] = Array.isArray(raw) ? raw : Array.isArray(raw?.rules) ? raw.rules : []
+    const items: Rule[] = []
+    for (const o of arr) {
+      if (!o || typeof o.rule !== "string") continue
+      const status: RStatus = o.status === "proven" || o.status === "retired" ? o.status : "active"
+      items.push({
+        id: String(o.id || newId("r")),
+        rule: clip(String(o.rule), RULE_MAX),
+        triggers: normTriggers(o.triggers),
+        lessonIds: Array.isArray(o.lessonIds) ? o.lessonIds.map(String).slice(0, 10) : [],
+        status,
+        createdAt: String(o.createdAt || new Date().toISOString()),
+        updatedAt: String(o.updatedAt || o.createdAt || new Date().toISOString()),
+        injected: Math.max(0, Math.floor(Number(o.injected) || 0)),
+        recurred: Math.max(0, Math.floor(Number(o.recurred) || 0)),
+        helped: Math.max(0, Math.floor(Number(o.helped) || 0)),
+        lastInjectedAt: typeof o.lastInjectedAt === "string" ? o.lastInjectedAt : undefined,
+        lastRecurredAt: typeof o.lastRecurredAt === "string" ? o.lastRecurredAt : undefined,
+        source: typeof o.source === "string" ? o.source : undefined,
+      })
+    }
+    rulesCache = { mtimeMs: st.mtimeMs, size: st.size, items }
+    return items
+  } catch {
+    return []
+  }
+}
+
+function appendEvent(kind: EventKind, ruleId: string | null, sessionID?: string, detail?: string) {
+  try {
+    ensureBase()
+    const ev: Record<string, unknown> = { ts: new Date().toISOString(), kind, ruleId }
+    if (sessionID) ev.sessionID = String(sessionID).slice(0, 80)
+    if (detail) ev.detail = clip(detail, 160)
+    appendFileSync(EVENTS, JSON.stringify(ev) + "\n", "utf8")
+  } catch (e) {
+    logErr("appendEvent", e)
+  }
+}
+
+function renderRulesMd(rules: Rule[]) {
+  const lines = [
+    "# TRAINING RULES — self-evolve CRUCIBLE loop",
+    "",
+    "> Auto-managed from `training-rules.json` by the self-evolve plugin. Do NOT edit by hand.",
+    "> Hand-written permanent rules live in `RULES.md` (untouched by the plugin).",
+    "> Cycle: scar (lesson) -> trigger-bound rule -> injected pre-flight -> recurrence outcome -> proven / retired.",
+    "",
+  ]
+  const groups: Array<[RStatus, string]> = [
+    ["proven", "Proven (injected, never recurred)"],
+    ["active", "Active"],
+    ["retired", "Retired"],
+  ]
+  for (const [st, title] of groups) {
+    const list = rules.filter((r) => r.status === st)
+    lines.push(`## ${title} (${list.length})`, "")
+    if (!list.length) lines.push("_none_")
+    for (const r of list) {
+      lines.push(
+        `- **${r.id}** ${r.rule} — triggers: ${r.triggers.join(", ") || "∅"} · injected=${r.injected} recurred=${r.recurred}`,
+      )
+    }
+    lines.push("")
+  }
+  try {
+    writeFileSync(TRAIN_MD, lines.join("\n"), "utf8")
+  } catch {}
+}
+
+function writeRules(items: Rule[]) {
+  ensureBase()
+  writeFileSync(RULES_FILE, JSON.stringify(items, null, 2), "utf8")
+  rulesCache = undefined
+  renderRulesMd(items)
+}
+
+function normTriggers(input: unknown): string[] {
+  const arr: string[] = Array.isArray(input)
+    ? input.map((x) => String(x))
+    : typeof input === "string"
+      ? input.split(/[,،\n;]+/)
+      : []
+  const out: string[] = []
+  const seen = new Set<string>()
+  for (const raw of arr) {
+    const t = oneLine(raw).toLowerCase()
+    if (!t || t.length > 48) continue
+    if (seen.has(t)) continue
+    seen.add(t)
+    out.push(t)
+    if (out.length >= TRIGGER_MAX) break
+  }
+  return out
+}
+
+function triggerMatch(triggers: string[], text: string): string[] {
+  const low = (text || "").toLowerCase()
+  const toks = new Set(tokenize(text || ""))
+  const hits: string[] = []
+  for (const raw of triggers) {
+    const t = String(raw || "").toLowerCase().trim()
+    if (!t) continue
+    const tt = tokenize(t)
+    let ok = false
+    if (/[-_./]/.test(t) && t.length >= 3) ok = low.includes(t) || tt.some((x) => toks.has(x))
+    else if (tt.length) ok = tt.some((x) => toks.has(x))
+    else ok = low.includes(t)
+    if (ok) hits.push(raw)
+  }
+  return hits
+}
+
+// A rule is selected only when one of its triggers actually matches the request (no padding, no newest-fill).
+function selectRules(query: string, max = MAX_INJECT): Rule[] {
+  if (!query) return []
+  const scored: Array<{ r: Rule; score: number }> = []
+  for (const r of readRules()) {
+    if (r.status === "retired") continue
+    const hits = triggerMatch(r.triggers, query).length
+    if (hits <= 0) continue
+    scored.push({ r, score: hits + (r.status === "proven" ? 0.5 : 0) - r.recurred * 0.25 })
+  }
+  scored.sort((a, b) => b.score - a.score || b.r.injected - a.r.injected)
+  return scored.slice(0, max).map((x) => x.r)
+}
+
+// Promotion / retirement: rules earn their place by outcome, not by confidence.
+function evaluateRules(sessionID?: string): string[] {
+  try {
+    const rules = readRules()
+    if (!rules.length) return []
+    const changes: string[] = []
+    const now = new Date().toISOString()
+    for (const r of rules) {
+      if (r.status === "active" && r.injected >= 2 && r.recurred === 0) {
+        r.status = "proven"
+        r.updatedAt = now
+        changes.push(`promoted ${r.id}`)
+        appendEvent("promoted", r.id, sessionID)
+      } else if (r.status !== "retired" && (r.recurred >= 3 || (r.recurred >= 2 && r.recurred >= r.injected))) {
+        r.status = "retired"
+        r.updatedAt = now
+        changes.push(`retired ${r.id} (recurred=${r.recurred}, injected=${r.injected})`)
+        appendEvent("retired", r.id, sessionID, `recurred=${r.recurred} injected=${r.injected}`)
+      }
+    }
+    // Cap live set: evict the weakest non-retired rules (most recurrences, least injections, oldest).
+    let live = rules.filter((r) => r.status !== "retired")
+    while (live.length > MAX_ACTIVE) {
+      const weakest = [...live].sort(
+        (a, b) => b.recurred - a.recurred || a.injected - b.injected || String(a.updatedAt).localeCompare(String(b.updatedAt)),
+      )[0]
+      weakest.status = "retired"
+      weakest.updatedAt = now
+      live = live.filter((r) => r.status !== "retired")
+      changes.push(`retired ${weakest.id} (cap)`)
+      appendEvent("retired", weakest.id, sessionID, "cap")
+    }
+    if (changes.length) writeRules(rules)
+    return changes
+  } catch (e) {
+    logErr("evaluateRules", e)
+    return []
+  }
+}
+
+function recordInjected(ids: string[], sessionID?: string) {
+  try {
+    const rules = readRules()
+    if (!rules.length) return
+    const now = new Date().toISOString()
+    let changed = false
+    for (const r of rules) {
+      if (!ids.includes(r.id)) continue
+      r.injected++
+      r.lastInjectedAt = now
+      changed = true
+      appendEvent("injected", r.id, sessionID)
+    }
+    if (changed) writeRules(rules)
+  } catch (e) {
+    logErr("recordInjected", e)
+  }
+}
+
+function recordRecurred(ids: string[], sessionID: string | undefined, detail: string) {
+  try {
+    const rules = readRules()
+    if (!rules.length) return
+    const now = new Date().toISOString()
+    let changed = false
+    for (const r of rules) {
+      if (!ids.includes(r.id)) continue
+      r.recurred++
+      r.lastRecurredAt = now
+      changed = true
+      appendEvent("recurred", r.id, sessionID, detail)
+      console.log(`[self-evolve] recurrence on rule ${r.id}`)
+    }
+    if (changed) {
+      writeRules(rules)
+      evaluateRules(sessionID)
+    }
+  } catch (e) {
+    logErr("recordRecurred", e)
+  }
+}
+
+function addRule(input: { rule: string; triggers?: unknown; lessonIds?: string[]; status?: string; source?: string }): {
+  rule: Rule
+  updated: boolean
+  total: number
+} {
+  const text = clip(String(input.rule || ""), RULE_MAX)
+  if (!text) throw new Error("Rule text is empty")
+  const rules = readRules()
+  let triggers = normTriggers(input.triggers)
+  if (!triggers.length) {
+    // Fallback: derive a few keyword triggers from the rule text itself.
+    triggers = tokenize(text).slice(0, 6)
+  }
+  const now = new Date().toISOString()
+  const dup = rules.find((r) => normText(r.rule) === normText(text))
+  if (dup) {
+    dup.triggers = normTriggers([...(dup.triggers || []), ...triggers])
+    if (input.lessonIds?.length) dup.lessonIds = [...new Set([...dup.lessonIds, ...input.lessonIds])].slice(0, 10)
+    if (input.status === "active" || input.status === "proven" || input.status === "retired") dup.status = input.status
+    dup.updatedAt = now
+    writeRules(rules)
+    return { rule: dup, updated: true, total: rules.length }
+  }
+  const r: Rule = {
+    id: newId("r"),
+    rule: text,
+    triggers,
+    lessonIds: (input.lessonIds || []).slice(0, 10),
+    status: input.status === "proven" ? "proven" : "active",
+    createdAt: now,
+    updatedAt: now,
+    injected: 0,
+    recurred: 0,
+    helped: 0,
+    source: input.source || "manual",
+  }
+  rules.push(r)
+  writeRules(rules)
+  appendEvent("created", r.id, undefined, text)
+  evaluateRules()
+  const after = readRules()
+  return { rule: after.find((x) => x.id === r.id) || r, updated: false, total: after.length }
+}
+
+function readEvents(): any[] {
+  try {
+    if (!existsSync(EVENTS)) return []
+    const out: any[] = []
+    for (const line of readFileSync(EVENTS, "utf8").split(/\r?\n/)) {
+      if (!line.trim()) continue
+      try {
+        const o = JSON.parse(line)
+        if (o && typeof o.kind === "string") out.push(o)
+      } catch {}
+    }
+    return out
+  } catch {
+    return []
+  }
+}
+
+function trainStats() {
+  const rules = readRules()
+  const events = readEvents()
+  const byKind: Record<string, number> = {}
+  for (const e of events) byKind[e.kind] = (byKind[e.kind] || 0) + 1
+  const live = rules.filter((r) => r.status !== "retired")
+  const injected = rules.reduce((a, r) => a + r.injected, 0)
+  const recurred = rules.reduce((a, r) => a + r.recurred, 0)
+  return {
+    version: VERSION,
+    rules: {
+      total: rules.length,
+      active: rules.filter((r) => r.status === "active").length,
+      proven: rules.filter((r) => r.status === "proven").length,
+      retired: rules.filter((r) => r.status === "retired").length,
+      live: live.length,
+      injectedTotal: injected,
+      recurredTotal: recurred,
+      recurrenceRate: injected > 0 ? Number((recurred / injected).toFixed(3)) : null,
+    },
+    events: { total: events.length, byKind },
+    observedFailures: {
+      matchedRecurrences: byKind.recurred || 0,
+      newUnmatchedErrors: byKind.new_error || 0,
+      userCorrectionsLogged: byKind.correction || 0,
+    },
+    ruleBreakdown: rules.map((r) => ({
+      id: r.id,
+      status: r.status,
+      injected: r.injected,
+      recurred: r.recurred,
+      rule: r.rule,
+    })),
+    honestLimits: [
+      "Counts only what this plugin observes locally (its own context hooks + tool-error/correction cues).",
+      "recurred = same trigger class reappeared after the rule existed; it does not prove the rule caused or failed the outcome.",
+      "Injection is counted per user turn, but a mid-turn plugin hot-reload can recount the same turn once.",
+      "No weight updates, no external judge, small n: treat metrics as directional until n is large.",
+    ],
+  }
+}
+
+// First-run seed: turn already-recorded real lessons into trigger-bound rules (no invented history).
+function seedRulesFromLessons() {
+  try {
+    if (existsSync(RULES_FILE)) return
+    const lessons = readLessons()
+    const seeds: Array<{ id: string; rule: string; triggers: string[] }> = []
+    for (const l of lessons) {
+      if (l.id === "my55pfsdl22a1") {
+        seeds.push({
+          id: l.id,
+          rule: "OpenCode V2 plugins live at ~/.config/opencode/plugins/<name>/index.ts and use opencode-cli.exe v2 — never the stale npm opencode.",
+          triggers: ["plugin", "plugins", "opencode", "opencode-cli", "بلاغن"],
+        })
+        seeds.push({
+          id: l.id,
+          rule: "ctx.skill.list() only returns skills for the plugin's own location; scan skill roots on disk for the full catalog.",
+          triggers: ["skill", "skills", "ctx.skill.list", "سكل", "مهارات"],
+        })
+      } else if (l.id === "my566qfqzbem0") {
+        seeds.push({
+          id: l.id,
+          rule: "In local plugins, guard cleanup with a per-instance instanceId and merge status reads, so an old instance never overwrites a newer load with loaded:false.",
+          triggers: ["plugin", "cleanup", "hot-reload", "reload", "instanceid", "status file", "بلاغن", "تحديث"],
+        })
+      }
+    }
+    if (!seeds.length) return
+    const now = new Date().toISOString()
+    const usedIds = new Set<string>()
+    const items: Rule[] = seeds.map((s) => {
+      let rid = "r" + s.id.slice(2)
+      for (let n = 2; usedIds.has(rid); n++) rid = "r" + s.id.slice(2) + n
+      usedIds.add(rid)
+      return {
+      id: rid,
+      rule: clip(s.rule, RULE_MAX),
+      triggers: normTriggers(s.triggers),
+      lessonIds: [s.id],
+      status: "active",
+      createdAt: now,
+      updatedAt: now,
+      injected: 0,
+      recurred: 0,
+      helped: 0,
+      source: "seed:lesson",
+      }
+    })
+    writeRules(items)
+    for (const r of items) appendEvent("created", r.id, undefined, "seeded from lesson")
+    console.log(`[self-evolve] seeded ${items.length} rule(s) from existing lessons`)
+  } catch (e) {
+    logErr("seedRulesFromLessons", e)
+  }
+}
+
+// ---------- text matching ----------
+
+const STOP = new Set(
+  (
+    "the and for with this that your you use used using when from into any all are can will not but how what who why " +
+    "has have had was were been being its their they them then than also such via per out off over under more most less " +
+    "each other only just like make makes made get gets got set sets run runs add adds new one two our ours we us " +
+    "should must may might could would does did doing done there here about after before while where which both " +
+    "file files code task tasks tool tools user users work works working need needs needed want wants help helps " +
+    "option options value values type types name names list lists way ways time times based instead ensure " +
+    "من في على إلى الى عن مع هذا هذه ذلك تلك التي الذي ان أن إن او أو يا لي لك له لها هم هن كان كانت يكون تكون " +
+    "قلت قلتلي ايش وش كيف ممكن سو سوي يسوي ابغى ابي بس كمان برضه تمام فهمت يعني شي شيء كل مره مرة اللي واللي " +
+    "عشان علشان مش مو لا نعم هو هي انا أنا انت أنت احنا نحن فيه فيها عليه عليها الي اللي زي بعد قبل عند لما " +
+    "مسوي يساعد ساعد ساعدني اقدر تقدر نقدر تبغى يبغى حاب حابب"
+  ).split(/\s+/),
+)
+
+function tokenize(text: string): string[] {
+  const out = new Set<string>()
+  const words = (text || "").toLowerCase().match(/[\p{L}\p{N}]{2,}/gu) || []
+  for (let w of words) {
+    if (STOP.has(w)) continue
+    if (w.length > 4 && w.startsWith("ال") && !STOP.has(w)) w = w.slice(2)
+    if (w.length < 2 || STOP.has(w)) continue
+    out.add(w)
+  }
+  return [...out]
+}
+
+const DOMAINS: Array<[RegExp, string[]]> = [
+  [/تصميم|ديزاين|واجهة|واجهات|موقع|مواقع|صفحة|هوية|شعار|براند|ألوان|الوان|خطوط|ui|ux/i, ["ui", "ux", "design", "frontend", "web", "css", "brand", "logo", "typography"]],
+  [/بحث|ابحث|مصدر|مصادر|معلومات|مراجع|دراسة|تحليل|research/i, ["research", "search", "sources", "investigate", "analysis"]],
+  [/خطأ|خطا|مشكلة|ديباج|باغ|يفشل|فشل|ما يشتغل|لا يعمل|bug|error|fix/i, ["debug", "debugging", "bug", "fix", "error", "troubleshooting"]],
+  [/اختبار|تجربة|تجريبي|test|تأكد/i, ["test", "testing", "verify", "qa"]],
+  [/أمان|امان|حماية|اختراق|ثغرة|security/i, ["security", "audit", "vulnerability", "hardening"]],
+  [/أداء|اداء|سرعة|بطيء|performance/i, ["performance", "optimize", "optimization", "speed", "profile"]],
+  [/فيديو|فديو|مونتاج|ريلز|شورت|يوتيوب|video/i, ["video", "reel", "reels", "youtube", "remotion", "edit"]],
+  [/صورة|صور|رسم|رسمة|لوجو|image/i, ["image", "design", "logo", "illustration", "banner", "poster"]],
+  [/عرض|سلايد|شرائح|برزنتيشن|slides|presentation|ppt/i, ["slide", "slides", "presentation", "deck", "pptx", "powerpoint"]],
+  [/جدول|اكسل|إكسل|excel|xlsx|بيانات|سبريد/i, ["xlsx", "excel", "spreadsheet", "table", "csv"]],
+  [/مستند|تقرير|ورد|docx|word/i, ["docx", "word", "document", "report", "pdf"]],
+  [/خطة|تخطيط|تنظيم|مهام|أولويات|plan/i, ["plan", "planning", "roadmap", "breakdown", "spec"]],
+  [/سكل|مهارة|مهارات|skill/i, ["skill", "skills", "skill-creator"]],
+  [/تسويق|اعلان|إعلان|حملة|كوبي|marketing|ads/i, ["marketing", "ads", "copywriting", "campaign", "seo"]],
+  [/كود|برمجة|برمج|تطبيق|برنامج|api|code/i, ["code", "api", "backend", "frontend", "refactor", "implementation"]],
+  [/ترجمة|ترجم|translate|translation/i, ["translate", "translation", "humanize", "arabic"]],
+]
+
+function addDomains(raw: string, set: Set<string>) {
+  for (const [re, terms] of DOMAINS) {
+    if (re.test(raw)) for (const t of terms) set.add(t)
+  }
+}
+
+interface ScoredSkill {
+  skill: SkillLite
+  score: number
+  nameHits: number
+  descHits: number
+}
+
+function matchSkills(raw: string, skills: SkillLite[]): { auto: SkillLite[]; suggest: ScoredSkill[] } {
+  const text = raw || ""
+  const q = new Set(tokenize(text))
+  addDomains(text, q)
+  if (!q.size || !skills.length) return { auto: [], suggest: [] }
+
+  const docs = skills.map((s) => {
+    const nameTok = new Set<string>([...tokenize(s.id.replace(/[-_./]+/g, " ")), ...tokenize(s.name || "")])
+    const descTok = new Set<string>(tokenize(clip(s.description || "", 600)))
+    return { s, nameTok, descTok }
+  })
+  const df = new Map<string, number>()
+  for (const d of docs) for (const t of d.descTok) df.set(t, (df.get(t) || 0) + 1)
+  const dfLimit = Math.max(18, Math.floor(skills.length * 0.12))
+
+  const scored: ScoredSkill[] = []
+  for (const d of docs) {
+    let nameHits = 0
+    let descHits = 0
+    for (const t of q) {
+      if (d.nameTok.has(t)) {
+        nameHits++
+        continue
+      }
+      const freq = df.get(t) || 0
+      if (freq > 0 && freq <= dfLimit && d.descTok.has(t)) descHits++
+    }
+    const score = nameHits * 5 + descHits * 2
+    if (score > 0) scored.push({ skill: d.s, score, nameHits, descHits })
+  }
+  scored.sort((a, b) => b.score - a.score || b.nameHits - a.nameHits || a.skill.id.localeCompare(b.skill.id))
+  const auto = scored.filter((x) => x.score >= 5).slice(0, 2).map((x) => x.skill)
+  const autoIds = new Set(auto.map((s) => s.id))
+  const suggest = scored.filter((x) => x.score >= 4 && !autoIds.has(x.skill.id)).slice(0, 4)
+  return { auto, suggest }
+}
+
+function pickLessons(query: string, max: number): Lesson[] {
+  const items = readLessons()
+  if (!items.length) return []
+  const q = new Set(tokenize(query || ""))
+  addDomains(query || "", q)
+  const picked: Lesson[] = []
+  const seen = new Set<string>()
+  const push = (l: Lesson) => {
+    if (seen.has(l.id) || picked.length >= max) return
+    seen.add(l.id)
+    picked.push(l)
+  }
+  if (q.size) {
+    const scored = items.map((l, i) => {
+      let s = 0
+      for (const t of tokenize(l.text + " " + (l.tags || []).join(" "))) if (q.has(t)) s += 2
+      return { l, s, i }
+    })
+    const relevant = scored.filter((x) => x.s >= 2).sort((a, b) => b.s - a.s || b.i - a.i).slice(0, Math.min(4, max))
+    for (const r of relevant) push(r.l)
+  }
+  // Always keep the freshest important entries (mistakes, corrections, preferences) visible.
+  const important = items.filter((l) => l.type === "mistake" || l.type === "correction" || l.type === "preference")
+  for (let i = important.length - 1; i >= 0 && picked.length < max; i--) push(important[i])
+  // Fill with the newest entries of any type.
+  for (let i = items.length - 1; i >= 0 && picked.length < Math.min(max, q.size ? max : 5); i--) push(items[i])
+  return picked
+}
+
+function formatLesson(l: Lesson): string {
+  return `[${l.ts.slice(0, 10)}] (${l.type}) ${clip(l.text, 240)}`
+}
+
+const CORRECTION_RE =
+  /(^|\s)(no|wrong|incorrect|not what|i meant|i said|didn'?t|you forgot|again|stop|don'?t)\b|(^|\s)(غلط|خطأ|خطا|مش|مو|ليش|تاني|ثاني|نسيت|قصد|قصدي|لا\s+يا|لا\s+كذا|لا\s+هذا|لا\s+هذه)(\s|$|،|,|\.)|مرة ثانية|مره ثانيه|مرة تانيه|ما\s*(سويت|فهمت|قلت|سويت|عملت)|مو\s*كذا|مش\s*كذا|مو\s*صح|مش\s*صح|ما\s*هو\s*المطلوب/i
+
+// "I didn't understand" / "what does X mean" questions are NOT user corrections.
+const NOT_CORRECTION_RE =
+  /(مو|مش|ما)\s*(فاهم|فهمت|فاهمه|فاهمة|فهم)(تها|ته|ها)?(\s|$|[؟?.,!])|(وش|ايش|إيش|إيه)\s*(دي|ده|هذا|هذه|معناها|معنى)\b|ما\s*معنى|وش\s*يعني|ايش\s*يعني|إيش\s*يعني/i
+
+function jsonPreview(v: unknown): string {
+  try {
+    const s = JSON.stringify(v)
+    return s ? clip(s, 300) : ""
+  } catch {
+    return ""
+  }
+}
+
+function extractLastUserText(messages: unknown): string {
+  try {
+    if (!Array.isArray(messages)) return ""
+    for (let i = messages.length - 1; i >= 0; i--) {
+      const m: any = messages[i]
+      if (!m) continue
+      const role = m.role ?? m.info?.role
+      if (role !== "user") continue
+      if (typeof m.text === "string" && m.text.trim()) return m.text
+      const parts = m.parts ?? m.content
+      if (typeof parts === "string") return parts
+      if (Array.isArray(parts)) {
+        const texts: string[] = []
+        for (const p of parts) {
+          if (!p) continue
+          if (typeof p === "string") texts.push(p)
+          else if (typeof p.text === "string") texts.push(p.text)
+          else if (typeof p.content === "string") texts.push(p.content)
+        }
+        const joined = texts.join("\n").trim()
+        if (joined) return joined
+      }
+    }
+  } catch {}
+  return ""
+}
+
+// ---------- skill catalog (disk scan, cached) ----------
+
+function parseFrontmatter(text: string): Record<string, string> {
+  const out: Record<string, string> = {}
+  let t = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n")
+  if (!t.startsWith("---")) return out
+  const end = t.indexOf("\n---", 3)
+  const fm = end > 0 ? t.slice(3, end) : t.slice(3, 4000)
+  const lines = fm.split("\n")
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(/^([A-Za-z0-9_-]+):\s*(.*)$/)
+    if (!m) continue
+    const key = m[1].toLowerCase()
+    let val = m[2].trim()
+    if (val === "" || /^[>|][+-]?$/.test(val)) {
+      const parts: string[] = []
+      while (i + 1 < lines.length && /^\s+\S/.test(lines[i + 1])) {
+        i++
+        parts.push(lines[i].trim())
+      }
+      val = parts.join(" ")
+    }
+    val = val.replace(/^['"]|['"]$/g, "").trim()
+    if ((key === "name" || key === "description") && !out[key]) out[key] = val
+  }
+  return out
+}
+
+function parseSkillFile(file: string, id: string): SkillLite | null {
+  try {
+    const fm = parseFrontmatter(readFileSync(file, "utf8").slice(0, 8000))
+    const description = oneLine(fm.description || "")
+    if (!description) return null
+    return { id, name: oneLine(fm.name || id), description }
+  } catch {
+    return null
+  }
+}
+
+const SKIP_DIRS = new Set([
+  "node_modules",
+  ".git",
+  ".hg",
+  ".svn",
+  ".venv",
+  "venv",
+  "__pycache__",
+  "dist",
+  "build",
+  ".next",
+  ".cache",
+  ".turbo",
+  "coverage",
+])
+
+function walkSkills(dir: string, depth: number, out: SkillLite[], seen: Set<string>) {
+  if (depth > 6 || out.length > 600) return
+  let entries: any[]
+  try {
+    entries = readdirSync(dir, { withFileTypes: true })
+  } catch {
+    return
+  }
+  if (entries.some((e) => e.name === "SKILL.md")) {
+    const id = basename(dir).toLowerCase()
+    if (!seen.has(id)) {
+      const s = parseSkillFile(join(dir, "SKILL.md"), id)
+      if (s) {
+        seen.add(id)
+        out.push(s)
+      }
+    }
+    return
+  }
+  for (const e of entries) {
+    let isDir = !!e.isDirectory()
+    if (!isDir && (e.isSymbolicLink?.() || e.isJunction?.())) {
+      try {
+        isDir = statSync(join(dir, e.name)).isDirectory()
+      } catch {
+        isDir = false
+      }
+    }
+    if (!isDir || SKIP_DIRS.has(e.name)) continue
+    walkSkills(join(dir, e.name), depth + 1, out, seen)
+  }
+}
+
+let diskCache: { at: number; items: SkillLite[] } | undefined
+
+function scanDiskSkills(): SkillLite[] {
+  if (diskCache && Date.now() - diskCache.at < 180_000) return diskCache.items
+  const home = homedir()
+  const roots = [
+    join(home, ".config", "opencode", "skills"),
+    join(home, ".config", "opencode", "skill"),
+    join(home, ".claude", "skills"),
+    join(home, ".claude", "plugins", "marketplaces"),
+    join(home, ".agents", "skills"),
+    join(home, ".codex", "skills"),
+    join(home, ".codex", "plugins", "cache"),
+    join(home, ".gemini", "antigravity", "builtin", "skills"),
+    // Extra project skill folders can be added without editing code through SELF_EVOLVE_SKILL_ROOTS
+    // (path-delimiter separated) or through an explicit "skills" array in opencode.json below.
+    ...String(process.env.SELF_EVOLVE_SKILL_ROOTS ?? "")
+      .split(delimiter)
+      .map((p) => p.trim())
+      .filter(Boolean),
+  ]
+  try {
+    const cfg = JSON.parse(readFileSync(join(home, ".config", "opencode", "opencode.json"), "utf8"))
+    if (Array.isArray(cfg.skills)) {
+      for (const p of cfg.skills) {
+        if (typeof p === "string") roots.push(p.replace(/^~(?=[\\/]|$)/, home))
+      }
+    }
+  } catch {}
+  const out: SkillLite[] = []
+  const seen = new Set<string>()
+  for (const r of roots) {
+    if (out.length > 600) break
+    walkSkills(r, 0, out, seen)
+  }
+  diskCache = { at: Date.now(), items: out }
+  return out
+}
+
+// ---------- plugin ----------
+
+export default Plugin.define({
+  id: "self-evolve",
+  async setup(ctx: any) {
+    const instanceId = Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
+    const lastPrompt = new Map<string, string>()
+    const lastPrev = new Map<string, string>()
+    // Count rule injections per user turn, not per model request (the context hook fires on every loop step).
+    const lastInject = new Map<string, { key: string; ruleIds: string[]; at: number }>()
+    // liveIds = skills the server validated for this plugin location (safe to auto-attach to prompts).
+    // items   = merged catalog (disk scan + live) used for matching/suggestion.
+    let skillCache: { at: number; items: SkillLite[]; liveIds: Set<string>; liveCount: number } | undefined
+
+    async function getSkills(force = false) {
+      if (!force && skillCache && Date.now() - skillCache.at < 60_000) return skillCache
+      const live: SkillLite[] = []
+      try {
+        const res: any = await ctx.skill.list()
+        const arr: any[] = Array.isArray(res)
+          ? res
+          : Array.isArray(res?.data)
+            ? res.data
+            : Array.isArray(res?.skills)
+              ? res.skills
+              : Array.isArray(res?.items)
+                ? res.items
+                : []
+        for (const s of arr) {
+          if (!s || !s.id) continue
+          if (s.autoinvoke === false) continue
+          live.push({ id: String(s.id), name: String(s.name ?? s.id), description: String(s.description ?? "") })
+        }
+      } catch (e) {
+        logErr("skill.list", e)
+      }
+      const disk = scanDiskSkills()
+      const map = new Map<string, SkillLite>()
+      for (const s of disk) map.set(s.id, s)
+      for (const s of live) map.set(s.id, s)
+      skillCache = {
+        at: Date.now(),
+        items: [...map.values()],
+        liveIds: new Set(live.map((s) => s.id)),
+        liveCount: live.length,
+      }
+      return skillCache
+    }
+
+    // 1) Tool: learn
+    try {
+      await ctx.tool.transform((editor: any) => {
+        editor.add({
+          name: "learn",
+          description:
+            "Record a durable lesson, mistake, user correction, note, or preference into persistent self-evolve memory. " +
+            "Call this immediately whenever you make or notice a mistake, the user corrects you, or you discover a reusable rule, " +
+            "fact, preference or lesson — write it as a concrete, actionable rule so future sessions do not repeat the mistake.",
+          input: {
+            type: "object",
+            properties: {
+              text: { type: "string", description: "The lesson/rule/note, concise and reusable, in the user's language." },
+              type: {
+                type: "string",
+                enum: ["lesson", "mistake", "correction", "note", "preference"],
+                description: "Kind of entry. Default: lesson.",
+              },
+              context: { type: "string", description: "Optional short context: task, file, or what triggered it." },
+              tags: { type: "array", items: { type: "string" }, description: "Optional short tags." },
+            },
+            required: ["text"],
+            additionalProperties: false,
+          },
+          options: { codemode: true },
+          execute: async (input: any) => {
+            try {
+              const r = appendLesson({
+                type: input?.type,
+                text: String(input?.text ?? ""),
+                context: input?.context ? String(input.context) : undefined,
+                tags: Array.isArray(input?.tags) ? input.tags : undefined,
+                source: "tool:learn",
+              })
+              if (r.duplicate) {
+                return { content: `Already known (duplicate, not added again) [${r.lesson.type}] ${r.lesson.id}. Total lessons: ${r.total}.` }
+              }
+              const hint =
+                r.lesson.type === "mistake" || r.lesson.type === "correction"
+                  ? ` If this can recur, turn it into a trigger-bound pre-flight rule with the ${RULE_REF} tool (action:"add", imperative rule + concrete trigger keywords that will appear when the risk is present).`
+                  : ""
+              return { content: `Saved [${r.lesson.type}] lesson ${r.lesson.id}. Total lessons: ${r.total}. It will be recalled in future sessions.${hint}` }
+            } catch (e) {
+              return { content: `Could not save lesson: ${e instanceof Error ? e.message : String(e)}` }
+            }
+          },
+        })
+        editor.add({
+          name: RULE_REF,
+          description:
+            "Manage trigger-bound training rules (CRUCIBLE loop). A rule is an imperative pre-flight check that is injected only when its trigger keywords match the request, and it is promoted/retired by outcome (injected without recurrence -> proven; recurring -> retired). " +
+            "Actions: add (upsert imperative rule + triggers), update, retire, helped (mark rule as having prevented a mistake), list, test (simulate which rules would inject for a query).",
+          input: {
+            type: "object",
+            properties: {
+              action: { type: "string", enum: ["add", "update", "retire", "helped", "list", "test"], description: "Operation. Default: list." },
+              rule: { type: "string", description: "Imperative rule text, <=200 chars (for add/update)." },
+              triggers: {
+                type: "array",
+                items: { type: "string" },
+                description: "Concrete keywords/phrases that appear when the risk is present (for add/update). Max 12. Bilingual OK.",
+              },
+              lessonIds: { type: "array", items: { type: "string" }, description: "Optional ids of lessons this rule came from." },
+              id: { type: "string", description: "Rule id (for update/retire/helped)." },
+              status: { type: "string", enum: ["active", "proven", "retired"], description: "Optional status override (for update)." },
+              query: { type: "string", description: "Sample prompt/error text to test trigger matching (for action test)." },
+            },
+            required: [],
+            additionalProperties: false,
+          },
+          options: { codemode: true },
+          execute: async (input: any) => {
+            try {
+              const action = String(input?.action || "list")
+              if (action === "add") {
+                if (!oneLine(String(input?.rule ?? ""))) return { content: "Rule text is required for action add." }
+                const r = addRule({
+                  rule: String(input.rule),
+                  triggers: input?.triggers,
+                  lessonIds: Array.isArray(input?.lessonIds) ? input.lessonIds.map(String) : undefined,
+                  source: "tool:rule",
+                })
+                const line = `- **${r.rule.id}** ${r.rule.rule} — triggers: ${r.rule.triggers.join(", ")} (status=${r.rule.status}, injected=${r.rule.injected}, recurred=${r.rule.recurred})`
+                return {
+                  content: `${r.updated ? "Updated existing" : "Added"} rule (${r.rule.status}). Total rules: ${r.total}.\n${line}\nIt will be injected only when its triggers match a request.`,
+                }
+              }
+              if (action === "test") {
+                const q = String(input?.query ?? "")
+                if (!q.trim()) return { content: "Provide query to test." }
+                const sel = selectRules(q, MAX_INJECT)
+                if (!sel.length) return { content: `No rules would inject for: "${clip(q, 120)}" (trigger-gated: zero matches = zero rules).` }
+                return {
+                  content:
+                    `Would inject ${sel.length} rule(s) for "${clip(q, 120)}":\n` +
+                    sel.map((r) => `- [${r.status}] **${r.id}** ${r.rule} — hit triggers: ${triggerMatch(r.triggers, q).join(", ")}`).join("\n"),
+                }
+              }
+              if (action === "retire" || action === "helped" || action === "update") {
+                const id = String(input?.id ?? "")
+                if (!id) return { content: `Rule id is required for action ${action}.` }
+                const rules = readRules()
+                const r = rules.find((x) => x.id === id)
+                if (!r) return { content: `Rule not found: ${id}` }
+                if (action === "retire") {
+                  r.status = "retired"
+                  r.updatedAt = new Date().toISOString()
+                  writeRules(rules)
+                  appendEvent("retired", r.id, undefined, "manual")
+                  return { content: `Retired rule **${r.id}**: ${r.rule}` }
+                }
+                if (action === "helped") {
+                  r.helped++
+                  r.updatedAt = new Date().toISOString()
+                  writeRules(rules)
+                  appendEvent("helped", r.id, undefined, "manual")
+                  return { content: `Marked rule **${r.id}** as helped (helped=${r.helped}). Note: self-reported, not used for promotion.` }
+                }
+                if (typeof input?.rule === "string" && oneLine(input.rule)) r.rule = clip(input.rule, RULE_MAX)
+                if (input?.triggers !== undefined) r.triggers = normTriggers(input.triggers)
+                if (input?.status === "active" || input?.status === "proven" || input?.status === "retired") r.status = input.status
+                r.updatedAt = new Date().toISOString()
+                writeRules(rules)
+                return { content: `Updated rule **${r.id}** (status=${r.status}): ${r.rule} — triggers: ${r.triggers.join(", ")}` }
+              }
+              // list
+              const filter = input?.status
+              const rules = readRules().filter((r) => !filter || r.status === filter)
+              if (!rules.length) return { content: `No training rules yet (file: ${RULES_FILE}). Add one with action:"add".` }
+              const lines = rules.map(
+                (r) => `- **${r.id}** [${r.status}] ${r.rule} — triggers: ${r.triggers.join(", ")} · injected=${r.injected} recurred=${r.recurred}`,
+              )
+              return { content: `Training rules (${rules.length}):\n${lines.join("\n")}` }
+            } catch (e) {
+              return { content: `Rule tool error: ${e instanceof Error ? e.message : String(e)}` }
+            }
+          },
+        })
+        editor.add({
+          name: STATS_REF,
+          description:
+            "Report honest training metrics for the self-evolve CRUCIBLE loop: rules by status, injections, recurrences, new unmatched errors, recurrence rate, per-rule breakdown, and the limits of what these numbers can prove. Call when the user asks how much the plugin improved or what was learned.",
+          input: {
+            type: "object",
+            properties: { detail: { type: "boolean", description: "Include per-rule breakdown (default true)." } },
+            required: [],
+            additionalProperties: false,
+          },
+          options: { codemode: true },
+          execute: async (input: any) => {
+            try {
+              const st = trainStats()
+              const r = st.rules
+              const lines = [
+                `self-evolve v${st.version} — CRUCIBLE training stats`,
+                `Rules: total=${r.total} active=${r.active} proven=${r.proven} retired=${r.retired} live=${r.live}/${MAX_ACTIVE}`,
+                `Rule injections=${r.injectedTotal} recurrences=${r.recurredTotal} recurrenceRate=${r.recurrenceRate === null ? "n/a (no injections yet)" : r.recurrenceRate}`,
+                `Observed failures: matchedRecurrences=${st.observedFailures.matchedRecurrences} newUnmatchedErrors=${st.observedFailures.newUnmatchedErrors} userCorrectionsLogged=${st.observedFailures.userCorrectionsLogged}`,
+                `Event log entries=${st.events.total} byKind=${JSON.stringify(st.events.byKind)}`,
+              ]
+              if (input?.detail !== false && st.ruleBreakdown.length) {
+                lines.push("Per-rule:")
+                for (const x of st.ruleBreakdown) lines.push(`- ${x.id} [${x.status}] injected=${x.injected} recurred=${x.recurred} — ${clip(x.rule, 130)}`)
+              }
+              lines.push("Honest limits:")
+              for (const l of st.honestLimits) lines.push(`- ${l}`)
+              return { content: lines.join("\n") }
+            } catch (e) {
+              return { content: `Stats error: ${e instanceof Error ? e.message : String(e)}` }
+            }
+          },
+        })
+        editor.add({
+          name: "recall",
+          description:
+            "Search persistent self-evolve memory (past lessons, mistakes, user corrections, notes, preferences). " +
+            "Call before similar work or when the user refers to something learned earlier.",
+          input: {
+            type: "object",
+            properties: {
+              query: { type: "string", description: "Keywords to search for. Omit to list the newest lessons." },
+              limit: { type: "number", description: "Maximum number of lessons to return (default 8, max 25)." },
+            },
+            required: [],
+            additionalProperties: false,
+          },
+          options: { codemode: true },
+          execute: async (input: any) => {
+            try {
+              const limit = Math.min(25, Math.max(1, Math.floor(Number(input?.limit) || 8)))
+              const items = readLessons()
+              const query = String(input?.query ?? "").trim()
+              let out: Lesson[]
+              if (!query) {
+                out = items.slice(-limit)
+              } else {
+                const q = new Set(tokenize(query))
+                addDomains(query, q)
+                const scored = items
+                  .map((l, i) => {
+                    let s = 0
+                    const tl = tokenize(l.text + " " + (l.tags || []).join(" ") + " " + (l.context || ""))
+                    for (const t of tl) if (q.has(t)) s += 2
+                    if (q.has(l.type)) s += 2
+                    return { l, s, i }
+                  })
+                  .filter((x) => x.s > 0)
+                  .sort((a, b) => b.s - a.s || b.i - a.i)
+                out = scored.slice(0, limit).map((x) => x.l)
+                if (!out.length) out = items.slice(-Math.min(limit, 5))
+              }
+              if (!out.length) return { content: "No lessons recorded yet." }
+              const lines = out.map((l, i) => `${i + 1}. ${formatLesson(l)}${l.context ? ` — ${clip(l.context, 120)}` : ""}`)
+              return { content: `Lessons (${out.length} of ${items.length}):\n${lines.join("\n")}` }
+            } catch (e) {
+              return { content: `Could not recall lessons: ${e instanceof Error ? e.message : String(e)}` }
+            }
+          },
+        })
+      })
+    } catch (e) {
+      logErr("tool.transform", e)
+    }
+
+    // 2) Command: /learn
+    try {
+      await ctx.command.transform((editor: any) => {
+        editor.add({
+          name: "learn",
+          description: "Save a lesson, mistake, correction or note to self-evolve memory",
+          execute: async ({ sessionID, prompt, delivery }: any) => {
+            const text = oneLine(String(prompt?.text ?? ""))
+            const body = text
+              ? `The user wants to permanently record this in self-evolve memory (keep the original language and meaning):\n"""${text}"""\nCall the ${LEARN_REF} tool now with a suitable type (lesson/mistake/correction/note/preference) and a concrete reusable wording, then confirm in one short sentence in the user's language.`
+              : `Ask the user what lesson, note or correction they want to save, then call the ${LEARN_REF} tool with it.`
+            await ctx.session.prompt({ ...prompt, sessionID, text: body, delivery })
+          },
+        })
+        editor.add({
+          name: "debrief",
+          description:
+            "Distill recent lessons/mistakes into trigger-bound training rules (CRUCIBLE loop: scar -> rule -> outcome)",
+          execute: async ({ sessionID, prompt, delivery }: any) => {
+            const focus = oneLine(String(prompt?.text ?? ""))
+            const body =
+              `Run a self-evolve training debrief now.\n` +
+              `1) Call ${RECALL_REF} (no query) to review the newest lessons/mistakes/corrections${focus ? `, focusing on: "${focus}"` : ""}.\n` +
+              `2) Pick at most 5 repeatable failure patterns that are not yet covered. For each, call ${RULE_REF} with action:"add": ` +
+              `an imperative rule (<=200 chars, concrete, checkable before acting) and 3-8 trigger keywords/phrases (bilingual, words that will actually appear in a future request or error). ` +
+              `Use action:"list" first to avoid duplicates.\n` +
+              `3) Reply with a compact list: rule id -> rule, and note any rule you retired. If nothing is repeatable, say so instead of inventing rules.`
+            await ctx.session.prompt({ ...prompt, sessionID, text: body, delivery })
+          },
+        })
+      })
+    } catch (e) {
+      logErr("command.transform", e)
+    }
+
+    // 3) Prompt hook: remember the user's text, auto-attach matching skills, capture corrections
+    try {
+      await ctx.session.hook("prompt", async (event: any) => {
+        try {
+          hookStats.promptHooks++
+          bumpStatus({ promptHooks: hookStats.promptHooks })
+          const sid = String(event?.sessionID ?? event?.session?.id ?? "")
+          const raw = String(event?.prompt?.text ?? "")
+          const text = oneLine(raw)
+          if (sid && text) lastPrompt.set(sid, text)
+          if (!text) return
+
+          // Auto-attach DISABLED by user request (2026-12-29): full SKILL.md content was
+          // flooding every message with <skill_content> blocks ("كل رسالة تضيف شي في القوانين").
+          // Skills are now only NAMED in <self-evolve-context>; load with the skill tool when needed.
+          const AUTO_ATTACH = false
+          if (AUTO_ATTACH && !raw.trimStart().startsWith("/")) {
+            const idx = await getSkills()
+            const { auto } = matchSkills(text, idx.items)
+            const attach = auto.filter((s) => idx.liveIds.has(s.id))
+            if (attach.length && event?.prompt) {
+              const list: any[] = Array.isArray(event.prompt.skills) ? event.prompt.skills : (event.prompt.skills = [])
+              const have = new Set(list.map((s: any) => (typeof s === "string" ? s : s?.id)).filter(Boolean))
+              for (const s of attach) {
+                if (have.has(s.id)) continue
+                list.push({ id: s.id })
+                hookStats.autoAttached++
+                console.log(`[self-evolve] auto-attached skill ${s.id}`)
+              }
+            }
+          }
+
+          // Capture user corrections as durable lessons (deduped).
+          if (
+            !raw.trimStart().startsWith("/") &&
+            text.length >= 3 &&
+            text.length <= 1200 &&
+            CORRECTION_RE.test(text) &&
+            !NOT_CORRECTION_RE.test(text)
+          ) {
+            const prev = sid ? lastPrev.get(sid) : undefined
+            const ctxNote = prev ? `after: ${clip(prev, 220)}` : undefined
+            lastPrev.set(sid, text)
+            appendLesson({
+              type: "correction",
+              text: `User correction/feedback: ${clip(text, 500)}`,
+              context: ctxNote,
+              tags: ["auto", "correction"],
+              source: "auto:prompt",
+            })
+            appendEvent("correction", null, sid, clip(text, 120))
+            // Outcome signal: if a rule injected into this session recently also trigger-matches this
+            // correction, count a recurrence on that rule (conservative: trigger match required).
+            try {
+              const rec = sid ? lastInject.get(sid) : undefined
+              if (rec && Date.now() - rec.at < 20 * 60_000 && rec.ruleIds.length) {
+                const injectedSet = new Set(rec.ruleIds)
+                const hit = readRules()
+                  .filter((r) => injectedSet.has(r.id) && triggerMatch(r.triggers, text).length > 0)
+                  .map((r) => r.id)
+                if (hit.length) recordRecurred(hit, sid, `correction: ${clip(text, 100)}`)
+              }
+            } catch (e) {
+              logErr("correction recurrence", e)
+            }
+          } else if (sid) {
+            lastPrev.set(sid, text)
+          }
+        } catch (e) {
+          logErr("prompt hook", e)
+        }
+      })
+    } catch (e) {
+      logErr("session.hook(prompt)", e)
+    }
+
+    // 4) Context hook: inject mastery protocol + matched skills + relevant lessons
+    try {
+      await ctx.session.hook("context", async (event: any) => {
+        try {
+          const sid = String(event?.sessionID ?? "")
+          const query = lastPrompt.get(sid) || extractLastUserText(event?.messages)
+          const idx = await getSkills()
+          const { auto, suggest } = matchSkills(query, idx.items)
+          const attached = auto.filter((s) => idx.liveIds.has(s.id))
+          const attachedIds = new Set(attached.map((s) => s.id))
+          const suggested: SkillLite[] = []
+          const seenSug = new Set<string>()
+          for (const s of [...auto.filter((s) => !attachedIds.has(s.id)), ...suggest.map((x) => x.skill)]) {
+            if (seenSug.has(s.id) || attachedIds.has(s.id)) continue
+            seenSug.add(s.id)
+            suggested.push(s)
+          }
+          const lines: string[] = []
+          if (attached.length) {
+            lines.push("Matched skills (NOT auto-attached — load with the skill tool only if needed): " + attached.map((s) => `\`${s.id}\``).join(", "))
+          }
+          if (suggested.length) {
+            lines.push(
+              "Possibly relevant skills (load with the skill tool if they fit): " +
+                suggested.slice(0, 5).map((s) => `\`${s.id}\` (${clip(s.description, 80)})`).join("; "),
+            )
+          }
+          // Trigger-gated pre-flight rules: only rules whose triggers match this request are injected (never padded).
+          const matchedRules = selectRules(query, MAX_INJECT)
+          if (matchedRules.length) {
+            // Count one injection per user turn (context hook runs on every model loop step).
+            const key = `${sid}|${oneLine(query).slice(0, 400)}`
+            const rec = sid ? lastInject.get(sid) : undefined
+            if (!rec || rec.key !== key || Date.now() - rec.at > 15 * 60_000) {
+              recordInjected(matchedRules.map((r) => r.id), sid)
+              evaluateRules(sid)
+              if (sid) lastInject.set(sid, { key, ruleIds: matchedRules.map((r) => r.id), at: Date.now() })
+            }
+            lines.push("Pre-flight rules matched to this request (check each before acting — these are past scars):")
+            for (const r of matchedRules) lines.push(`- [ ] (${r.status}) ${clip(r.rule, RULE_MAX)}`)
+          } else if (sid) {
+            const rec = lastInject.get(sid)
+            const key = `${sid}|${oneLine(query).slice(0, 400)}`
+            if (rec && rec.key !== key) lastInject.delete(sid)
+          }
+          const lessons = pickLessons(query, 7)
+          if (lessons.length) {
+            lines.push("Lessons from past sessions — apply them and do not repeat these mistakes:")
+            for (const l of lessons) lines.push(`- ${formatLesson(l)}`)
+          }
+          let out = PROTOCOL
+          if (lines.length) out += "\n\n<self-evolve-context>\n" + lines.join("\n") + "\n</self-evolve-context>"
+          event.system.push({ type: "text", text: out })
+          hookStats.contextHooks++
+          hookStats.lastContextAt = new Date().toISOString()
+          hookStats.lastContextChars = out.length
+          const rs = trainStats().rules
+          bumpStatus({
+            contextHooks: hookStats.contextHooks,
+            lastContextAt: hookStats.lastContextAt,
+            lastContextChars: hookStats.lastContextChars,
+            autoAttached: hookStats.autoAttached,
+            lastRulesInjected: matchedRules.length,
+            rulesTotal: rs.total,
+            rulesLive: rs.live,
+          })
+          console.log(
+            `[self-evolve] context injected (${out.length} chars, rules=${matchedRules.length}, lessons=${lessons.length}, attached=${attached.length}, suggested=${suggested.length})`,
+          )
+        } catch (e) {
+          logErr("context hook", e)
+        }
+      })
+    } catch (e) {
+      logErr("session.hook(context)", e)
+    }
+
+    // 5) Tool hook: auto-log failed tool calls as mistake lessons
+    try {
+      await ctx.tool.hook("execute.after", async (event: any) => {
+        try {
+          if (event?.status !== "error") return
+          const tool = String(event?.tool ?? event?.name ?? "tool")
+          const err = event?.error
+          const msg = clip(String(err?.message ?? err ?? "unknown error"), 350)
+          if (tool === LEARN_REF || tool === RECALL_REF || tool === RULE_REF || tool === STATS_REF) return
+          const sid = String(event?.sessionID ?? "")
+          const sigText = `${tool} ${msg} ${jsonPreview(event?.input)}`
+          // Outcome signal: did this error match an existing non-retired rule? If so -> recurrence, no duplicate lesson.
+          const hit = readRules()
+            .filter((r) => r.status !== "retired" && triggerMatch(r.triggers, sigText).length > 0)
+            .map((r) => r.id)
+          if (hit.length) {
+            recordRecurred(hit, sid, `${tool}: ${msg}`)
+            return
+          }
+          appendEvent("new_error", null, sid, `${tool}: ${msg}`)
+          appendLesson({
+            type: "mistake",
+            text: `Tool \`${tool}\` failed: ${msg}`,
+            context: event?.input !== undefined ? `input: ${jsonPreview(event.input)}` : undefined,
+            tags: ["auto", "tool-error", tool],
+            source: "auto:tool",
+          })
+        } catch (e) {
+          logErr("tool hook", e)
+        }
+      })
+    } catch (e) {
+      logErr("tool.hook(execute.after)", e)
+    }
+
+    // Warm caches + status marker for verification
+    try {
+      ensureBase()
+      seedRulesFromLessons()
+      evaluateRules()
+      const idx = await getSkills(true)
+      let registered: string[] = []
+      let toolCollision = false
+      try {
+        const tl: any[] = (await ctx.tool.list()) || []
+        const names = tl.map((t: any) => String(t?.id ?? t?.name ?? "")).filter(Boolean)
+        registered = names.filter((n: string) => n === "learn" || n === "recall" || n === "rule" || n === "train_stats")
+        const want = ["learn", "recall", "rule", "train_stats"]
+        toolCollision = want.some((w) => names.filter((n: string) => n === w).length > 1) || registered.length !== want.length
+      } catch (e) {
+        logErr("tool.list", e)
+      }
+      const ts = trainStats()
+      writeStatus({
+        instanceId,
+        loaded: true,
+        location: ctx?.location?.directory ?? null,
+        opencode: ctx?.app?.version ?? null,
+        skillsIndexed: idx.items.length,
+        skillsLive: idx.liveCount,
+        lessons: readLessons().length,
+        registeredTools: registered,
+        toolCollision,
+        rulesTotal: ts.rules.total,
+        rulesLive: ts.rules.live,
+      })
+      console.log(
+        `[self-evolve] v${VERSION} loaded (${idx.items.length} skills indexed, ${idx.liveCount} live, rules=${ts.rules.total} live=${ts.rules.live})`,
+      )
+    } catch (e) {
+      logErr("setup status", e)
+    }
+
+    return () => {
+      try {
+        // Hot-reload race guard: an old instance's cleanup must never overwrite a newer instance's status.
+        let cur: any = {}
+        try {
+          cur = existsSync(STATUS) ? JSON.parse(readFileSync(STATUS, "utf8")) : {}
+        } catch {}
+        if (cur && cur.instanceId === instanceId) {
+          writeStatus({ ...cur, loaded: false, unloadedAt: new Date().toISOString() })
+        }
+      } catch {}
+    }
+  },
+})

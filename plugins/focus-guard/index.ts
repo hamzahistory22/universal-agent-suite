@@ -1,1 +1,472 @@
-const a0h=a0I;(function(T,I){const V=a0I,b=T();while(!![]){try{const l=parseInt(V(0x18d))/0x1+parseInt(V(0x1a1))/0x2+parseInt(V(0x191))/0x3*(parseInt(V(0x209))/0x4)+-parseInt(V(0x1c6))/0x5*(-parseInt(V(0x1e1))/0x6)+-parseInt(V(0x1c2))/0x7+parseInt(V(0x203))/0x8*(parseInt(V(0x19e))/0x9)+parseInt(V(0x1a6))/0xa*(-parseInt(V(0x1f9))/0xb);if(l===I)break;else b['push'](b['shift']());}catch(r){b['push'](b['shift']());}}}(a0T,0xed472));import{createPublicKey as a0b,verify as a0l}from'node:crypto';import{existsSync as a0r,readFileSync as a0Q}from'node:fs';import{homedir as a0u}from'node:os';import{join as a0y}from'node:path';const __PB_PRODUCT='probact',__PB_PUB=a0h(0x194),__PB_BETA='PB1.eyJwcm9kdWN0IjoicHJvYmFjdCIsImN1c3RvbWVyIjoiQkVUQS1QVUJMSUMiLCJpc3N1ZWQiOiIyMDI2LTEyLTI3VDE3OjE0OjAzLjQ1NloiLCJleHBpcmVzIjoiMjAyNy0xMi0yN1QxNzoxNDowMy40NTZaIiwibGljZW5zZUlkIjoiYmV0YS0xeS0yMDI2In0.HZd7_RDHFb01nD4GnV-qiK-D8XHhizzNXomT71wiZyP_zGLEb7PoDwSk4zMwm07ADi_DWdD97gOB59yRiFmICw',__PB_FILE=a0y(a0u(),'.config',a0h(0x19a),'probact.license');function a0I(T,I){T=T-0x18a;const b=a0T();let l=b[T];if(a0I['uNbtmO']===undefined){var r=function(y){const B='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let c='',U='';for(let X=0x0,v,a,q=0x0;a=y['charAt'](q++);~a&&(v=X%0x4?v*0x40+a:a,X++%0x4)?c+=String['fromCharCode'](0xff&v>>(-0x2*X&0x6)):0x0){a=B['indexOf'](a);}for(let d=0x0,M=c['length'];d<M;d++){U+='%'+('00'+c['charCodeAt'](d)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(U);};a0I['WhxxAi']=r,a0I['ToUwkx']={},a0I['uNbtmO']=!![];}const Q=b[0x0];a0I['TUKQIx']!==Q&&(a0I['ToUwkx']={},a0I['TUKQIx']=Q);const u=a0I['ToUwkx'][T];return u===undefined?(l=a0I['WhxxAi'](l),a0I['ToUwkx'][T]=l):l=u,l;}function __pbCheck(T){const L=a0h;try{const I=String(T||'')[L(0x1f2)]()[L(0x1fa)]('.');if(I[L(0x20e)]!==0x3||I[0x0]!==L(0x1b9))return![];const b=JSON[L(0x207)](Buffer['from'](I[0x1],L(0x20c))[L(0x1a7)](L(0x1e5)));if(!b||b[L(0x1ac)]!==__PB_PRODUCT)return![];if(b[L(0x213)]&&Date[L(0x1db)]()>Date['parse'](b['expires']))return![];const l=a0b({'key':Buffer[L(0x1c0)](__PB_PUB,L(0x1fb)),'format':L(0x1f5),'type':L(0x1ad)});return a0l(null,Buffer['from'](L(0x18b)+I[0x1],L(0x1e5)),l,Buffer[L(0x1c0)](I[0x2],L(0x20c)));}catch{return![];}}function __pbEntitled(){const Z=a0h;try{const T=String(process.env.PROBACT_LICENSE_KEY||'')[Z(0x1f2)]();if(T)return __pbCheck(T);if(a0r(__PB_FILE)){const I=a0Q(__PB_FILE,Z(0x1e5))[Z(0x1f2)]();if(I)return __pbCheck(I);}}catch{}return __pbCheck(__PB_BETA);}import{Plugin}from'@opencode/plugin';import{createPublicKey,verify}from'node:crypto';import{existsSync,mkdirSync,readFileSync,writeFileSync}from'node:fs';import{homedir}from'node:os';import{join}from'node:path';const VERSION='1.0.0',BASE=join(homedir(),a0h(0x1ee),a0h(0x19a),'self-improve'),STATUS=join(BASE,a0h(0x1d0)),RETAIN_MS=0x1e*0x3c*0x3e8,LICENSE_PRODUCT=a0h(0x1f3),LICENSE_FILE=join(homedir(),a0h(0x1ee),'opencode',a0h(0x1a3)),TRIAL_MS=0x16d*0x18*0x3c*0x3c*0x3e8,LICENSE_PUBLIC_KEY_B64=a0h(0x1d2),MODE_LABEL={'code':'تنفيذ\x20كود','debug':a0h(0x1a0),'content':a0h(0x208),'analysis':a0h(0x1cc),'chat':a0h(0x1fe)},RULES=[{'mode':'debug','re':/debug|بچ|bug|crash|error|stack ?trace|ما يشتغل|ما اشتغل|لا يعمل|مش شغال|ينهار|يتعطل|فشل|خطأ|عطل|انهيار|exception|traceback/i,'why':a0h(0x204)},{'mode':a0h(0x1e4),'re':/كود|code|نفّذ|نفذ|عدّل|عدل|أصلح|اصلح|ابنِ|ابني|أنشئ|انشئ|install|build|implement|refactor|بلاغن|plugin|سكربت|script|دالة|function|ملف|file|مشروع|project/i,'why':'code\x20keywords'},{'mode':'content','re':/فيديو|ريلز|شورت|هوك|هوک|عنوان|ثمنيل|كابشن|يوتيوب|فيسبوك|تيك ?توك|youtube|facebook|tiktok|reel|shorts|script|سكربت فيديو|-hook|packaging|تغليف|محتوى|نشر|تصوير/i,'why':a0h(0x1bd)},{'mode':'analysis','re':/تحليل|قارن|مقارنة|لخّص|لخص|قيّم|قيم|اشرح|شرح|بحث|راجع|رأيك|لماذا|كيف يعمل|explain|analyze|compare|summarize|evaluate|review|research/i,'why':a0h(0x1c5)}];function classify(T){const K=a0h,I=String(T??'');for(const b of RULES){if(b['re']['test'](I))return{'mode':b[K(0x1dd)],'why':b[K(0x198)]};}return{'mode':'chat','why':K(0x1b0)};}function extractLastUserText(T){const J=a0h;if(!Array[J(0x1ae)](T))return'';for(let I=T[J(0x20e)]-0x1;I>=0x0;I--){const b=T[I];if(!b||b[J(0x1bf)]!=='user')continue;const l=b[J(0x1af)];if(typeof l===J(0x1b6)&&l[J(0x1f2)]())return l;if(Array['isArray'](l)){const r=[];for(const u of l){if(typeof u?.['text']==='string')r[J(0x1fc)](u[J(0x1cd)]);else{if(typeof u==='string')r['push'](u);}}const Q=r['join']('\x0a')[J(0x1f2)]();if(Q)return Q;}if(typeof b[J(0x1cd)]===J(0x1b6)&&b['text'][J(0x1f2)]())return b[J(0x1cd)];}return'';}function cardFor(T,I){const z=a0h,b=l=>{const S=a0I;switch(l){case'code':case S(0x18c):return S(0x19d);case S(0x1af):return S(0x20d);case S(0x20b):return S(0x1f8);case'chat':return'creator-studio\x20OFF.\x20selfhood\x20brief\x20and\x20natural\x20(no\x20persona\x20performance).\x20veritas\x20light.\x20reward\x20DEFERRED\x20to\x20the\x20final\x20step\x20only.';}};return[z(0x1cf),z(0x1a8)[z(0x1fd)](T[z(0x1a2)]())['concat'](I?z(0x1d8):z(0x1a4),'.\x20If\x20injected\x20protocols\x20conflict,\x20priority\x20is:\x201)\x20user\x27s\x20explicit\x20instruction\x20+\x20safety\x202)\x20veritas\x20(truth\x20/\x20verify\x20before\x20claims)\x203)\x20the\x20task\x20+\x20its\x20loaded\x20skill\x204)\x20content\x20framing\x20ONLY\x20when\x20mode=content\x205)\x20selfhood\x20voice\x20ONLY\x20when\x20asked\x206)\x20reward/meta\x20—\x20silent\x20until\x20the\x20final\x20step.'),b(T)??'',z(0x1d4),'</focus-guard>'][z(0x1a5)]('\x0a');}function a0T(){const t=['yw5HBhLZAxm','yMfZzty0DxjS','y3jLyxrVCI1ZDhvKAw8Gt04GkgHVB2SVCgfJA2fNAw5NigzYyw1PBMCGzML0CYKUihzLCML0yxmGC3rHExmGt04GzM9Yig51BwjLCNmSigrHDgvZigfUzcbJBgfPBxmUihnLBgzOB29KihzVAwnLigXPBwL0zwqUihjLD2fYzcberuzfuLjfrcb0BYb0AguGzMLUywWGC3rLCcbVBMX5lG','BgvUz3rO','w2zVy3vZlwD1yxjKxsb2','zM9JDxnFz3vHCMrFC3rHDhvZ','zgLZywjSzwqGAw4GDJeUmc4WiokaLcbHCNjHEsbTDxrHDgLVBIbYzxf1AxjLCYbHigXPDMuGB3jKzxiVC2HHCMvKlwfYCMf5ihbYB2jLigzPCNn0','2lhyRnI5inIN2ytyQTI12yBzITMbinIN2ytyQTMe2ylyP9IM2yOGkgf1Dg8PlIdySDIZ2kFzHnIQ2ymG2kFzHnMc2kFyR9Mf2kKG2lpyQTMp2lxzHTMr2yeG2yxzHIdyRnIV2yRyRY4','zxHWAxjLCW','Bg9N','B2jQzwn0','C2v0','DhjPywXeyxLZtgvMDa','ueiXlG','zgvIDwC','mJGWnZa2z1rPuKzr','y2HHDa','y2XHC3nPzMLJyxrPB24','BgLJzw5Zzwq','mJu1ovPYExrABq','C3rHCNrZv2L0Aa','iokaLcdyQnI32kFzGTIPinIN2ytyRDMo2ypzJTMfinIZ2kRyUDMe2yyG2yFySnINinIN2ytzInI22lKG2k3yQTMjinIQ2lRzITMr2lhzHYdyQnMal2zVy3vZigf1Dg8U','tunVD0jrwurlmLz3qxLfqwCVn2D3Bdr5CKPhvvjXtJHhn21pEur2yKyYtdDnsY8WzJfVtJbvr2y1mJq9','2kFzHnIN2lpyQTIU2k/yP9MfoIdIGi4VzM9JDxmGy29KzEkaJIdyO9MiiokaJI9MB2n1CYbKzwj1z+kaJIdyO9MiiokaJI9MB2n1CYbJB250zw504OcoinIJ2yGG4Ocol2zVy3vZigfUywX5C2LZ4OcoinIJ2yGG4Ocol2zVy3vZignOyxtIGi4G2kpzIcdIGi4VzM9JDxmGyxv0B+kaJG','yxv0BW','Aw5Qzwn0zwq','D2H5','C2vZC2LVBG','B3bLBMnVzgu','yMfKigzVCM1HDa','Dg9ju09tDhjPBMC','y3jLyxrVCI1ZDhvKAw8Gt0zgihrOAxmGDhvYBIaOBM8Gsg9VAY9szxrLBNrPB24GzNjHBwLUzYKUihnLBgzOB29KihzVAwnLie9grIaOBM8GCgvYC29Uys9VCgLUAw9UihjLBwfYA3mPlIbYzxDHCMqGrevgrvjsruqGDg8GDgHLigzPBMfSihn0zxaGB25SEs4','ovjgr0nksW','DhjPywW','2kRyTDIT2yRyRsdyRTI32km','mtiWnZKYnNfVtfDxAW','Dg9vChbLCKnHC2u','zM9JDxmTz3vHCMqUBgLJzw5Zzq','icHHDxrVkq','AM9PBG','ntaYmJeXmen4BffrEa','Dg9tDhjPBMC','qwn0AxzLig1Vzgu6ia','DxbKyxrLzef0','Bwf4','zxHWAxjLza','ChjVzhvJDa','C3bRAq','AxnbCNjHEq','y29UDgvUDa','BM8GA2v5D29YzcbOAxq','BwfUDwfSic9MB2n1CW','BgLJzw5Zzuv4CgLYzxm','CMfUzg9T','y29TBwfUza','C2v0DxaGC3rHDhvZ','C3rYAw5N','y3r4sg9VA3m','Aw52ywXPzc1RzxK','ueiX','Dg9mB3DLCKnHC2u','BwfW','BgLJzw5Zzun1C3rVBwvY','y29UDgvUDcbRzxL3B3jKCW','zxjYB3i','CM9Szq','zNjVBq','C3LZDgvT','mZa1odmWmen0BhvwtG','2kpzG9IVinMe2ytzHDIZ2kRyRTIV2yuGknIO2lpyT9IXinMi2kFyRDIVinMc2lxzITIXksdyO9MgiezVy3vZieD1yxjKinMk2k3yQTIN2kWG2kRzGDI52yRzHnMl2kC6inIN2yByQTMh2kOG2kFzHnIQ2kZySDIO2kKGka','C3rYAw5NAwz5','yw5HBhLZAxmGA2v5D29Yzhm','mZC4nxvPrK9Vra','BgLJzw5ZzuvUDgL0BgvK','BgfZDfDOEq','y3vZDg9Tzxi','2kVzJ9IO2zhyQIdzInI22lKG2kFzHnIS2ytyS9IPinMk2k/zInMk2yVyPZOG','2kRyUDIW2zhySsdzGTIX2kFyODIPinIT2kFzHnIPiezVy3vZieD1yxjKoIa','2kRyRDMe2yRzHc/yQnIT2kS','Dgv4Da','BgLJzw5ZzuLK','pgzVy3vZlwD1yxjKpG','lMzVy3vZlwD1yxjKlxn0yxr1CY5QC29U','z2v0','tunVD0jrwurlmLz3qxLfqvDtBtnbrLvhAKmZyuLdvgi5ovnbrJrKmeDtmurtAxnjzdi0z1OZyJH2n1K9','yMfKihnPz25HDhvYzs9WCM9KDwn0','C2vSzI1LDM9SDMuGBwf0y2HLzcbYDwXLCYbZDgLSBcbHChbSEs4GswyGDgHLihvZzxiGzxHWBgLJAxrSEsbYzxf1zxn0CYbJB250zw50lcbWzxjZB25HlcbVCIbYzxDHCMqGBM93lcb0Agf0ihjLCxvLC3qGt1zfuLjjrevtihrOAxmGy2fYzc4','Ag9VAW','rM9JDxmGr3vHCMqG4Ocuic9MB2n1CYbBy29KzxXKzwj1z3XJB250zw50FgfUywX5C2LZFgnOyxr8yxv0B10G2ytyQTIR2kJzITIQinMi2lByUsdyP9Me2yxzH9Mf2kKG2yhzIIdzH9IW2yCG2kFzHnIS2ytyS9IPinIJ2yGG2kxySDIS2kFyUsdyP9Me2kRyTDMg2yRzGsdyP9Me2kRzHnMc2kFyPTMk','Dg9VBa','icHTyw51ywWGl2zVy3vZkq','Aw5JBhvKzxm','2kpzG9IVinMe2ytzHDIZ2kRyRTIV2yuGknIO2lpyT9IXinMi2kFyRDIVinMc2lxzITIXksdzHTIQ2yRyRnIPinIJ2yxySsbgB2n1CYbhDwfYzcdyP9Me2kRyP9Me2yRyQsdyRDIX2yhzITMl2kCG2kJyR9Mi2yyG2kxyTTIN2yhyQtOG','BM93','AxngAw5PDgu','Bw9Kzq','zw50CMLLCW','ywrK','C3rHDgu','mti0mMLurgf6CG','Aw52ywXPzc1RzxKGkhrYAwfSkq','y29TBwfUzc50CMfUC2zVCM0','y29Kzq','DxrMoa','Dg9VBcbLEgvJDxrL','Bg9HzgvK','2kZzHDMe2kKG2ytyP9IU2kRyQnIN2leG2kRyTDMg2yRzGDMh2kCGknIN2k7yQTMk2kFySDMkkq','Ag9VAYbJB250zxH0ihjLz2LZDgvY','zM9JDxm','BwfUDwfSignSzwfYzwqGkc9MB2n1CYbHDxrVkq','C2vZC2LVBKLe','DhjPywXtDgfYDgvKqxq','lMnVBMzPzW','rM9JDxmGr3vHCMq6inIZ2yRyP9Mcl9IQ2lxzHTMk2yeG2yJyTTI5inIN2ytzHDMh2yxyQsdyP9Me2k3yP9Me2yOGkgnVzguVzgvIDwCVy29UDgvUDc9HBMfSExnPCY9JAgf0ksaRinMe2ylyT9IPinIT2kFzHnIPinIN2ytyRDIN2lhySY4G2yxySDMr2leGDgv4DcdzHnIN2k7yQTIO2kFySsdyQTI12yBzITMbinIS2yxzHnIP2iWG2kpzIcdyP9IQ2lhzG9MhinMb2kFySDI62yVyPYdzHnMc2lhyP9IH2kKG2kFzHnIT2kFzHnIPlIdzHnMe2ylySDIN2khyQsdzGDMc2lCG4OcuinMe2kCG2yRyUTMk2zhySsdyP9Me2yJyTTI5icJyP9Me2kRyRnIN2yJySIdyP9Me2yRyR9Mi2yOG2kJyO9Mf2leGl2zVy3vZks4','BwvZC2fNzxm','BwfUDwfS','DhjPBq','zM9JDxmTz3vHCMq','ChjVBxb0','zgvY','C3LZDgvTrw50CMLLC0f0rw50CNK','C2XPy2u','DMvYAxrHCYbtvfjptKCGDgHPCYb0DxjUicH2zxjPzNKGyMvMB3jLignSywLTCYKUignYzwf0B3iTC3r1zgLVie9oig9UBhKGAwyGDgHLihrVCgLJigLZihbSyxrMB3jTCY9JB250zw50lIbZzwXMAg9VzcbTAw5PBwfSlIbYzxDHCMqGrevgrvjsruqGDg8GDgHLigzPBMfSihn0zxaGB25SEs4','mZnuEfP1AxG','C3bSAxq','yMfZzty0','ChvZAa','y29Uy2f0','2yxyRDIN2k/yQ9IP','Aw5ZDgfUy2vjza','Dg9VBc50CMfUC2zVCM0','BgfZDe1Vzgu','l2zVy3vZ','nda5nduXmMLXs2HgDW','zgvIDwCGA2v5D29Yzhm','BgLZDa','zgvMAw5L','CgfYC2u','2yxyRDIQ2yJzIs/yQTI62ytzITMb','nJm4og9hBKPbAG','zw50AxrSzwq'];a0T=function(){return t;};return a0T();}function readStatus(){const R=a0h;try{return existsSync(STATUS)?JSON[R(0x207)](readFileSync(STATUS,R(0x1e5))):{};}catch{return{};}}function writeStatus(T){const f=a0h;try{if(!existsSync(BASE))mkdirSync(BASE,{'recursive':!![]});writeFileSync(STATUS,JSON[f(0x1c4)]({...T,'version':VERSION,'updatedAt':new Date()['toISOString']()},null,0x2),f(0x1e5));}catch{}}function bumpStatus(T){try{const I=readStatus();writeStatus({...I,...T});}catch{}}function msg(T){return T instanceof Error?T['message']:String(T);}function logErr(T,I){const o=a0h;try{console[o(0x1be)]('[focus-guard]\x20'[o(0x1fd)](T,':\x20')['concat'](msg(I)));}catch{}}function evalLicense(){const D=a0h,T=readStatus(),I=typeof T?.[D(0x1ed)]===D(0x1b6)&&T[D(0x1ed)]?T[D(0x1ed)]:new Date()[D(0x19c)](),b=Date['parse'](I),l=Number[D(0x1dc)](b)?b+TRIAL_MS:Date[D(0x1db)]()+TRIAL_MS,r=Math[D(0x1aa)](0x0,Math['ceil']((l-Date[D(0x1db)]())/0x5265c00)),Q=Date[D(0x1db)]()<l;let u=String(process.env.FOCUS_GUARD_LICENSE_KEY??'')[D(0x1f2)]();if(!u)try{u=existsSync(LICENSE_FILE)?readFileSync(LICENSE_FILE,D(0x1e5))[D(0x1f2)]():'';}catch{}let y=![];if(u)try{const B=u['split']('.');if(B[D(0x20e)]!==0x3||B[0x0]!=='FG1')throw new Error(D(0x19b));const c=JSON['parse'](Buffer[D(0x1c0)](B[0x1],D(0x20c))[D(0x1a7)](D(0x1e5))),U=createPublicKey({'key':Buffer['from'](LICENSE_PUBLIC_KEY_B64,'base64'),'format':'der','type':D(0x1ad)}),X=verify(null,Buffer[D(0x1c0)]('FG1.'[D(0x1fd)](B[0x1]),D(0x1e5)),U,Buffer['from'](B[0x2],D(0x20c)));if(!X||c?.[D(0x1ac)]!==LICENSE_PRODUCT)throw new Error(D(0x1d3));const v=c?.['expires']??null;if(v&&Date[D(0x207)](v)<=Date['now']())return{'state':D(0x1ab),'entitled':Q,'customer':String(c?.[D(0x1c9)]??''),'expires':String(v),'licenseId':String(c?.[D(0x1ce)]??''),'trialStartedAt':I,'trialDaysLeft':r};return{'state':D(0x190),'entitled':!![],'customer':String(c?.['customer']??''),'expires':v?String(v):null,'licenseId':String(c?.['licenseId']??''),'trialStartedAt':I,'trialDaysLeft':r};}catch{y=!![];}return{'state':y?Q?D(0x1e2):D(0x1b8):Q?D(0x19f):'expired','entitled':Q,'customer':null,'expires':null,'licenseId':null,'trialStartedAt':I,'trialDaysLeft':r};}export default Plugin[a0h(0x206)]({'id':a0h(0x1f3),async 'setup'(T){const i=a0h;if(!__pbEntitled()){try{console[i(0x214)]('[probact]\x20license\x20required\x20or\x20beta\x20expired\x20—\x20plugin\x20disabled\x20(see\x20/probact)');}catch{}return;}const I=Date[i(0x1db)]()[i(0x1a7)](0x24)+Math[i(0x1b3)]()[i(0x1a7)](0x24)[i(0x1f7)](0x2,0x7),b=new Map();let l=![],r=![],Q=0x0,u=0x0;const y=(B,U)=>{const F=i,X=Date['now'](),v=b['get'](B);if(v?.[F(0x1f1)])return v[F(0x197)]=![],v[F(0x1a9)]=X,v;const a=classify(U);let q=a['mode'],d=a['why'];q===F(0x18e)&&v&&v[F(0x1dd)]!=='chat'&&X-v[F(0x1a9)]<RETAIN_MS&&(q=v['mode'],d='retained\x20previous\x20mode\x20(follow-up)');const M={'mode':q,'why':d,'manual':![],'updatedAt':X,'injected':![],'ctxHooks':v?.[F(0x1b7)]??0x0};return b[F(0x216)](B,M),bumpStatus({'lastMode':q,'lastWhy':d,'lastSid':B,'lastTextAt':new Date(X)['toISOString']()}),M;};try{await T[i(0x199)]['hook'](i(0x1f4),async B=>{const A=i;try{const c=String(B?.[A(0x1ec)]??B?.['session']?.['id']??''),U=String(B?.[A(0x1f4)]?.[A(0x1cd)]??'');if(!c||!U||U[A(0x192)]('/'))return;y(c,U);}catch(X){logErr('prompt\x20hook',X);}});}catch(B){logErr('hook\x20prompt\x20register',B);}try{await T[i(0x199)][i(0x1d5)]('context',async c=>{const x=i;try{Q++;const U=String(c?.[x(0x1ec)]??c?.[x(0x199)]?.['id']??'');let X=U?b[x(0x1d1)](U):undefined;if(!X){const d=extractLastUserText(c?.[x(0x1f0)]);if(U&&d)X=y(U,d);}if(!X||X[x(0x197)])return;const v=evalLicense();if(!v[x(0x20a)])return;const a=Array[x(0x1ae)](c?.[x(0x1c1)])?c[x(0x1c1)]['length']:-0x1,q=cardFor(X[x(0x1dd)],X[x(0x1f1)]);Array[x(0x1ae)](c?.['system'])&&c['system'][x(0x1fc)]({'type':x(0x1cd),'text':q}),X['injected']=!![],X[x(0x1b7)]++,u++,bumpStatus({'lastMode':X[x(0x1dd)],'lastWhy':X['why'],'manual':X['manual'],'systemEntriesAtEntry':a,'lastContextChars':q[x(0x20e)],'contextHooks':Q,'injectedTurns':u,'lastInjectAt':new Date()[x(0x19c)](),'licenseState':v[x(0x1e0)],'licenseEntitled':v[x(0x20a)],'licenseCustomer':v['customer'],'licenseExpires':v['expires'],'trialStartedAt':v[x(0x1ed)],'trialDaysLeft':v[x(0x18a)]});}catch(M){logErr('context\x20hook',M);}});}catch(c){logErr(i(0x1e9),c);}try{let U=[];try{U=(await T[i(0x1d7)][i(0x205)]()||[])[i(0x1bb)](X=>String(X?.['id']??X?.['name']??''));}catch{}r=U[i(0x1d9)](i(0x210)),await T[i(0x1d7)]['transform'](X=>{const e=i;X[e(0x1df)]({'name':e(0x210),'description':e(0x1ef),'input':{'type':e(0x215),'properties':{'text':{'type':e(0x1b6),'description':e(0x1e8)}},'additionalProperties':![]},'options':{'codemode':!![]},'execute':async v=>{const p=e;try{const a=readStatus(),q={'loaded':a?.[p(0x1e7)]??null,'lastMode':a?.[p(0x201)]??null,'lastWhy':a?.[p(0x1c8)]??null,'manual':a?.['manual']??null,'systemEntriesAtEntry':a?.[p(0x1f6)]??null,'lastContextChars':a?.['lastContextChars']??null,'contextHooks':Q,'injectedTurns':u,'licenseState':a?.['licenseState']??null,'licenseEntitled':a?.[p(0x1c7)]??null,'licenseCustomer':a?.[p(0x1bc)]??null,'licenseExpires':a?.[p(0x1b2)]??null,'trialDaysLeft':a?.['trialDaysLeft']??null,'sessions':[...b[p(0x1de)]()][p(0x1bb)](([M,H])=>({'sid':M[p(0x1f7)](0x0,0x18),'mode':H[p(0x1dd)],'why':H[p(0x198)],'manual':H[p(0x1f1)],'injected':H[p(0x197)]}))},d=String(v?.['text']??'');if(d[p(0x1f2)]())q[p(0x18f)]=classify(d);return{'content':JSON[p(0x1c4)](q,null,0x2)};}catch(M){return logErr(p(0x1e6),M),{'content':p(0x1cb)['concat'](msg(M))};}}});}),l=!![];}catch(X){logErr(i(0x200),X),bumpStatus({'lastError':msg(X)});}try{await T[i(0x1b4)]['transform'](v=>{const G=i;v[G(0x1df)]({'name':G(0x1ea),'description':G(0x1d6),'execute':async({sessionID:a,prompt:q,delivery:d})=>{const Y=G;try{const M=String(a??''),H=String(q?.[Y(0x1cd)]??''),g=H['replace'](/^\/focus\s*/i,'')['trim']()[Y(0x1ba)](),P=[Y(0x1e4),Y(0x18c),Y(0x1af),Y(0x20b),'chat'],C=evalLicense();if(!C[Y(0x20a)]){const k=Y(0x1c3)['concat'](C['state'],').\x20قل\x20له\x20يضع\x20مفتاح\x20الترخيص\x20في\x20الملف\x20focus-guard.license\x20داخل\x20مجلد\x20.config/opencode\x20ثم\x20يعيد\x20تشغيل\x20OpenCode.');await T[Y(0x199)][Y(0x1f4)]({...q,'sessionID':a,'text':k,'delivery':d});return;}let n='';if(M&&g===Y(0x196)){const w=b[Y(0x1d1)](M);b['set'](M,{'mode':w?.[Y(0x1dd)]??'chat','why':Y(0x1eb),'manual':![],'updatedAt':Date[Y(0x1db)](),'injected':![],'ctxHooks':w?.[Y(0x1b7)]??0x0}),bumpStatus({'lastMode':b[Y(0x1d1)](M)?.[Y(0x1dd)]??null,'manual':![],'lastWhy':Y(0x1eb)}),n=Y(0x212);}else{if(M&&P[Y(0x1d9)](g)){const j=b[Y(0x1d1)](M);b[Y(0x216)](M,{'mode':g,'why':Y(0x1b1),'manual':!![],'updatedAt':Date['now'](),'injected':![],'ctxHooks':j?.['ctxHooks']??0x0}),bumpStatus({'lastMode':g,'manual':!![],'lastWhy':Y(0x1b1),'lastSid':M}),n=Y(0x1ca)[Y(0x1fd)](g,Y(0x193));}else n=Y(0x195);}const s=Y(0x1da)[Y(0x1fd)](n);await T[Y(0x199)][Y(0x1f4)]({...q,'sessionID':a,'text':s,'delivery':d});}catch(m){logErr('command\x20/focus',m);}}});});}catch(v){logErr(i(0x1e3),v);}try{const a=readStatus(),q=evalLicense();writeStatus({...a,'instanceId':I,'loaded':!![],'registeredTools':l?[i(0x210)]:[],'toolCollision':r,'commands':[i(0x202)],'modes':['code',i(0x18c),'content',i(0x20b),'chat'],'contextHooks':Number(a?.['contextHooks']||0x0),'injectedTurns':Number(a?.['injectedTurns']||0x0),'lastMode':a?.['lastMode']??null,'mutateEnabled':![],'mutateNote':i(0x211),'licenseState':q[i(0x1e0)],'licenseEntitled':q['entitled'],'licenseCustomer':q['customer'],'licenseExpires':q[i(0x213)],'licenseId':q[i(0x1ce)],'trialStartedAt':q['trialStartedAt'],'trialDaysLeft':q['trialDaysLeft']}),console[i(0x214)](i(0x20f)[i(0x1fd)](VERSION,'\x20loaded\x20(tool\x20focus_guard_status,\x20command\x20/focus,\x20once-per-turn\x20arbitration\x20card,\x20license=')['concat'](q[i(0x1e0)],')'));}catch(d){logErr(i(0x1b5),d);}return()=>{const O=i;try{const M=readStatus();if(M&&M[O(0x1ff)]&&M[O(0x1ff)]!==I)return;writeStatus({...M,'loaded':![],'unloadedAt':new Date()['toISOString']()});}catch{}};}});
+/**
+ * Focus Guard — proprietary commercial OpenCode plugin.
+ * Copyright (c) 2026 hamzahistory22. All rights reserved. See LICENSE in the repo.
+ * Use beyond the 14-day trial requires a signed commercial license:
+ * FG1.<payload>.<signature> in ~/.config/opencode/focus-guard.license
+ * (or env FOCUS_GUARD_LICENSE_KEY). Redistribution/resale is prohibited.
+ */
+import { Plugin } from "@opencode/plugin"
+import { createPublicKey, verify } from "node:crypto"
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { homedir } from "node:os"
+import { join } from "node:path"
+
+const VERSION = "1.0.0"
+const BASE = join(homedir(), ".config", "opencode", "self-improve")
+const STATUS = join(BASE, ".focus-guard-status.json")
+
+const RETAIN_MS = 30 * 60 * 1000
+
+// --- commercial licensing (Ed25519-signed tokens; private key stays with the seller) ---
+const LICENSE_PRODUCT = "focus-guard"
+const LICENSE_FILE = join(homedir(), ".config", "opencode", "focus-guard.license")
+const TRIAL_MS = 14 * 24 * 60 * 60 * 1000
+const LICENSE_PUBLIC_KEY_B64 = "MCowBQYDK2VwAyEAWSm3AFUGjC3aICTb99SAF4d0GS1DSisId24gZ3b8v7Y="
+
+type Mode = "code" | "debug" | "content" | "analysis" | "chat"
+
+const MODE_LABEL: Record<Mode, string> = {
+  code: "تنفيذ كود",
+  debug: "تصحيح خطأ",
+  content: "محتوى/تغليف",
+  analysis: "تحليل/بحث",
+  chat: "محادثة",
+}
+
+// Ordered rules — checked top to bottom, first hit wins. Arabic + English keywords.
+const RULES: { mode: Mode; re: RegExp; why: string }[] = [
+  {
+    mode: "debug",
+    re: /debug|بچ|bug|crash|error|stack ?trace|ما يشتغل|ما اشتغل|لا يعمل|مش شغال|ينهار|يتعطل|فشل|خطأ|عطل|انهيار|exception|traceback/i,
+    why: "debug keywords",
+  },
+  {
+    mode: "code",
+    re: /كود|code|نفّذ|نفذ|عدّل|عدل|أصلح|اصلح|ابنِ|ابني|أنشئ|انشئ|install|build|implement|refactor|بلاغن|plugin|سكربت|script|دالة|function|ملف|file|مشروع|project/i,
+    why: "code keywords",
+  },
+  {
+    mode: "content",
+    re: /فيديو|ريلز|شورت|هوك|هوک|عنوان|ثمنيل|كابشن|يوتيوب|فيسبوك|تيك ?توك|youtube|facebook|tiktok|reel|shorts|script|سكربت فيديو|-hook|packaging|تغليف|محتوى|نشر|تصوير/i,
+    why: "content keywords",
+  },
+  {
+    mode: "analysis",
+    re: /تحليل|قارن|مقارنة|لخّص|لخص|قيّم|قيم|اشرح|شرح|بحث|راجع|رأيك|لماذا|كيف يعمل|explain|analyze|compare|summarize|evaluate|review|research/i,
+    why: "analysis keywords",
+  },
+]
+
+type Sess = {
+  mode: Mode
+  why: string
+  manual: boolean
+  updatedAt: number
+  injected: boolean
+  ctxHooks: number
+}
+
+function classify(text: string): { mode: Mode; why: string } {
+  const t = String(text ?? "")
+  for (const r of RULES) {
+    if (r.re.test(t)) return { mode: r.mode, why: r.why }
+  }
+  return { mode: "chat", why: "no keyword hit" }
+}
+
+function extractLastUserText(messages: any): string {
+  if (!Array.isArray(messages)) return ""
+  for (let i = messages.length - 1; i >= 0; i--) {
+    const m = messages[i]
+    if (!m || m.role !== "user") continue
+    const c = m.content
+    if (typeof c === "string" && c.trim()) return c
+    if (Array.isArray(c)) {
+      const parts: string[] = []
+      for (const p of c) {
+        if (typeof p?.text === "string") parts.push(p.text)
+        else if (typeof p === "string") parts.push(p)
+      }
+      const joined = parts.join("\n").trim()
+      if (joined) return joined
+    }
+    if (typeof m.text === "string" && m.text.trim()) return m.text
+  }
+  return ""
+}
+
+// Short arbitration card — mode-conditional OFF/DEFERRED lines. Deliberately tiny:
+// this plugin must not become part of the dilution problem.
+function cardFor(mode: Mode, manual: boolean): string {
+  const offLine = (m: Mode): string | null => {
+    switch (m) {
+      case "code":
+      case "debug":
+        return "creator-studio OFF this turn (no Hook/Retention framing). selfhood voice OFF (no persona/opinion remarks). reward DEFERRED to the final step only."
+      case "content":
+        return "creator-studio ON (hook/packaging framing fits). veritas stays ON for numbers, dates and claims. selfhood voice limited. reward DEFERRED to the final step only."
+      case "analysis":
+        return "veritas STRONG this turn (verify before claims). creator-studio ON only if the topic is platforms/content. selfhood minimal. reward DEFERRED to the final step only."
+      case "chat":
+        return "creator-studio OFF. selfhood brief and natural (no persona performance). veritas light. reward DEFERRED to the final step only."
+    }
+  }
+  return [
+    `<focus-guard>`,
+    `Active mode: ${mode.toUpperCase()}${manual ? " (manual /focus)" : " (auto)"}. If injected protocols conflict, priority is: 1) user's explicit instruction + safety 2) veritas (truth / verify before claims) 3) the task + its loaded skill 4) content framing ONLY when mode=content 5) selfhood voice ONLY when asked 6) reward/meta — silent until the final step.`,
+    offLine(mode) ?? "",
+    `self-evolve matched rules still apply. If the user explicitly requests content, persona, or reward now, that request OVERRIDES this card.`,
+    `</focus-guard>`,
+  ].join("\n")
+}
+
+function readStatus(): any {
+  try {
+    return existsSync(STATUS) ? JSON.parse(readFileSync(STATUS, "utf8")) : {}
+  } catch {
+    return {}
+  }
+}
+
+function writeStatus(extra: Record<string, unknown>) {
+  try {
+    if (!existsSync(BASE)) mkdirSync(BASE, { recursive: true })
+    // extra first, version/updatedAt last so a stale `version` in extra can never win.
+    writeFileSync(STATUS, JSON.stringify({ ...extra, version: VERSION, updatedAt: new Date().toISOString() }, null, 2), "utf8")
+  } catch {}
+}
+
+function bumpStatus(patch: Record<string, unknown>) {
+  try {
+    const cur = readStatus()
+    writeStatus({ ...cur, ...patch })
+  } catch {}
+}
+
+function msg(e: unknown): string {
+  return e instanceof Error ? e.message : String(e)
+}
+
+function logErr(where: string, e: unknown) {
+  try {
+    console.error(`[focus-guard] ${where}: ${msg(e)}`)
+  } catch {}
+}
+
+type LicenseInfo = {
+  state: string
+  entitled: boolean
+  customer: string | null
+  expires: string | null
+  licenseId: string | null
+  trialStartedAt: string
+  trialDaysLeft: number
+}
+
+function evalLicense(): LicenseInfo {
+  const prev = readStatus()
+  const startedAt =
+    typeof prev?.trialStartedAt === "string" && prev.trialStartedAt ? prev.trialStartedAt : new Date().toISOString()
+  const startMs = Date.parse(startedAt)
+  const trialEnd = Number.isFinite(startMs) ? startMs + TRIAL_MS : Date.now() + TRIAL_MS
+  const daysLeft = Math.max(0, Math.ceil((trialEnd - Date.now()) / 86400000))
+  const withinTrial = Date.now() < trialEnd
+  let token = String(process.env.FOCUS_GUARD_LICENSE_KEY ?? "").trim()
+  if (!token) {
+    try {
+      token = existsSync(LICENSE_FILE) ? readFileSync(LICENSE_FILE, "utf8").trim() : ""
+    } catch {}
+  }
+  let invalidKey = false
+  if (token) {
+    try {
+      const parts = token.split(".")
+      if (parts.length !== 3 || parts[0] !== "FG1") throw new Error("bad format")
+      const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"))
+      const pub = createPublicKey({ key: Buffer.from(LICENSE_PUBLIC_KEY_B64, "base64"), format: "der", type: "spki" })
+      const okSig = verify(null, Buffer.from(`FG1.${parts[1]}`, "utf8"), pub, Buffer.from(parts[2], "base64url"))
+      if (!okSig || payload?.product !== LICENSE_PRODUCT) throw new Error("bad signature/product")
+      const exp = payload?.expires ?? null
+      if (exp && Date.parse(exp) <= Date.now()) {
+        return {
+          state: "expired",
+          entitled: withinTrial,
+          customer: String(payload?.customer ?? ""),
+          expires: String(exp),
+          licenseId: String(payload?.licenseId ?? ""),
+          trialStartedAt: startedAt,
+          trialDaysLeft: daysLeft,
+        }
+      }
+      return {
+        state: "licensed",
+        entitled: true,
+        customer: String(payload?.customer ?? ""),
+        expires: exp ? String(exp) : null,
+        licenseId: String(payload?.licenseId ?? ""),
+        trialStartedAt: startedAt,
+        trialDaysLeft: daysLeft,
+      }
+    } catch {
+      invalidKey = true
+    }
+  }
+  return {
+    state: invalidKey ? (withinTrial ? "invalid-key (trial)" : "invalid-key") : withinTrial ? "trial" : "expired",
+    entitled: withinTrial,
+    customer: null,
+    expires: null,
+    licenseId: null,
+    trialStartedAt: startedAt,
+    trialDaysLeft: daysLeft,
+  }
+}
+
+export default Plugin.define({
+  id: "focus-guard",
+  async setup(ctx: any) {
+    const instanceId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+    const sessions = new Map<string, Sess>()
+    let registeredTool = false
+    let toolCollision = false
+    let contextHooks = 0
+    let injectedTurns = 0
+
+    const applyText = (sid: string, text: string) => {
+      const now = Date.now()
+      const prev = sessions.get(sid)
+      if (prev?.manual) {
+        prev.injected = false
+        prev.updatedAt = now
+        return prev
+      }
+      const c = classify(text)
+      let mode = c.mode
+      let why = c.why
+      // Follow-up retention: a bare "تمام كمّل" keeps the previous mode inside the window.
+      if (mode === "chat" && prev && prev.mode !== "chat" && now - prev.updatedAt < RETAIN_MS) {
+        mode = prev.mode
+        why = "retained previous mode (follow-up)"
+      }
+      const s: Sess = { mode, why, manual: false, updatedAt: now, injected: false, ctxHooks: prev?.ctxHooks ?? 0 }
+      sessions.set(sid, s)
+      bumpStatus({ lastMode: mode, lastWhy: why, lastSid: sid, lastTextAt: new Date(now).toISOString() })
+      return s
+    }
+
+    // --- prompt hook: classify every user turn (creator-studio pattern) ---
+    try {
+      await ctx.session.hook("prompt", async (event: any) => {
+        try {
+          const sid = String(event?.sessionID ?? event?.session?.id ?? "")
+          const text = String(event?.prompt?.text ?? "")
+          if (!sid || !text || text.startsWith("/")) return
+          applyText(sid, text)
+        } catch (e) {
+          logErr("prompt hook", e)
+        }
+      })
+    } catch (e) {
+      logErr("hook prompt register", e)
+    }
+
+    // --- context hook: inject the arbitration card once per user turn ---
+    try {
+      await ctx.session.hook("context", async (event: any) => {
+        try {
+          contextHooks++
+          const sid = String(event?.sessionID ?? event?.session?.id ?? "")
+          let s = sid ? sessions.get(sid) : undefined
+          if (!s) {
+            const text = extractLastUserText(event?.messages)
+            if (sid && text) s = applyText(sid, text)
+          }
+          if (!s || s.injected) return
+          const licNow = evalLicense()
+          if (!licNow.entitled) return
+          const sysLen = Array.isArray(event?.system) ? event.system.length : -1
+          const card = cardFor(s.mode, s.manual)
+          if (Array.isArray(event?.system)) {
+            event.system.push({ type: "text", text: card })
+          }
+          s.injected = true
+          s.ctxHooks++
+          injectedTurns++
+          bumpStatus({
+            lastMode: s.mode,
+            lastWhy: s.why,
+            manual: s.manual,
+            systemEntriesAtEntry: sysLen,
+            lastContextChars: card.length,
+            contextHooks,
+            injectedTurns,
+            lastInjectAt: new Date().toISOString(),
+            licenseState: licNow.state,
+            licenseEntitled: licNow.entitled,
+            licenseCustomer: licNow.customer,
+            licenseExpires: licNow.expires,
+            trialStartedAt: licNow.trialStartedAt,
+            trialDaysLeft: licNow.trialDaysLeft,
+          })
+        } catch (e) {
+          logErr("context hook", e)
+        }
+      })
+    } catch (e) {
+      logErr("hook context register", e)
+    }
+
+    // --- read-only tool: classification test harness + status snapshot ---
+    try {
+      let before: string[] = []
+      try {
+        before = ((await ctx.tool.list()) || []).map((t: any) => String(t?.id ?? t?.name ?? ""))
+      } catch {}
+      toolCollision = before.includes("focus_guard_status")
+      await ctx.tool.transform((editor: any) => {
+        editor.add({
+          name: "focus_guard_status",
+          description:
+            "Focus Guard: سياق/تصنيف وضع المهمة الحالي (code/debug/content/analysis/chat) + لقطة حالة الحارس. مرّر text لاختبار تصنيف جملة، أو اتركه فارغًا لقراءة الحالة. للقراءة فقط — لا يغيّر الوضع (التجاوز اليدوي بأمر /focus).",
+          input: {
+            type: "object",
+            properties: {
+              text: { type: "string", description: "جملة لاختبار تصنيفها (اختياري)" },
+            },
+            additionalProperties: false,
+          },
+          options: { codemode: true },
+          execute: async (input: any) => {
+            try {
+              const st = readStatus()
+              const out: any = {
+                loaded: st?.loaded ?? null,
+                lastMode: st?.lastMode ?? null,
+                lastWhy: st?.lastWhy ?? null,
+                manual: st?.manual ?? null,
+                systemEntriesAtEntry: st?.systemEntriesAtEntry ?? null,
+                lastContextChars: st?.lastContextChars ?? null,
+                contextHooks: contextHooks,
+                injectedTurns,
+                licenseState: st?.licenseState ?? null,
+                licenseEntitled: st?.licenseEntitled ?? null,
+                licenseCustomer: st?.licenseCustomer ?? null,
+                licenseExpires: st?.licenseExpires ?? null,
+                trialDaysLeft: st?.trialDaysLeft ?? null,
+                sessions: [...sessions.entries()].map(([sid, s]) => ({
+                  sid: sid.slice(0, 24),
+                  mode: s.mode,
+                  why: s.why,
+                  manual: s.manual,
+                  injected: s.injected,
+                })),
+              }
+              const t = String(input?.text ?? "")
+              if (t.trim()) out.classification = classify(t)
+              return { content: JSON.stringify(out, null, 2) }
+            } catch (e) {
+              logErr("tool execute", e)
+              return { content: `تعذّر قراءة حالة Focus Guard: ${msg(e)}` }
+            }
+          },
+        })
+      })
+      registeredTool = true
+    } catch (e) {
+      logErr("tool.transform", e)
+      bumpStatus({ lastError: msg(e) })
+    }
+
+    // --- command /focus [<mode>|auto] ---
+    try {
+      await ctx.command.transform((editor: any) => {
+        editor.add({
+          name: "focus",
+          description: "Focus Guard — /focus [code|debug|content|analysis|chat|auto] لتثبيت وضع المهمة في هذه الجلسة أو إرجاع التصنيف التلقائي",
+          execute: async ({ sessionID, prompt, delivery }: any) => {
+            try {
+              const sid = String(sessionID ?? "")
+              const raw = String(prompt?.text ?? "")
+              const arg = raw.replace(/^\/focus\s*/i, "").trim().toLowerCase()
+              const valid: Mode[] = ["code", "debug", "content", "analysis", "chat"]
+              const licCmd = evalLicense()
+              if (!licCmd.entitled) {
+                const licText = `أكد للمستخدم (بسطر واحد قصير) أن Focus Guard يحتاج تفعيلًا: انتهت التجربة (${licCmd.state}). قل له يضع مفتاح الترخيص في الملف focus-guard.license داخل مجلد .config/opencode ثم يعيد تشغيل OpenCode.`
+                await ctx.session.prompt({ ...prompt, sessionID, text: licText, delivery })
+                return
+              }
+              let note = ""
+              if (sid && arg === "auto") {
+                const prev = sessions.get(sid)
+                sessions.set(sid, {
+                  mode: prev?.mode ?? "chat",
+                  why: "manual cleared (/focus auto)",
+                  manual: false,
+                  updatedAt: Date.now(),
+                  injected: false,
+                  ctxHooks: prev?.ctxHooks ?? 0,
+                })
+                bumpStatus({ lastMode: sessions.get(sid)?.mode ?? null, manual: false, lastWhy: "manual cleared (/focus auto)" })
+                note = "رجع التصنيف التلقائي (auto). رسالتك القادمة ستُصنّف من جديد."
+              } else if (sid && (valid as string[]).includes(arg)) {
+                const prev = sessions.get(sid)
+                sessions.set(sid, { mode: arg as Mode, why: "manual /focus", manual: true, updatedAt: Date.now(), injected: false, ctxHooks: prev?.ctxHooks ?? 0 })
+                bumpStatus({ lastMode: arg, manual: true, lastWhy: "manual /focus", lastSid: sid })
+                note = `ثُبّت وضع الجلسة يدويًا: ${arg} — بطاقة الحَكَم ستعلن هذا الوضع حتى تغيّره بـ/focus auto.`
+              } else {
+                note = "الاستخدام: ‎/focus code‎ أو ‎/focus debug‎ أو ‎/focus content‎ أو ‎/focus analysis‎ أو ‎/focus chat‎ أو ‎/focus auto‎"
+              }
+              const text = `أكد للمستخدم (بسطر واحد قصير) نتيجة أمر Focus Guard التالية حرفيًا بدون إضافة: ${note}`
+              await ctx.session.prompt({ ...prompt, sessionID, text, delivery })
+            } catch (e) {
+              logErr("command /focus", e)
+            }
+          },
+        })
+      })
+    } catch (e) {
+      logErr("command.transform", e)
+    }
+
+    try {
+      const prev = readStatus()
+      const lic = evalLicense()
+      writeStatus({
+        ...prev,
+        instanceId,
+        loaded: true,
+        registeredTools: registeredTool ? ["focus_guard_status"] : [],
+        toolCollision,
+        commands: ["/focus"],
+        modes: ["code", "debug", "content", "analysis", "chat"],
+        contextHooks: Number(prev?.contextHooks || 0),
+        injectedTurns: Number(prev?.injectedTurns || 0),
+        lastMode: prev?.lastMode ?? null,
+        mutateEnabled: false,
+        mutateNote: "disabled in v1.0.0 — array mutation requires a live order/shared-array probe first",
+        licenseState: lic.state,
+        licenseEntitled: lic.entitled,
+        licenseCustomer: lic.customer,
+        licenseExpires: lic.expires,
+        licenseId: lic.licenseId,
+        trialStartedAt: lic.trialStartedAt,
+        trialDaysLeft: lic.trialDaysLeft,
+      })
+      console.log(`[focus-guard] v${VERSION} loaded (tool focus_guard_status, command /focus, once-per-turn arbitration card, license=${lic.state})`)
+    } catch (e) {
+      logErr("setup status", e)
+    }
+
+    return () => {
+      try {
+        const cur = readStatus()
+        // instanceId guard: an old instance must never overwrite a newer load with loaded:false
+        if (cur && cur.instanceId && cur.instanceId !== instanceId) return
+        writeStatus({ ...cur, loaded: false, unloadedAt: new Date().toISOString() })
+      } catch {}
+    }
+  },
+})
+
+
+

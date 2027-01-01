@@ -16,6 +16,7 @@ Content-creator copilot for YouTube / Facebook videos, scripts, editing, transit
   - A compact quick card for the detected task (hooks, short/long script, editing, transitions, packaging, analysis, plan).
 - **Tool `creator_playbook`** — load the full playbook on demand: `hooks`, `script-short`, `script-long`, `editing`, `transitions` (13 transition types with when/how/length/sound), `packaging-youtube`, `packaging-facebook`, `analysis`, `plan`, `ideation`, or `all` for the index.
 - **Command `/creator <brief>`** — guided workflow: detect platform/format, load matching skills, call `creator_playbook`, deliver hooks + timestamped script/shot list + edit notes + packaging + next step.
+- **Dependency check (`creator_playbook` `task: "deps"` or `/creator deps`)** — read-only probe: reports that this plugin itself requires **no external binary or npm package** (playbook/prompt-only), and lists optional routed tools (`ffmpeg`, `ffprobe`, Remotion in the current project, installed creator skills). Nothing is installed, executed, or modified.
 
 ## Remove
 

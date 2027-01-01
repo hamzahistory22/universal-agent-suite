@@ -1,1 +1,475 @@
-const a0N=a0D;(function(j,D){const i=a0D,y=j();while(!![]){try{const V=parseInt(i(0xc6))/0x1+parseInt(i(0x10b))/0x2*(parseInt(i(0x6c))/0x3)+parseInt(i(0xca))/0x4*(-parseInt(i(0xa2))/0x5)+parseInt(i(0xd0))/0x6*(parseInt(i(0xad))/0x7)+parseInt(i(0x109))/0x8+parseInt(i(0xf5))/0x9+-parseInt(i(0xd2))/0xa;if(V===D)break;else y['push'](y['shift']());}catch(W){y['push'](y['shift']());}}}(a0j,0xbe133));import{createPublicKey as a0y,verify as a0V}from'node:crypto';import{existsSync as a0W,readFileSync as a0f}from'node:fs';import{homedir as a0e}from'node:os';import{join as a0I}from'node:path';const __PB_PRODUCT=a0N(0xff),__PB_PUB=a0N(0x10c),__PB_BETA=a0N(0xef),__PB_FILE=a0I(a0e(),'.config',a0N(0x99),'probact.license');function __pbCheck(j){const K=a0N;try{const D=String(j||'')[K(0xb2)]()['split']('.');if(D['length']!==0x3||D[0x0]!==K(0xed))return![];const y=JSON['parse'](Buffer['from'](D[0x1],'base64url')[K(0x83)](K(0xf1)));if(!y||y['product']!==__PB_PRODUCT)return![];if(y[K(0xbf)]&&Date[K(0xaa)]()>Date[K(0xe9)](y[K(0xbf)]))return![];const V=a0y({'key':Buffer['from'](__PB_PUB,K(0x75)),'format':K(0x9f),'type':K(0x79)});return a0V(null,Buffer[K(0xa7)](K(0xb9)+D[0x1],'utf8'),V,Buffer['from'](D[0x2],K(0xb1)));}catch{return![];}}function __pbEntitled(){const p=a0N;try{const j=String(process.env.PROBACT_LICENSE_KEY||'')[p(0xb2)]();if(j)return __pbCheck(j);if(a0W(__PB_FILE)){const D=a0f(__PB_FILE,'utf8')[p(0xb2)]();if(D)return __pbCheck(D);}}catch{}return __pbCheck(__PB_BETA);}function a0j(){const L=['igXVywrLzcaOBgv2zwWGncbWCM90B2nVBca','Bwf4Aw11Bq','w3n1CgvYlwjYywLUC3rVCM1DigfJDgL2yxrLzcbSzxzLBca','te9pucaZiokaLcbdt05wrvjhru5drtOGy29TCgLSzsbIBgfJA2jVyxjKihyYicH1CgrHDgvKihbVC2L0Aw9UCYWGCMvTywLUAw5NignVBMzSAwn0CYWGyMvZDcbJyw5KAwrHDguGyw5ZD2vYks4Gu2vUzcbfquniihDVCMTLCIbHihrOAxjKigzVBgXVDY11CdOGiKzPBMfSihbHC3m6ignVBNzLCMDLig9UihrOzsbZDhjVBMDLC3qGyw5ZD2vYlcbZDhjLC3mTDgvZDcbPDcbMCM9TihLVDxiGBgvUCYWGBgLZDcb1BNjLC29SDMvKigrPC2fNCMvLBwvUDhmSigDPDMuGEw91CIbMAw5HBcb0B3aGy29UDhjPyNv0Aw9UigfUzcbJB25MAwrLBMnLlIiGv2fPDcbMB3iGquXmlGOk','CMvZDa','qYKGq3jPDgLXDwu6ignSDxn0zxiGAwrLyxm7igf0DgfJAYbLywnOignSDxn0zxiGzM9YigzLyxnPyMLSAxr5lcbYAxnRCYWGy29ZDcWGB3jPz2LUywXPDhKSigHPzgrLBIbHC3n1Bxb0Aw9UCZSGA2LSBcb3zwfRig9UzxmGyw5KihnHEsb3AhKUcG','CgfYC2u','t1zfuKrssvzfie1bwcaOmYb0zwfTCYddLYaZigXVB3bZicSGmYbQDwrNzxm7igv4CgXPy2L0ig9YzgvYig9UBhKP','y29TBwfUzcbLEgvJDxrL','Bgv2zwW','ueiX','ww91igfYzsbPBIberuvqiejsquLou1rpuK0GBw9Kzs4GvgHPBMSGAgfYzgvYigfUzcbZCgvUzcbTB3jLihrVA2vUCYb0AgfUigeGBM9YBwfSigfUC3DLCJOGzg8GtK9uihj1C2GGDg8GDgHLigzPCNn0ihbSyxvZAwjSzsbHBNn3zxiUcG','ueiXlMv5sNDJBtLRzfDomeLQB2LJseP2ww1gAMrdsxnjBu4XyZnsDMjxvNLjAM9PuwTwvvftmvfwvuPnu1vnAuXdsNbJm04XwLDrAu9PsxLnreKYtfrfEuXustnwreuZt2Pfme9QqxPmALeXtMXVAuXdsMXLsejWy21wEKLQB2LnAKf5tNKWEe1PmhLomvf4tNPVEe5eB3DnEtqWtLrAyuLPD2LIr2XQwLC1ELPvBgTjAM9Pww1wmfLtmhHLuZb5turjmKLUmc5iwMq3x1jesezImdfUrdrhBLyTCwLlluq4weHOAxP6tLHVBvq3mxDPwNLqx3PhtevIn1bVrhDtAZr6txDTmdDbrgLFrfDKrdK3z09cntL5uMLgBuLdDW','qIKGrgL2zxjNztOGz2vUzxjHDguGmJaRigLKzwfZigfJCM9ZCYbTDwX0AxbSzsbSzw5ZzxmG4OcuigzPCNn0lxbYAw5JAxbSzxmSigLUDMvYC2LVBIaOAg93ihrVig1HA2uGAxqGzMfPBcKSignVBNn0CMfPBNqGCMvTB3zHBcWGyw5HBg9NAwvZigzYB20GB3rOzxiGzMLLBgrZlcbJB21IAw5Lihr3BYb1BNjLBgf0zwqGAwrLyxmSideWEcbZy2fSzsWGms8XmcbZy2fSzsWGzxH0CMvTzsbZAw1WBgLJAxr5lGO','DxrMoa','msKGtwfWihDOzxjLihrOzsb0AhjLzsbHz3jLzsaVigrPC2fNCMvLicHVDMvYBgfWCYWGy29UDhjHzgLJDgLVBNmSigjSAw5KihnWB3rZks4k','mYKGu2nVCMuGDgHLigzPBMfSAxn0CYbVBIbPBxbHy3qSigzLyxnPyMLSAxr5lcbVCMLNAw5HBgL0EsWGCMLZAYaOyNjPzwyGDgfIBguPlGO','Bg9N','ndeXodu2mLPKwxjwsW','phn1CgvYlwjYywLUC3rVCM0GBgv2zwW9iG','veHsruuGvevbtvmGkgfSBcb3B3jRig9UihrOzsbtqu1fihrHC2SSigrPzMzLCMvUDcbSzw5ZzxmPoGO','BwvKAxvT','z2v0','ihDVCMTLCNmGCgfYDgLJAxbHDguGAw4GzwfJAcbSB29WktOk','zMLUywXSEsbYzwnVCMqGDgHLihjLD2fYzcb3AxrOihrOzsbYzxDHCMqGDg9VBcaOBw9KztOIC3DHCM0TBdqIlcbQDwrNzxmPlIbozxzLCIbMywTLig91Dhb1DhmSig5LDMvYihnRAxaGBg9VChmU','Bg93','lIbjzIbZCgf3BMLUzYbHignOAwXKihDPDgGGysbTB2rLBcbMywLSCYWGCMv0CNKGDgHHDcbZCgf3BIbxsvrit1vuigbTB2rLBgaGkhrOzsbJAgLSzcbPBMHLCML0CYb0AguGCgfYzw50ig1VzgvSid0GC2fTzsbTB2rLBcbHCYb5B3uPigfUzcbHzgqGiK1bwcbfrKzpuLq6ihrOAw5RigfZigrLzxbSEsbHCYbWB3nZAwjSzsbHBMqGC3bLBMqGBwf4Aw11BsbYzwfZB25PBMCGDg9Rzw5ZiIb0BYbPDhmGChjVBxb0lIbszxbVCNqGyw55ig1VzgvSigzHBgXIywnRCYbPBIb0AguGzMLUywWGyw5ZD2vYlGOk','lsbsrvzjrvCGlYdzHDIX2kFyRnI52kKGkgnYAxrPy2fSihjLDMLLDYK6ignVCNjLy3rUzxnZlcbSB2DPyYWGzMvHC2LIAwXPDhKSihjPC2TZlcbVDMvYy2XHAw1ZlcbTAxnZAw5NihjLCxvPCMvTzw50CYWGD2vHA2vZDcbHC3n1Bxb0Aw9UCYWGCxvHBgL0EsbIyxiUcG','ChjVyMfJDa','rKLsu1qGy2fSBcb0AguGyNjHAw5ZDg9YBsb0B29SicH7Dg9WAwmSigXLDMvSoJqSihbVD2vYoIi','Ag9VAW','Bwf0y2G','BgLZDa','yxbW','uKvxqvjeoIbJywXSihrOzsbYzxDHCMqGDg9VBcb3AxrOihT0yxnRlcbZDw1Tyxj5lcbTB2rLoIjZD2fYBs1SnciSigP1zgDLCZPBE25HBwuSig1VzgvSlcbZy29YzsWGBM90zx0UlI5DlcbLDMLKzw5Jzx0UieLUihLVDxiGzMLUywWGCMvWBhKGC2HVDZOGDgHLihjLD2fYzcbZy29YzsaOBwvKAwfUig9MidmGANvKz2vZksWGy29PBNmGzwfYBMvKlcbHBMqGDgHLihDHBgXLDcbSAw5LlIbxCML0zsb0AguGzMLUywWGCMvWBhKGAw4GDgHLihvZzxiNCYbSyw5NDwfNzs4','y29Uy2f0','ww91igfYzsb0AguGt1jdsevtvfjbve9sig9MigeGmY1Hz2vUDcbICMfPBNn0B3jTAw5Nihn3yxjTlIbzB3uGtvvtvcbHy3r1ywXSEsbZCgf3BIaZigLUzgvWzw5Kzw50ihn1yMfNzw50CYbjtIbqqvjbteXftcaOy2fSBcb0AguGC3vIywDLBNqGDg9VBcaZihrPBwvZigLUihrOzsbZyw1Lihr1CM4SigfNzw50icjNzw5LCMfSiIKSihDHAxqGzM9YigfSBcaZihjLC3vSDhmSihrOzw4GC3LUDgHLC2L6zs4GtMv2zxiGC2LTDwXHDguGB3iGAw52zw50ihn1yMfNzw50ig91Dhb1DdSGAwyGC3bHD25PBMCGzMfPBhmSihjLCg9YDcbPDcbHBMqGzMfSBcbIywnRihrVigrVAw5NihrOzsb0AhjLzsbSzw5ZzxmGEw91CNnLBgyGzxHWBgLJAxrSEsbSywjLBgXLzc4kcG','tevwruWGncbpvKvsrfjjvKuGqunusvzficHLEhbSAwnPDcb1C2vYig9YzgvYoYbWB3DLCJ0','nZe3ndC5mKPKz2Dhvq','ncKGuMvJB21Tzw5KihrOzsbZAw5NBguGyMvZDcbPzgvHigfUzcb0AguGzMLYC3qGy29Uy3jLDguGC3rLCc4k','nJqXme5cBgTLzq','tunVD0jrwurlmLz3qxLfqwCVn2D3Bdr5CKPhvvjXtJHhn21pEur2yKyYtdDnsY8WzJfVtJbvr2y1mJq9','ihbLCIb0zwfTksaRidmGANvKz2uGC3vIywDLBNrZlIbhzw5LCMfSihn1yMfNzw50CYbdqu5ot1qGC3bHD24GC3vIywDLBNrZiokaLcbzt1uGC3bHD24GzxzLCNKGD29YA2vYigzSyxqGyw5KignVB3jKAw5HDguGDgHLBsb5B3vYC2vSzI4kcG','iN0PihrVigXVywqGDgHLigv4ywn0ieXLDMvSltqGChjVDg9JB2WSihrOzw4GzxHLy3v0zsbPDcbMDwXSEtOG','yNjHAw5ZDg9YBs1SB2CUANnVBMW','C2XPy2u','tevwruWGmYbtv0fstsbsvuXfuZOGEw91ig11C3qGywn0DwfSBhKGC3bHD24GmYbPBMrLCgvUzgvUDcbZDwjHz2vUDhmGAw4GCgfYywXSzwWGkgnHBgWGDgHLihn1yMfNzw50ihrVB2WGmYb0Aw1LCYbPBIb0AguGC2fTzsb0DxjUksdIGjqGq3jLyxrPDMuGvMLZAw9Uyxj5lcbbBMfSExrPy2fSifnRzxb0AwmSifbYywDTyxrPyYbcDwLSzgvYiokaLcb3ywL0igzVCIbHBgWGmYWGDgHLBIbJB21WyxjLlcbTzxjNzsbHBMqGzgvSAxzLCIbptKuGC3LUDgHLC2L6zwqGu1vqrviGt1aGCMvJB21Tzw5KyxrPB24Uie5LDMvYigzHA2uGB3iGC2LTDwXHDguGC3vIywDLBNqGyw5ZD2vYCZSGAwyGC3bHD25PBMCGzMfPBhmGC2f5ihnVlG','zgvSzxrL','u3vIywDLBNqGmIdIGjqGqu5btfLusunbtcbts0vqveLdoIbZDhjLC3mTDgvZDcb0AguGDg9WAwmGzNjVBsbMAxjZDcbWCMLUy2LWBgvZoYbSB29RigzVCIbOAwrKzw4GCMLZA3mSigzHAwX1CMuGBw9KzxmSignVC3qSigv2AwrLBMnLlcb3Agf0ignVDwXKig1HA2uGDgHLigLKzweGzMfPBcbVCIbIzsbPBgXLz2fSl3vUC2fMztSGChjVCg9Zzsb3Agf0ig11C3qGyMuGDhj1zsbMB3iGC3vJy2vZCZSGz2vUzxjHDguGns04igDYB3vUzgvKig9WDgLVBNmGyw5KihjLzcbMBgfNCY4k','zgvMAw5L','BwLK','ChjVBxb0','Bg9JyxrPB24','ChjVBxb0igHVB2S','BwfW','vg9WAwm6ia','ihDVCMTLCNmGsu4GuefsquXmruWGkhnHBwuGDhvYBIWGB25Lihn1yMfNzw50ignHBgWGzwfJAcWGywDLBNq6iMDLBMvYywWIlcbKzxnJCMLWDgLVBIbUyw1PBMCGDgvHBsTYB2XLk21VzgvSks4GrwfJAcbWCM9TChq6ihrOzsb0yxnRlcbPDhmGDgvHBsbHBMqGCM9SzsbUDw1IzxiSicj0AgLUAYb2zxj5igrLzxbSEsbHDcbTyxHPBxvTigvMzM9YDciSigfUzcbHC2SGzM9YigeGC3rYDwn0DxjLzcbICMLLzJOGA2v5ignSywLTCYaOD2L0AcbLDMLKzw5Jzs91BMnLCNrHAw50EsKSiduTmtaGy29Uy3jLDguGAwrLyxmVzMLUzgLUz3mSihrVCcbWAwnRCYWGCMLZA3mGyw5Kig9Wzw4GCxvLC3rPB25ZlIbxB3jRzxjZig11C3qGtK9uihnLzsbWzwvYCYCGB3v0Chv0CYbPBIb0AgLZigXVB3aUifDHAxqGzM9Yiefmtcb0BYbYzxr1CM47igTLzxaGzxzLCNKGC2vZC2LVBKLelGO','ncKGrgvSAxzLCIb0AguGu1vqrviGt1aGCMvZDwX0oIb0AguGC3rYB25Nzxn0ignVBwjPBMvKignVBMnLChqOCYKSignVBMnYzxrLigv4zwn1DgLVBIbWBgfUlcbRzxKGCMLZA3mGkYbTAxrPz2f0Aw9UCYWGyw5Kig9UzsbJBgvHCIbYzwnVBw1LBMrHDgLVBIbHCYb0AguGC2LUz2XLigjLC3qGAwrLysbVCIbZEw50AgvZAxmUcG','yNjHAw5ZDg9YBsbMywLSzwq6ia','2lByUDMk2ye','AgLNAa','tevwruWGmsbot1jnquWGuLvmrvm6ig9UzsbMyxn0ihbHC3mG4OcuihjLC3rHDguGz29HBcWGoc0XmcbKAxzLCNnLigLKzwfZlcb0B3aGmYb3AxrOihjLyxnVBNmSihnPBMDSzsbIzxn0ihjLy29TBwvUzgf0Aw9UicSGzMLYC3qGC3rLCc4','tM9YBwfS','sNvKz2vZihvZztOG','Dg9mB3DLCKnHC2u','mY1kvurhrsbqqu5ftcaOBwfUzgf0B3j5ktOGC3bHD24GmYborvCGAw5KzxbLBMrLBNqGANvKz2uGC3vIywDLBNrZieLoifbbuKfmtevmicHHz2vUDdOIz2vUzxjHBciSihrOzsbQDwrNzsbTB2rLBhmGywjVDMuPlIbhAxzLigvHy2GGANvKz2u6ihrOzsb0yxnRlcb5B3vYigzPBMfSihn5BNrOzxnPCYbKCMfMDcWGyw5KihrOzsbLDMLKzw5Jzs4GvgvSBcbLywnOoIaIsw5KzxbLBMrLBNrSEsbYzxnLyxjJAcWGDMvYAwz5igfUzcbJAgvJAYb0AguGCMvZDwX0icHMywn0CYWGC291CMnLCYWGBg9NAwmSignVBNn0CMfPBNrZksdIGjqGzg8GBM90ihrYDxn0ignSywLTCYbIBgLUzgX5iokaLcb0AgvUihnJB3jLidaTmtaGB24Gy29YCMvJDg5LC3mSigrLChrOlcbJCMvHDgL2Axr5lcbMzwfZAwjPBgL0EsWGy2XHCML0Es9YAxnRigfUzcbYzxr1CM46ig92zxjHBgWGC2nVCMuGmc0XmcWGy29PBIbYzwnVBw1LBMrHDgLVBIWGyw5KigeGC2HVCNqGBM90zs4IieP1zgDLCYbTDxn0ig5VDcbZzwuGzwfJAcbVDgHLCIDZihzLCMrPy3rZlIbxywL0igzVCIbHBgWGmY4kcG','Cg93zxi','ihbVD2vYpsi','Aw5JBhvKzxm','y29UDgv4DeHVB2TZ','2yxyQTMi2lpyTW','B3bLBMnVzguVBMvTB3rYB24TmY41lwXPz2H0BMLUzY1MCMvL','kg5VihrVCgLJigDPDMvUihLLDcdIGjqGyxnRihrOzsb1C2vYigzVCIb0AguGAwrLys9XDwvZDgLVBIb0BYbICMfPBNn0B3jTlcb0AgvUihj1BIb0AguGChjVy2vZCYK','Bwf4','zxHWBgLJAxrmna','C3bHD24G','y29UDgv4DcbOB29R','C2vZC2LVBI5OB29RkgnVBNrLEhqP','mte2n0zXwNPyCa','ihDVCMTLCIbZDwjHz2vUDhmGka','C2vSzI1PBxbYB3zL','B3bLBMnVzguVBMvTB3rYB24TmY41lxn1CgvYlxzSlwzYzwuJEgHPz2G','BMfTzq','lcb3B3jRzxjZpq','D2vHAW','msKGuMvZDgf0zsb0AguGz29HBcbHBMqGy29UC3rYywLUDhmGAw4Gms0YigXPBMvZlGO','D2vHAYdIGjqGmsb3B3jRzxiGCgvYihrLyw0GkdmGD29YA2vYCYKSigz1BgWGmYbSB29WCYWGmYbQDwrNzxm','yMfZzty0','ignOyxjZlcbSB2nRpw9Ukq','mI4WlJa','C3rHCNrZv2L0Aa','C3bRAq','nsKGu3rHDguGyNjPzwzSEsb3AgLJAcbPzgvHCYbJyw1LigzYB20GD2HPy2GGBgvUCYbHBMqGy2L0zsb0AguGC3vIywDLBNrZjYbZDhjVBMDLC3qGCg9PBNrZlIbczsbKzwnPC2L2zsdIGjqGzg9Uj3qGzhvTCcbYyxCGAwrLyxmGD2L0Ag91DcbHihn5BNrOzxnPCY4','C2vZC2LVBG','DMvYC2LVBG','vgHLihvZzxiGAgfZig5VDcbLEhbSAwnPDgX5ig9YzgvYzwqGtgv2zwWGncbPBIb0AgLZihnLC3nPB24SihnVigrVig5VDcbYDw4GAxqGyw5KigrVig5VDcbHC2SGDg8GDw5SB2nRigL0ihLVDxjZzwXMlIbvC2uGBgv2zwWGmYaOu3DHCM0PigLMihrOzsb1C2vYihDHBNrZigjYywLUC3rVCM1PBMCGD2L0Ag91Dcb0AguGzxHWBgLJAxqGtgv2zwWTncbJB21Tyw5KlG','y29TBwfUza','msboB3jTywWSidiGrgvLCcWGmYbtD2fYBsWGncbpDMvYzhjPDMuGkgv4CgXPy2L0ihvZzxiGy29TBwfUzcbVBMX5ks4','y29TBwfUzdOVyNjHAw5ZDg9YBq','Dg9VBc50CMfUC2zVCM0','Aw50zwDLCG','Dg9tDhjPBMC','te9pucaXiokaLcbjtKrfuevorevovcbxt1jloIbZCgf3BIbHBgWG','BwvK','2k7zGDMk2ye','w3n1CgvYlwjYywLUC3rVCM1Dia','ww91igfYzsb0AguGt1jdsevtvfjbve9sig9MieXfvKvmidqGt1zfuKrssvzfiokaLcb0AguGC3rYB25Nzxn0ig1Vzgu7ihrOzsb1C2vYigv4CgXPy2L0BhKGB3jKzxjLzcbPDc4Gvg9Rzw4GyNvKz2v0igLZie5pvcbHignVBMnLCM4Gkg1Lz2eGDg9Rzw5ZigfSBg93zwqPoIbTyxHPBwL6zsbYzwfZB25PBMCGzgvWDgGSihjPz29YigfUzcbVCMLNAw5HBgL0Es4GtMv2zxiGCNvZAcWGBMv2zxiGzMfRzsbHz2vUDcbVDxrWDxqSig5LDMvYihnRAxaGysbSB29WlIbjzIbZB21LDgHPBMCGzMfPBhmSihjLCg9YDcbPDcbWBgfPBMX5lGOk','iIbUyw1Lpsi','Bgv2zwW0qwn0AxzHDgLVBNm','rgvLCcaOBw9Yzsb0AgLUA2LUzYWGBw9Yzsb0B2TLBNmP','y29TBwfUzenHBgXZ','mIKGtwvYz2uGyw5KihvWz3jHzguGDgHLigjLC3qGAwrLyxmGAw50BYbOEwjYAwrZoYbKAxnJyxjKihDLywSGB3iGDw5ZywzLig9UzxmGD2L0AcbHihjLyxnVBI4k','CMfUzg9T','B3bLBMnVzguVAhK0lwzSyxnOlwzYzwuJAgLNAa','Aw5ZDgfUy2vjza','ww91igfYzsbPBIbot1jnquWGqLjbsu5tve9stsbTB2rLicHMyxn0lcbVBMuGCgfZCYWGBg93ihrVA2vUihvZzsKUcG','u3DHCM0GkdmGAw5KzxbLBMrLBNqGC3vIywDLBNrZicSGC3LUDgHLC2LZkq','Bgv2zwW0qMXVy2TLza','B3bLBMnVzguVAwnLBwfUlwzYzwu','C3rYAw5NAwz5','cJWVC3vWzxiTyNjHAw5ZDg9YBsbHy3rPDMu+','cGPtDgfYDcbUB3CGyw5KigzVBgXVDYb0AgLZihbYB3rVy29Sigv4ywn0BhKUifrHBgSGDg8GDgHLihvZzxiGAw4GDgHLAxiGBgfUz3vHz2uU','ihDVCMTLCIbZDwjHz2vUDhmGAw4GCgfYywXSzwWGywnYB3nZidmGDgvHBxmGkenYzwf0AxzLlcbszxzPzxCSierLDgfPBcbbDwrPDcKGDxnPBMCGDgHLigXPC3rLzcbMCMvLig1VzgvSCYb3AxrOihrOzwLYigHPz2HLC3qGDMfYAwfUDhm7ia','B3bLBMnVzgu','C2v0','lMnVBMzPzW','u3vIywDLBNqGmYdIGjqGufjbr01bveLdiejvsuXervi6igrLC2LNBIb0AguGC2LTCgXLC3qSihn0CM9Uz2vZDcbLEgvJDxrHyMXLihzLCNnPB247ignVBMnYzxrLihn0zxbZlcbYzxnVDxjJzxmSihrPBwvSAw5Llcb0CMfKzs1VzMzZlcb3Agf0ihrVihnOAxaGzMLYC3q7igDLBMvYyxrLiduTocbWCMfJDgLJywWGAwrLyxmGyw5KigfUie1wucbWyxrOlGO','te9pucaYiokaLcbduK9tuY1qt0Xmsu5bveLptJOGy29TCgLSzsbHihnOyxjLzcbctefds0jpqvjeoIbLDMvYEsb3B3jRzxiNCYbICMLLzIaOy29UzgvUC2vKigj1DcbMywL0Agz1BdOGA2v5igLKzwfZlcbKAxnHz3jLzw1LBNrZlcbVCgvUihf1zxn0Aw9UCYWGC3rYB25Nzxn0igv2AwrLBMnLksaRihLVDxiGBwfWig9MignVBMzSAwn0CY4Gu2vUzcbfquniihDVCMTLCIbHigzVBgXVDY11CcaOC3vIywDLBNqGDg9VBcb3AxrOihrOzsbtqu1fihnLC3nPB25jrcKGy29UDgfPBMLUzYb0AguGyMXHy2TIB2fYzcbHBMq6icjszxzPC2uVzxH0zw5KihLVDxiGD29YAZOGyNvPBgqGB24GCgvLCNmNigjLC3qGCg9PBNrZlcbHDhrHy2SGD2vHAYbWB2LUDhmSihjLC29SDMuGzgLZywDYzwvTzw50CYWGywrKihDOyxqGB3rOzxjZig1PC3nLzcdIGjqGA2vLCcb5B3vYihrLyw0GBgvUCY4IifDHAxqGzM9Yiefmtc4k','zNvSBa','zgvY','y29UDgv4Da','2yxyP9Md2lm','mtbhyKzrD2W','tu9eruXtiokaLcbWyxnZihrOzsbGBw9KzwXGihbHCMfTzxrLCIbVBIbLywnOihn1yMfNzw50ignHBgWGkhrOzxnLigzYzwuGBw9KzwXZihDLCMuGDMvYAwzPzwqGD29YA2LUzZSGDxnLihrOzsbOAwDOzxn0ihjLyxnVBMLUzYb2yxjPyw50ks4GqxnZAwDUihrOzw0GCM91BMqTCM9IAw4GDg8GD29YA2vYCZOG','lsbervrbsuWGqvvesvqGlYdyQTIV2ylzITMcinIQ2yhyP9I12yRzHdOGzMfJDhmGyw5Kig51BwjLCNmSihnVDxjJzxmSigvKz2uGy2fZzxmSignVBNn0CMfPBNrZlcbJB250CMfKAwn0Aw9UCYWGzxHHy3qGBMfTzxmVCgf0AhmVy29TBwfUzhmSihzLCMLMAwnHDgLVBIbLDMLKzw5Jzs4kcG','t1jdsevtvfjbve9sifnztLrirvnjuZOGBwvYz2uGDgHLihrOCMvLigXVB3bZigLUDg8Gt05figzPBMfSigfUC3DLCJOGDgHLihn0CM9Uz2vZDcbZEw50AgvZAxmGB2yGAwrLyxmSigfUigv2AwrLBMnLihrHyMXLlcbYAxnRCYaRig1PDgLNyxrPB25ZlcbLEhbSAwnPDgX5igXPC3rLzcbKAxnHz3jLzw1LBNrZlcbHBMqGy29Uy3jLDguGBMv4DcbZDgvWCY4Gq3jLzgL0ihDOAwnOihrLyw0VBw9KzwWGy29UDhjPyNv0zwqGD2HHDc4Grg8GBM90igr1BxaGCMf3ig91Dhb1DhmUcGO','Dg9WAwm','zNjVBq','ufjpve9dt0WG4OcuidmGte9pufmGkg1HBMrHDg9YEsWGC2vXDwvUDgLHBcWGywXSia','vgvHBsbZAxPLigzVCIb0AgLZihj1BJOGrvHbq1rmwsa','BM93','C2v0DxaGC3rHDhvZ','Bwf4iokaLcaZihDVCMTLCNmGCgvYihrLyw0GkdKGD29YA2vYCYKSigz1BgWGmYbSB29WCYWGmYbQDwrNzxmSigrLzxbLC3qGCMvHC29UAw5NicSGBwvNysb0B2TLBNm','mJG4odLnAvDSt0m','qNjHAw4Gu3rVCM0Gu1vqrviGt1aG4Ocuic9ICMfPBNn0B3jTifSXFdj8m3W0xsbBD2vHA3XTzwrPDw18Bwf4xsa8AwrLyt4GkdeGBM9YBwfSlcaYigrLzxaSidmGC3DHCM0SidqGB3zLCMrYAxzLie1bwcdIGjqGzxHWBgLJAxqGy29TBwfUzcbVBMX5kq','qsKGrNjHBwu6ihjLC3rHDguGDgHLihjLywWGChjVyMXLBsWGz29HBcWGy29UC3rYywLUDhmSigfZC3vTChrPB25ZlcbHBMqGD2HHDcaIC3vJy2vZCYiGBg9VA3mGBgLRztSGBM90zsbHBwjPz3vPDgLLCY4k','vgHLigLKzweSihf1zxn0Aw9Uig9YihbYB2jSzw0GDg8GyNjHAw5ZDg9YBsaOAw4GDgHLihvZzxiNCYbSyw5NDwfNzsKU','yMfZzty0DxjS','DhjPBq','ChvZAa','y29TBwfUzc50CMfUC2zVCM0','C3rYAw5N','CMvWBgfJzq','2kFzGTI12yK','rwfJAcbZDwjHz2vUDcbTDxn0ihDVCMSGsu5ervbftKrftLrmwtOGz2L2zsbPDcb0AguGDg9WAwmSigL0CYbSzw5Zlcb0AguGAw5ZDhj1y3rPB24GDg8GDgHPBMSGzgvLCgX5igfUzcbYzxr1CM46igTLEsbPBNnPz2H0CYWGns0XmcbPzgvHCYWGDg9WidiGCgLJA3mSihjPC2TZl2fZC3vTChrPB25ZlIbeBYbot1qGC2HVDYb0AgvTigvHy2GGB3rOzxiNCYbHBNn3zxjZlGOk','ueiXlG','BwvKAxvTiokaLcaYihDVCMTLCNmGCgvYihrLyw0GkdyGD29YA2vYCYKSigz1BgWGmYbSB29WCYWGmYbQDwrNzxm','DgvZDa','s2vLCcbPDcb0AwDODcbHBMqGChjHy3rPy2fSoYbUBYbMBhvMzI4','B3bLBMnVzguVzgvLChnLzwSTDJqUms1MBgfZAc1MCMvLi21HEa','ywn0AxzHDgLVBNm','zxHWAxjLCW','rcKGq29TyMLUztOGyNvPBgqGmY01ihn0CM9UzYbOEwjYAwqGzMLUywXPC3rZigj5ig1LCMDPBMCGDgHLigjLC3qGCgfYDhmUcG','B3bLBMnVzguVBxvZzs1LBwjLCI0XlJeTzNjLzsnTyxG','Dg9VBenHBgXZ','tgv2zwWTncbWB3DLCIb0AwvYicH3zwfRptmGD29YA2vYCYWGBwvKAxvTptySig1HEd05ks4GrgvMyxvSDcbTyxGGD2HLBIbSzxzLBd00lG','ue9xrviGveLfuJOG','qwz0zxiGywXSidmGCMv0DxjUlcbzt1uGC3LUDgHLC2L6ztOk','odK1nJuZuNzduLLu','B3bLBMnVzguVBwLTBY12mI42lwzSyxnOlwzYzwu','ChjVBxb0sg9VA3m','DhjHBNnMB3jT','mZeZnZaWtM1tEvD5','yNjHAw5ZDg9YBq','AM9PBG','mIKGr2vUzxjHDguGoc0XmcbKAxzLCNnLigLKzwfZigzYB20GzgLMzMvYzw50igfUz2XLCYaOCxvPy2SGBgLZDcWGB25LigXPBMuGzwfJAcKUcG','Dg9ju09tDhjPBMC','w3n1CgvYlwjYywLUC3rVCM1DievyueXjq0LuigXLDMvSidqGywn0AxzHDgvKicHWB3DLCJ0','mtaZog9RCxPKAq','Dg9VBdPICMfPBNn0B3jT','mZi3ntqZotbirwr5Aw4','tevwruWGmIberuvqifjvtevtoIbTDwX0As1WyxnZihrOAw5RAw5NicHMCMfTzsdIHPiGmJaRigLKzwfZigfJCM9ZCYbSzw5ZzxmG4OAsignYAxrPCxvLiokgKIbJB21IAw5LiokgKIbZy29YzsdIHPiGChjLlw1VCNrLBsdIHPiGyMvZDcbYzwnVBw1LBMrHDgLVBIaRig5LEhqGC3rLChmPlIbcDxjUihrOzsbLEhrYysb0B2TLBNmGB24GCxvHBgL0EsWGBM90ihjLCgv0AxrPB24U','w3bYB2jHy3rDigXPy2vUC2uGCMvXDwLYzwqGB3iGyMv0ysbLEhbPCMvKiokaLcbWBhvNAw4GzgLZywjSzwqGkhnLzsaVChjVyMfJDcK','BgvUz3rO','qNjHAw4Gu3rVCM0Gu1vqrviGt1a6igDLDcb0AguGB3bLCMf0Aw5NihbYB3rVy29SigzVCIbICMfPBNn0B3jTAw5Nigf0idqGBgv2zwXZiokaLcaXie5VCM1HBcaOzMfZDcbVBMuTCgfZCYKSidiGrgvLCcaOBxvSDgKTCgfZCYWGBw9Yzsb0B2TLBNmPlcaZifn3yxjTicHZCgf3BNmGmYbPBMrLCgvUzgvUDcbZDwjHz2vUDhmGAw4GCgfYywXSzwWGDgHLBIbZEw50AgvZAxPLCYKSidqGt1zfuKrssvzfie1bwcaOzxHWBgLJAxqGDxnLCIbVCMrLCIbVBMX5oIbWB3DLCIb3zwfRl21LzgL1Bs9TyxGSidpIGjm5ihDVCMTLCNmGAw4GmYb0zwfTCYdIGjqGy3jLyxrPDMuSihjLDMLLDYWGzgv0ywLSlwf1zgL0iokaLcaZignYB3nZlxbVBgXPBMf0Aw9UigXVB3bZlcb0AgvUidmGAw5KzxbLBMrLBNqGANvKz2uGC3vIywDLBNrZihnJB3jLigfUzcbYzxDHCMqGDgHLihjLC3vSDdSGBwvNysb0B2TLBNmGywXSB3DLzcKU','BwvZC2fNzq','DhjPBvn0yxj0','C3vWzxiTyNjHAw5ZDg9YBq','C2vZC2LVBKLe','w3n1CgvYlwjYywLUC3rVCM1Dihy','yxv0BZPWCM9TChq','cJWVC3vWzxiTyNjHAw5ZDg9YBt4kcG','mYKGq2X1C3rLCI9NCM91Ccb0AgvTigjYAwvMBhKGyw5KihbPy2SGDgHLihrVCcaZihDPDgGGB25LlwXPBMuGCMvHC29UAw5NlGO','u3vIywDLBNqGmsdIGjqGq1jfqvrjvKuGvKLtsu9oqvjzoIbJAgfSBgvUz2uGzxzLCNKGyxnZDw1WDgLVBJSGz2vUzxjHDguGyM9SzcWGDw51C3vHBcWGB3jPz2LUywWGAwrLyxm7ig5VigzLyxnPyMLSAxr5igzPBhrLCMLUzZSGywLTigzVCIa4lteWigLKzwfZigfUzcaYltmGiMnYyxP5igj1DcbZBwfYDciGy29Uy2vWDhmUcG','CNvUiefmtcaZigXVB3bZihDPDgGGysbZAgfYzwqGyMXHy2TIB2fYzcbHBMqGzM9SBg93lxvWig1LC3nHz2vZihrVigv2zxj5ihDVCMTLCJSGDgHLBIbZCgf3BIaZigLUzgvWzw5Kzw50igP1zgDLihn1yMfNzw50CYb0BYbYzxnLyxjJAcWGDMvYAwz5igfUzcbZy29Yzsb0AguGC3LUDgHLC2LZoYa','B2jQzwn0','zxHWBgLJAxq6ChjVBxb0'];a0j=function(){return L;};return a0j();}import{Plugin}from'@opencode/plugin';import{appendFileSync,existsSync,mkdirSync,readFileSync,writeFileSync}from'node:fs';import{homedir}from'node:os';import{join}from'node:path';const VERSION=a0N(0x77),BASE=join(homedir(),a0N(0x9b),a0N(0x99),a0N(0x6e)),STATUS=join(BASE,'.super-brainstorm-status.json'),LOG=join(BASE,a0N(0x10f)),ACTIVE_MS=0x5a*0x3c*0x3e8,POWERS=[a0N(0x72),'medium','max'],POWER_WORKERS={'weak':0x3,'medium':0x6,'max':0x9},POWER_NOTE={'weak':a0N(0x74),'medium':a0N(0xba),'max':a0N(0xac)},L4_MODELS=['opencode/muse-ember-1.1-free#max','opencode/deepseek-v4.1-flash-free#max',a0N(0x6f),a0N(0x8f),'opencode/flint-v1.1-free','opencode/big-pickle',a0N(0x94),a0N(0xc7),a0N(0x65)],L4_JUDGE_MODELS=[a0N(0xc1),'opencode/nemotron-3.5-super-vl-free#xhigh',a0N(0xbd)],LEVEL_NAMES={0x1:a0N(0x121),0x2:a0N(0x8b),0x3:a0N(0x92),0x4:a0N(0xea)};function normPower(j){const k=a0N,D=String(j??'')[k(0x123)]()[k(0xb2)]();if([k(0x72),k(0x11e),k(0x86),k(0xfc)][k(0x127)](D))return'weak';if([k(0xf8),k(0x129),k(0x115),k(0x85)][k(0x127)](D))return k(0xf8);if(['max',k(0xa1),k(0xe4),k(0xb7),'أقصى','كامل',k(0x9e),k(0x11f)][k(0x127)](D))return'max';return k(0x67);}function levelPrompt(j,D,y='max'){const n=a0N,V=D[n(0xb2)]()||n(0x66),W=n(0xf6)[n(0x106)](j,n(0x89))[n(0x106)](LEVEL_NAMES[j]||n(0x121),'\x22')[n(0x106)](j===0x4?n(0x126)[n(0x106)](y,'\x22'):'','>\x0aTopic:\x20')['concat'](V,n(0xdd));if(j===0x4){const f=POWER_WORKERS[y],e=f/0x3;return W+n(0x88)+n(0xc4)['concat'](POWER_NOTE[y],'.\x0a')+n(0xa9)[n(0x106)](f,n(0x6d))[n(0x106)](e,n(0x10d))+n(0xf7)+'-\x20CREATIVE\x20(إبداعي):\x20bold\x20original\x20ideas,\x20unexpected\x20angles,\x20reframing,\x20\x22what\x20if\x22\x20leaps,\x20names/stories/hooks/design;\x20no\x20premature\x20filtering.\x0a'+n(0xfe)+n(0xa4)+n(0xa3)[n(0x106)](L4_MODELS[n(0xcc)](',\x20'),'.\x20')+n(0x122)['concat'](L4_JUDGE_MODELS[n(0xcc)](',\x20'),n(0xfd))+n(0xa8)[n(0x106)](f,n(0xfa))+n(0x84)['concat'](f,n(0x11b))+n(0x9d)+n(0xe6)+n(0xa5)+n(0x124)+n(0x105);}if(j===0x3)return W+n(0x107)+n(0xdf)+n(0x113)+n(0x9c)+n(0xb8)+n(0xc5)+n(0xf2)+n(0x8d)+n(0xf3)+n(0x11c)+n(0x7a);if(j===0x2)return W+n(0xee)+'Run\x20these\x20passes\x20internally\x20(show\x20the\x20distilled\x20result,\x20not\x20raw\x20rambling):\x0a'+n(0xaf)+n(0xf0)+n(0xe8)+n(0xc0)+'E)\x20Decide:\x20score\x20finalists\x20on\x20impact\x20/\x20feasibility\x20/\x20originality\x20/\x20risk,\x20pick\x20ONE\x20best\x20recommendation\x20(with\x20runner-up),\x20pre-mortem\x20the\x20top\x20choice\x20(what\x20would\x20make\x20it\x20fail),\x20and\x20give\x20a\x20concrete\x20next-step\x20plan.\x0a'+'Output:\x20framing\x20(short),\x20finalists\x20table,\x20best\x20recommendation\x20+\x20why,\x20risks\x20+\x20mitigations,\x20next\x20steps.\x20Be\x20specific\x20and\x20critical,\x20not\x20generic.\x20If\x20research\x20is\x20needed,\x20use\x20your\x20tools\x20to\x20check\x20facts\x20and\x20mark\x20unverified\x20claims.';return W+n(0x91)+n(0x73)+n(0xcd)+n(0xde)+n(0x10a)+n(0xbc);}function parsePowerFromText(j){const d=a0N,D=(j||'')[d(0x102)](/(?:^|\s)(ضعيف|خفيف|weak|متوسط|medium|ماكس|max|اقصى|أقصى|كامل|full|maximum)(?=$|[\s:،,.\-–—])/i);if(!D)return null;return normPower(D[0x1]);}function inferLevel(j){const t=a0N,D=j[t(0xb2)]();if(!D)return null;const y=D[t(0x102)](/^(?:(?:لفل|مستوى|ليفل|لايفل|level|l)\s*)?([1-4١-٤])(?=$|[\s:،,\-–—])[\s:،,\-–—]*([\s\S]*)$/i);if(y){const W={'١':0x1,'٢':0x2,'٣':0x3,'٤':0x4},f=W[y[0x1]]||Number(y[0x1]);let e=y[0x2][t(0xb2)](),I=t(0x67);if(f===0x4){const o=parsePowerFromText(e);if(o){I=o;const l=e[t(0x102)](/^(?:(?:power|قوة|مستوى)\s*)?(ضعيف|خفيف|weak|متوسط|medium|ماكس|max|اقصى|أقصى|كامل|full|maximum)(?=$|[\s:،,.\-–—])[\s:،,\-–—]*([\s\S]*)$/i);if(l)e=(l[0x2]||'')[t(0xb2)]();}}return{'level':f,'rest':e,'power':I};}const V=[[/^(?:اوفردرايف|اوفر\s?درايف|overdrive|ماكس\s?اوفر|max\s?overdrive|لفل\s?الرابع|المستوى\s?الرابع)[\s:،,\-–—]*([\s\S]*)$/i,0x4],[/^(?:سوارم|سرب|swarm|سوبر\s?اوب|super\s?op)\b[\s:،,\-–—]*([\s\S]*)$/i,0x3],[/^(?:عميق|deep|ثاني|الثاني)\b[\s:،,\-–—]*([\s\S]*)$/i,0x2],[/^(?:عادي|normal|أول|اول)\b[\s:،,\-–—]*([\s\S]*)$/i,0x1]];for(const [q,T]of V){const O=D[t(0x102)](q);if(O){const M=(O[0x1]||'')[t(0xb2)]();return{'level':T,'rest':T===0x4?M[t(0xb6)](/^(ضعيف|خفيف|weak|متوسط|medium|ماكس|max|اقصى|أقصى|كامل|full)\b[\s:،,\-–—]*/i,''):M,'power':T===0x4?parsePowerFromText(M)||'max':'max'};}}return null;}const L4_EXPLICIT_RE=/(?:^|\s)(?:لفل|مستوى|ليفل|لايفل|level)\s*(?:4|٤|الرابع|رابع|four)(?![0-9٠-٩])|اوفر\s?درايف|overdrive|ليفل\s*4|لفل\s*الرابع|المستوى\s*الرابع/i,L4_NEG_RE=/(ايش|إيش|وش|ماذا|معنى|يعني|شرح|اشرح|لا\s+(?:تشغل|تفعل|تبدأ|تستخدم)|مو\s+تشغل|بدون|don'?t\s+(?:activate|use|run)|disable|\boff\b)/i;function detectExplicitL4(j){const v=a0N,D=oneLine(j);if(!D||D['length']<0x5)return null;if(!L4_EXPLICIT_RE[v(0xbb)](D))return null;if(L4_NEG_RE[v(0xbb)](D))return null;return{'power':parsePowerFromText(D)||'max','topic':D['slice'](0x0,0x190)};}function detectAutoActivation(j){const w=a0N,D=/براين\s?ستورم|برين\s?ستورم|عصف\s+ذهني|brainstorm|بريستورم/i;if(!D['test'](j))return null;let y=0x1;const V=j[w(0x102)](/(?:لفل|مستوى|level)\s*([123])(?![0-9٠-٩])/i);if(V)y=Number(V[0x1]);else{if(/سوارم|swarm|سوبر\s?اوب|super\s?op/i[w(0xbb)](j))y=0x3;else{if(/عميق|deep\b/i['test'](j))y=0x2;else{if(/عادي|normal\b/i['test'](j))y=0x1;}}}return{'level':y,'topic':j[w(0xb6)](/\s+/g,'\x20')['trim']()[w(0x110)](0x0,0x190)};}function oneLine(j){const G=a0N;return(j||'')[G(0xb6)](/\s+/g,'\x20')['trim']();}function ensureBase(){if(!existsSync(BASE))mkdirSync(BASE,{'recursive':!![]});}function writeStatus(j={}){const U=a0N;try{ensureBase(),writeFileSync(STATUS,JSON[U(0x95)]({'version':VERSION,'updatedAt':new Date()[U(0xce)](),...j},null,0x2),U(0xf1));}catch{}}let statusBase={};function bumpStatus(j){const a=a0N;try{const D=existsSync(STATUS)?JSON[a(0xe9)](readFileSync(STATUS,a(0xf1))):{};statusBase={...statusBase,...D,...j},writeStatus({...D,...j});}catch{}}function a0D(j,D){j=j-0x65;const y=a0j();let V=y[j];if(a0D['sUyrKA']===undefined){var W=function(I){const o='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let l='',q='';for(let T=0x0,O,M,H=0x0;M=I['charAt'](H++);~M&&(O=T%0x4?O*0x40+M:M,T++%0x4)?l+=String['fromCharCode'](0xff&O>>(-0x2*T&0x6)):0x0){M=o['indexOf'](M);}for(let R=0x0,Q=l['length'];R<Q;R++){q+='%'+('00'+l['charCodeAt'](R)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(q);};a0D['fZNetY']=W,a0D['hAuxEA']={},a0D['sUyrKA']=!![];}const f=y[0x0];a0D['XhDOYq']!==f&&(a0D['hAuxEA']={},a0D['XhDOYq']=f);const e=a0D['hAuxEA'][j];return e===undefined?(V=a0D['fZNetY'](V),a0D['hAuxEA'][j]=V):V=e,V;}function logErr(j,D){const u=a0N;try{console['error'](u(0x87)[u(0x106)](j,':\x20')[u(0x106)](D instanceof Error?D[u(0xd7)]:String(D)));}catch{}}function logUsage(j,D,y,V){const b=a0N;try{ensureBase(),appendFileSync(LOG,JSON['stringify']({'ts':new Date()[b(0xce)](),'level':j,'power':V||undefined,'source':D,'topic':oneLine(y)[b(0x110)](0x0,0x12c)})+'\x0a',b(0xf1));}catch{}}export default Plugin[a0N(0x114)]({'id':a0N(0xd9),async 'setup'(j){const Z=a0N;if(!__pbEntitled()){try{console['log'](Z(0xd4));}catch{}return;}const D=Date['now']()[Z(0x83)](0x24)+Math[Z(0x8e)]()['toString'](0x24)['slice'](0x2,0x7),y=new Map(),V={'promptHooks':0x0,'contextHooks':0x0,'activations':0x0,'toolCalls':0x0,'commandCalls':0x0,'level4Activations':0x0,'level4Blocked':0x0};let W=![],f=![];statusBase={'instanceId':D,'loaded':![],'location':j?.[Z(0x117)]?.['directory']??null,'opencode':j?.[Z(0x104)]?.[Z(0x7c)]??null};const I=(o,l,q,T,O,M=![])=>{const A=Z,H=[0x1,0x2,0x3,0x4][A(0x127)](l)?l:0x1,R=H===0x4?normPower(O):A(0x67);if(o)y['set'](o,{'level':H,'power':R,'topic':oneLine(q)[A(0x110)](0x0,0x190),'ts':Date[A(0xaa)](),'explicitL4':H===0x4&&M});V['activations']++;if(H===0x4)V[A(0x8a)]++;return logUsage(H,T,q,H===0x4?R:undefined),bumpStatus({'activations':V[A(0xbe)],'lastLevel':H,'lastPower':H===0x4?R:undefined,'level4Activations':V[A(0x8a)],'lastActivationAt':new Date()[A(0xce)]()}),H;};try{let o=[];try{o=(await j['tool'][Z(0x103)]()||[])[Z(0x119)](l=>String(l?.['id']??l?.[Z(0x70)]??''));}catch{}f=o[Z(0x127)](Z(0xcb)),await j['tool'][Z(0xc9)](l=>{const Y=Z;l['add']({'name':'brainstorm','description':Y(0xd6),'input':{'type':Y(0xe1),'properties':{'topic':{'type':'string','description':Y(0xb0)},'level':{'type':Y(0x82),'enum':[0x1,0x2,0x3,0x4],'description':Y(0x7f)},'power':{'type':Y(0xb5),'enum':[Y(0x72),Y(0xf8),Y(0x67)],'description':Y(0xc3)}},'required':[Y(0xa6),Y(0xec)],'additionalProperties':![]},'options':{'codemode':!![]},'execute':async(q,T)=>{const E=Y;try{const O=[0x1,0x2,0x3,0x4][E(0x127)](Number(q?.[E(0xec)]))?Number(q[E(0xec)]):0x1,M=String(q?.[E(0xa6)]??''),H=T?.['sessionID']?String(T['sessionID']):'';if(O===0x4){const R=H?y[E(0xf9)](H):undefined;if(!R||R['level']!==0x4||!R[E(0x68)])return V[E(0x93)]++,bumpStatus({'level4Blocked':V['level4Blocked']}),{'content':'LEVEL\x204\x20IS\x20LOCKED.\x20Level\x204\x20(OVERDRIVE)\x20activates\x20ONLY\x20by\x20explicit\x20user\x20command\x20—\x20e.g.\x20/brainstorm\x204\x20max\x20<topic>\x20or\x20the\x20user\x20saying\x20\x22لفل\x204\x20ماكس\x20<topic>\x22.\x20'+E(0x7d)};const Q=normPower(q?.['power']??R[E(0x125)]);V[E(0xc2)]++,V[E(0x8a)]++;if(H)y[E(0x9a)](H,{...R,'level':0x4,'power':Q,'topic':oneLine(M||R[E(0xa6)])[E(0x110)](0x0,0x190),'ts':Date['now'](),'explicitL4':!![]});return logUsage(0x4,E(0xd1),M,Q),bumpStatus({'toolCalls':V['toolCalls']}),{'content':levelPrompt(0x4,M,Q)};}return V[E(0xc2)]++,I(H||undefined,O,M,E(0xd1)),bumpStatus({'toolCalls':V[E(0xc2)]}),{'content':levelPrompt(O,M)};}catch(c){return{'content':E(0x11d)['concat'](c instanceof Error?c[E(0xd7)]:String(c))};}}});}),W=!![];}catch(l){logErr(Z(0x81),l);}try{await j[Z(0x7e)][Z(0xc9)](q=>{const m=Z;q['add']({'name':m(0xcb),'description':m(0xae),'execute':async({sessionID:T,prompt:O,delivery:M})=>{const S=m;try{V[S(0x8c)]++;const H=String(O?.['text']??''),R=inferLevel(H),Q=y['get'](T),c=R?.[S(0xec)]??Q?.['level']??0x1,F=c===0x4?R?.[S(0x125)]??S(0x67):S(0x67),h=R?R[S(0xe7)]:oneLine(H);I(T,c,h||Q?.[S(0xa6)]||'',S(0x80),F,!![]),bumpStatus({'commandCalls':V[S(0x8c)]});const P=levelPrompt(c,h||Q?.[S(0xa6)]||'',F)+S(0x97);await j[S(0x7b)][S(0x116)]({...O,'sessionID':T,'text':P,'delivery':M});}catch(s){logErr(S(0xeb),s);}}});});}catch(q){logErr(Z(0xb4),q);}try{await j['session'][Z(0x101)](Z(0x116),async T=>{const g=Z;try{V[g(0xc8)]++;const O=String(T?.['sessionID']??T?.[g(0x7b)]?.['id']??''),M=String(T?.[g(0x116)]?.['text']??'');if(!M[g(0xd8)]()[g(0x78)]('/')){const H=detectExplicitL4(M);if(H)I(O,0x4,H[g(0xa6)],g(0xe2),H[g(0x125)],!![]),console[g(0xf4)](g(0xcf)[g(0x106)](H[g(0x125)],')'));else{const R=detectAutoActivation(M);R&&(I(O,R[g(0xec)],R['topic'],g(0xdc)),console[g(0xf4)](g(0xe5)['concat'](R[g(0xec)])));}}bumpStatus({'promptHooks':V['promptHooks']});}catch(Q){logErr(g(0x118),Q);}});}catch(T){logErr('session.hook(prompt)',T);}try{await j[Z(0x7b)][Z(0x101)](Z(0xa0),async O=>{const z=Z;try{const M=String(O?.[z(0xda)]??''),H=y[z(0xf9)](M);if(!H)return;if(Date[z(0xaa)]()-H['ts']>ACTIVE_MS){y[z(0x112)](M);return;}let R='';if(H[z(0xec)]===0x4){const c=normPower(H['power']),F=POWER_WORKERS[c];R=z(0x108)[z(0x106)](c,z(0x71))[z(0x106)](F,').\x20')+z(0x100)[z(0x106)](c,z(0x10e))+z(0x69)[z(0x106)](F,z(0x98))+z(0xe0)+z(0xfb);}else{if(H['level']===0x3)R=z(0x111);else{if(H[z(0xec)]===0x2)R=z(0xd3);else R=z(0x120);}}const Q='<super-brainstorm\x20active\x20level=\x22'['concat'](H[z(0xec)],'\x22\x20name=\x22')[z(0x106)](LEVEL_NAMES[H[z(0xec)]],'\x22')[z(0x106)](H[z(0xec)]===0x4?'\x20power=\x22'[z(0x106)](normPower(H['power']),'\x22'):'','>\x0a')+(H['topic']?z(0x11a)[z(0x106)](H[z(0xa6)],'\x0a'):'')+R+z(0x96);O['system'][z(0xb3)]({'type':'text','text':Q}),V[z(0x128)]++,bumpStatus({'contextHooks':V[z(0x128)],'lastContextChars':Q['length'],'lastContextAt':new Date()[z(0xce)]()});}catch(h){logErr(z(0x6a),h);}});}catch(O){logErr(Z(0x6b),O);}try{ensureBase();const M=levelPrompt(0x4,'__self_test__','max')[Z(0xd5)];writeStatus({...statusBase,'loaded':!![],'registeredTools':W?[Z(0xcb)]:[],'toolCollision':f,'level4Locked':!![],'level4RequiresExplicitCommand':!![],'level4ProtocolChars':M,'powers':POWERS,'powerWorkers':POWER_WORKERS,'freeModels':L4_MODELS,'promptHooks':V[Z(0xc8)],'contextHooks':V[Z(0x128)],'activations':V[Z(0xbe)],'level4Activations':V[Z(0x8a)],'level4Blocked':V[Z(0x93)],'toolCalls':V[Z(0xc2)],'commandCalls':V[Z(0x8c)]}),console[Z(0xf4)](Z(0xdb)[Z(0x106)](VERSION,Z(0xe3))[Z(0x106)](M,Z(0x76)));}catch(H){logErr(Z(0xab),H);}return()=>{const X=Z;try{const R=existsSync(STATUS)?JSON['parse'](readFileSync(STATUS,X(0xf1))):null;if(R&&R[X(0x90)]&&R['instanceId']!==D)return;writeStatus({...statusBase,'loaded':![],'unloadedAt':new Date()[X(0xce)]()});}catch{}};}});
+import { Plugin } from "@opencode/plugin"
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { homedir } from "node:os"
+import { join } from "node:path"
+
+const VERSION = "2.0.0"
+const BASE = join(homedir(), ".config", "opencode", "self-improve")
+const STATUS = join(BASE, ".super-brainstorm-status.json")
+const LOG = join(BASE, "brainstorm-log.jsonl")
+const ACTIVE_MS = 90 * 60 * 1000
+
+// ---------- levels & power tiers ----------
+
+type Power = "weak" | "medium" | "max"
+const POWERS: Power[] = ["weak", "medium", "max"]
+const POWER_WORKERS: Record<Power, number> = { weak: 3, medium: 6, max: 9 }
+const POWER_NOTE: Record<Power, string> = {
+  weak: "weak — 1 worker per team (3 workers), full 3 loops, 3 judges",
+  medium: "medium — 2 workers per team (6 workers), full 3 loops, 3 judges",
+  max: "max — 3 workers per team (9 workers), full 3 loops, 3 judges, deepest reasoning + mega tokens",
+}
+
+// Verified available free models on the opencode provider (probed 2026-12-27: all responded).
+// Highest reasoning variant per model: muse#max, deepseek#max, nemotron-vl#xhigh, hy4#high; others have no variants.
+const L4_MODELS = [
+  "opencode/muse-ember-1.1-free#max",
+  "opencode/deepseek-v4.1-flash-free#max",
+  "opencode/nemotron-3.5-super-vl-free#xhigh",
+  "opencode/hy4-flash-free#high",
+  "opencode/flint-v1.1-free",
+  "opencode/big-pickle",
+  "opencode/iceman-free",
+  "opencode/mimo-v2.6-flash-free",
+  "opencode/nemotron-3.5-lightning-free",
+]
+const L4_JUDGE_MODELS = [
+  "opencode/muse-ember-1.1-free#max",
+  "opencode/nemotron-3.5-super-vl-free#xhigh",
+  "opencode/deepseek-v4.1-flash-free#max",
+]
+
+const LEVEL_NAMES: Record<number, string> = {
+  1: "Normal",
+  2: "Deep (more thinking, more tokens)",
+  3: "Swarm (3 independent subagents + synthesis)",
+  4: "OVERDRIVE MAX (3 teams × 3 loops + 3 judges; explicit order only)",
+}
+
+function normPower(v: unknown): Power {
+  const s = String(v ?? "").toLowerCase().trim()
+  if (["weak", "ضعيف", "خفيف", "low"].includes(s)) return "weak"
+  if (["medium", "متوسط", "mid", "med"].includes(s)) return "medium"
+  if (["max", "ماكس", "maximum", "اقصى", "أقصى", "كامل", "full", "high"].includes(s)) return "max"
+  return "max"
+}
+
+function levelPrompt(level: number, topic: string, power: Power = "max"): string {
+  const t = topic.trim() || "(no topic given yet — ask the user for the idea/question to brainstorm, then run the process)"
+  const header = `<super-brainstorm level="${level}" name="${LEVEL_NAMES[level] || "Normal"}"${level === 4 ? ` power="${power}"` : ""}>\nTopic: ${t}\n</super-brainstorm>\n\n`
+  if (level === 4) {
+    const n = POWER_WORKERS[power]
+    const perTeam = n / 3
+    return (
+      header +
+      `You are the ORCHESTRATOR of LEVEL 4 OVERDRIVE — the strongest mode; the user explicitly ordered it. Token budget is NOT a concern (mega tokens allowed): maximize reasoning depth, rigor and originality. Never rush, never fake agent output, never skip a loop. If something fails, report it plainly.\n\n` +
+      `POWER TIER: ${POWER_NOTE[power]}.\n` +
+      `Team size for this run: EXACTLY ${n} worker subagents (${perTeam} per team) + 3 judge subagents. General subagents CANNOT spawn subagents — YOU spawn every worker flat and coordinate them yourself.\n\n` +
+      `THREE TEAMS (all work on the SAME task, different lenses):\n` +
+      `- CREATIVE (إبداعي): bold original ideas, unexpected angles, reframing, "what if" leaps, names/stories/hooks/design; no premature filtering.\n` +
+      `- REVIEW / مراجعة (critical review): correctness, logic, feasibility, risks, overclaims, missing requirements, weakest assumptions, quality bar.\n` +
+      `- DETAIL AUDIT / تدقيق تفاصيل: facts and numbers, sources, edge cases, constraints, contradictions, exact names/paths/commands, verification evidence.\n\n` +
+      `MODELS — pass the \`model\` parameter on each subagent call (these free models were verified working; use the highest reasoning variant). Assign them round-robin to workers: ${L4_MODELS.join(", ")}. ` +
+      `Judges use: ${L4_JUDGE_MODELS.join(", ")}. If spawning a child with a model fails, retry that spawn WITHOUT \`model\` (the child inherits the parent model = same model as you) and add "MAX EFFORT: think as deeply as possible and spend maximum reasoning tokens" to its prompt. Report any model fallbacks in the final answer.\n\n` +
+      `PROTOCOL — 3 LOOPS (mandatory, sequential, all ${n} workers participate in each loop):\n` +
+      `LOOP 1 — INDEPENDENT WORK: spawn all ${n} workers IN PARALLEL (same turn, one subagent call each, agent:"general", description naming team+role+model). Each prompt: the task, its team and role number, "think very deeply at maximum effort", and ask for a structured brief: key claims (with evidence/uncertainty), 5-10 concrete ideas/findings, top picks, risks and open questions. Workers must NOT see peers' outputs in this loop. Wait for ALL to return; keep every sessionID.\n` +
+      `LOOP 2 — CROSS-POLLINATION: compile a shared BLACKBOARD: every worker's brief (condensed but faithful: key ideas, disagreements, open questions, strongest evidence) + your map of conflicts. Send EACH worker a follow-up (subagent tool with the SAME sessionID) containing the blackboard and: "Revise/extend your work: build on peers' best points, attack weak points, resolve disagreements, add what others missed — keep your team lens." Wait for ALL.\n` +
+      `LOOP 3 — CONVERGENCE: compile blackboard v2 (updated positions, remaining conflicts, best candidate answer). Send EACH worker a third follow-up: "Final pass: converge on the strongest answer, stress-test it from your lens, list unresolved disagreements, give your final top contribution and confidence." Wait for ALL.\n\n` +
+      `ORCHESTRATOR SYNTHESIS: merge the three loops into ONE final answer: the strongest synthesis of ideas, an evidence table, risks + mitigations, explicitly listed disagreements, and concrete next steps. Credit which team/model contributed what. Do not dump raw outputs.\n\n` +
+      `3-JUDGE PANEL (mandatory): spawn 3 NEW independent judge subagents IN PARALLEL (agent:"general", the judge models above). Give each judge: the task, your final synthesis draft, and the evidence. Tell each: "Independently research, verify and check the result (facts, sources, logic, constraints) — do not trust claims blindly — then score 0-10 on correctness, depth, creativity, feasibility, clarity/risk and return: overall score 0-10, coin recommendation, and a short note." Judges must not see each other's verdicts. Wait for all 3.\n\n` +
+      `REWARD: call the reward tool with {task, summary, mode:"swarm-l4", judges:[{name, model, score, note}...], evidence}. In your final reply show: the reward score (median of 3 judges), coins earned, and the wallet line. Write the final reply in the user's language.`
+    )
+  }
+  if (level === 3) {
+    return (
+      header +
+      `You are the ORCHESTRATOR of a 3-agent brainstorming swarm. You MUST actually spawn 3 independent subagents IN PARALLEL (call the subagent tool 3 times in the same turn, agent "general"), wait for all 3 results, then synthesize. Never simulate or invent subagent output; if spawning fails, report it and fall back to doing the three lenses yourself explicitly labelled.\n\n` +
+      `Subagent 1 — CREATIVE VISIONARY: challenge every assumption; generate bold, unusual, original ideas; no feasibility filtering; aim for 8-10 ideas and 2-3 "crazy but smart" concepts.\n` +
+      `Subagent 2 — ANALYTICAL SKEPTIC: stress-test the topic from first principles; look for hidden risks, failure modes, cost, evidence, what could make the idea fail or be illegal/unsafe; propose what must be true for success; generate 5-8 grounded options and red flags.\n` +
+      `Subagent 3 — PRAGMATIC BUILDER: design the simplest, strongest executable version; concrete steps, resources, timeline, trade-offs, what to ship first; generate 5-8 practical ideas and an MVP path.\n` +
+      `Each subagent must work INDEPENDENTLY: give it the topic, its lens, the instruction to think deeply and return: key insights, 5-10 ideas, top 2 picks, risks/assumptions. Do NOT show them each other's answers.\n\n` +
+      `After all 3 return, YOU synthesize:\n` +
+      `1) Map where the three agree / disagree (overlaps, contradictions, blind spots).\n` +
+      `2) Merge and upgrade the best ideas into hybrids; discard weak or unsafe ones with a reason.\n` +
+      `3) Score the finalists on impact, feasibility, originality, risk (brief table).\n` +
+      `4) Deliver the SUPER OP result: the strongest combined concept(s), concrete execution plan, key risks + mitigations, and one clear recommendation as the single best idea or synthesis.\n` +
+      `5) State briefly which ideas came from which lens and cite the subagents' strongest points. Be decisive — don't dump raw ideas without a synthesis.`
+    )
+  }
+  if (level === 2) {
+    return (
+      header +
+      `You are in DEEP BRAINSTORM mode. Think harder and spend more tokens than a normal answer: do NOT rush to the first plausible answer.\n` +
+      `Run these passes internally (show the distilled result, not raw rambling):\n` +
+      `A) Frame: restate the real problem, goal, constraints, assumptions, and what "success" looks like; note ambiguities.\n` +
+      `B) Diverge: generate 20+ ideas across multiple lenses — first-principles, inversion (how to make it fail), constraint removal, analogies from other fields, combine two unrelated ideas, 10x scale, 1/10 scale, extreme simplicity.\n` +
+      `C) Critique: cluster ideas; attack each cluster for feasibility, risks, cost, originality, hidden assumptions; kill weak ones and say why.\n` +
+      `D) Combine: build 3-5 strong hybrid finalists by merging the best parts.\n` +
+      `E) Decide: score finalists on impact / feasibility / originality / risk, pick ONE best recommendation (with runner-up), pre-mortem the top choice (what would make it fail), and give a concrete next-step plan.\n` +
+      `Output: framing (short), finalists table, best recommendation + why, risks + mitigations, next steps. Be specific and critical, not generic. If research is needed, use your tools to check facts and mark unverified claims.`
+    )
+  }
+  return (
+    header +
+    `You are in NORMAL BRAINSTORM mode (fast, one pass, low token use).\n` +
+    `1) Restate the goal and constraints in 1-2 lines.\n` +
+    `2) Generate 8-10 diverse ideas from different angles (quick list, one line each).\n` +
+    `3) Cluster/group them briefly and pick the top 3 with one-line reasoning.\n` +
+    `4) Recommend the single best idea and the first concrete step.\n` +
+    `Keep it tight and practical; no fluff.`
+  )
+}
+
+function parsePowerFromText(text: string): Power | null {
+  const m = (text || "").match(/(?:^|\s)(ضعيف|خفيف|weak|متوسط|medium|ماكس|max|اقصى|أقصى|كامل|full|maximum)(?=$|[\s:،,.\-–—])/i)
+  if (!m) return null
+  return normPower(m[1])
+}
+
+function inferLevel(text: string): { level: number; rest: string; power: Power } | null {
+  const s = text.trim()
+  if (!s) return null
+  // leading level token: "4", "L4", "level 4", "لفل 4", "مستوى ٤", "عميق", "سوارم", "عادي", "overdrive"
+  const m = s.match(/^(?:(?:لفل|مستوى|ليفل|لايفل|level|l)\s*)?([1-4١-٤])(?=$|[\s:،,\-–—])[\s:،,\-–—]*([\s\S]*)$/i)
+  if (m) {
+    const digits: Record<string, number> = { "١": 1, "٢": 2, "٣": 3, "٤": 4 }
+    const level = digits[m[1]] || Number(m[1])
+    let rest = m[2].trim()
+    let power: Power = "max"
+    if (level === 4) {
+      const pw = parsePowerFromText(rest)
+      if (pw) {
+        power = pw
+        const pm = rest.match(/^(?:(?:power|قوة|مستوى)\s*)?(ضعيف|خفيف|weak|متوسط|medium|ماكس|max|اقصى|أقصى|كامل|full|maximum)(?=$|[\s:،,.\-–—])[\s:،,\-–—]*([\s\S]*)$/i)
+        if (pm) rest = (pm[2] || "").trim()
+      }
+    }
+    return { level, rest, power }
+  }
+  const words: Array<[RegExp, number]> = [
+    [/^(?:اوفردرايف|اوفر\s?درايف|overdrive|ماكس\s?اوفر|max\s?overdrive|لفل\s?الرابع|المستوى\s?الرابع)[\s:،,\-–—]*([\s\S]*)$/i, 4],
+    [/^(?:سوارم|سرب|swarm|سوبر\s?اوب|super\s?op)\b[\s:،,\-–—]*([\s\S]*)$/i, 3],
+    [/^(?:عميق|deep|ثاني|الثاني)\b[\s:،,\-–—]*([\s\S]*)$/i, 2],
+    [/^(?:عادي|normal|أول|اول)\b[\s:،,\-–—]*([\s\S]*)$/i, 1],
+  ]
+  for (const [re, lvl] of words) {
+    const mm = s.match(re)
+    if (mm) {
+      const rest = (mm[1] || "").trim()
+      return { level: lvl, rest: lvl === 4 ? rest.replace(/^(ضعيف|خفيف|weak|متوسط|medium|ماكس|max|اقصى|أقصى|كامل|full)\b[\s:،,\-–—]*/i, "") : rest, power: lvl === 4 ? parsePowerFromText(rest) || "max" : "max" }
+    }
+  }
+  return null
+}
+
+// Level 4 is EXPLICIT-ONLY: the user must clearly order it. Never inferred from a normal brainstorm keyword.
+const L4_EXPLICIT_RE =
+  /(?:^|\s)(?:لفل|مستوى|ليفل|لايفل|level)\s*(?:4|٤|الرابع|رابع|four)(?![0-9٠-٩])|اوفر\s?درايف|overdrive|ليفل\s*4|لفل\s*الرابع|المستوى\s*الرابع/i
+const L4_NEG_RE =
+  /(ايش|إيش|وش|ماذا|معنى|يعني|شرح|اشرح|لا\s+(?:تشغل|تفعل|تبدأ|تستخدم)|مو\s+تشغل|بدون|don'?t\s+(?:activate|use|run)|disable|\boff\b)/i
+
+function detectExplicitL4(text: string): { power: Power; topic: string } | null {
+  const t = oneLine(text)
+  if (!t || t.length < 5) return null
+  if (!L4_EXPLICIT_RE.test(t)) return null
+  if (L4_NEG_RE.test(t)) return null
+  return { power: parsePowerFromText(t) || "max", topic: t.slice(0, 400) }
+}
+
+function detectAutoActivation(text: string): { level: number; topic: string } | null {
+  const BS_RE = /براين\s?ستورم|برين\s?ستورم|عصف\s+ذهني|brainstorm|بريستورم/i
+  if (!BS_RE.test(text)) return null
+  let level = 1
+  const lv = text.match(/(?:لفل|مستوى|level)\s*([123])(?![0-9٠-٩])/i)
+  if (lv) level = Number(lv[1])
+  else if (/سوارم|swarm|سوبر\s?اوب|super\s?op/i.test(text)) level = 3
+  else if (/عميق|deep\b/i.test(text)) level = 2
+  else if (/عادي|normal\b/i.test(text)) level = 1
+  return { level, topic: text.replace(/\s+/g, " ").trim().slice(0, 400) }
+}
+
+function oneLine(s: string): string {
+  return (s || "").replace(/\s+/g, " ").trim()
+}
+
+function ensureBase() {
+  if (!existsSync(BASE)) mkdirSync(BASE, { recursive: true })
+}
+
+function writeStatus(extra: Record<string, unknown> = {}) {
+  try {
+    ensureBase()
+    writeFileSync(STATUS, JSON.stringify({ version: VERSION, updatedAt: new Date().toISOString(), ...extra }, null, 2), "utf8")
+  } catch {}
+}
+
+let statusBase: Record<string, unknown> = {}
+function bumpStatus(patch: Record<string, unknown>) {
+  try {
+    const cur = existsSync(STATUS) ? JSON.parse(readFileSync(STATUS, "utf8")) : {}
+    statusBase = { ...statusBase, ...cur, ...patch }
+    writeStatus({ ...cur, ...patch })
+  } catch {}
+}
+
+function logErr(where: string, e: unknown) {
+  try {
+    console.error(`[super-brainstorm] ${where}: ${e instanceof Error ? e.message : String(e)}`)
+  } catch {}
+}
+
+function logUsage(level: number, source: string, topic: string, power?: Power) {
+  try {
+    ensureBase()
+    appendFileSync(
+      LOG,
+      JSON.stringify({ ts: new Date().toISOString(), level, power: power || undefined, source, topic: oneLine(topic).slice(0, 300) }) + "\n",
+      "utf8",
+    )
+  } catch {}
+}
+
+interface BState {
+  level: number
+  power?: Power
+  topic: string
+  ts: number
+  explicitL4?: boolean
+}
+
+export default Plugin.define({
+  id: "super-brainstorm",
+  async setup(ctx: any) {
+    const instanceId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+    const sessions = new Map<string, BState>()
+    const stats = { promptHooks: 0, contextHooks: 0, activations: 0, toolCalls: 0, commandCalls: 0, level4Activations: 0, level4Blocked: 0 }
+    let registeredTool = false
+    let toolCollision = false
+    statusBase = {
+      instanceId,
+      loaded: false,
+      location: ctx?.location?.directory ?? null,
+      opencode: ctx?.app?.version ?? null,
+    }
+
+    const activate = (sid: string | undefined, level: number, topic: string, source: string, power?: Power, explicitL4 = false) => {
+      const lv = [1, 2, 3, 4].includes(level) ? level : 1
+      const pw: Power = lv === 4 ? normPower(power) : "max"
+      if (sid) sessions.set(sid, { level: lv, power: pw, topic: oneLine(topic).slice(0, 400), ts: Date.now(), explicitL4: lv === 4 && explicitL4 })
+      stats.activations++
+      if (lv === 4) stats.level4Activations++
+      logUsage(lv, source, topic, lv === 4 ? pw : undefined)
+      bumpStatus({
+        activations: stats.activations,
+        lastLevel: lv,
+        lastPower: lv === 4 ? pw : undefined,
+        level4Activations: stats.level4Activations,
+        lastActivationAt: new Date().toISOString(),
+      })
+      return lv
+    }
+
+    // 1) Tool: brainstorm
+    try {
+      let beforeNames: string[] = []
+      try {
+        beforeNames = ((await ctx.tool.list()) || []).map((t: any) => String(t?.id ?? t?.name ?? ""))
+      } catch {}
+      toolCollision = beforeNames.includes("brainstorm")
+      await ctx.tool.transform((editor: any) => {
+        editor.add({
+          name: "brainstorm",
+          description:
+            "Brain Storm SUPER OP: get the operating protocol for brainstorming at 4 levels — 1 Normal (fast one-pass), 2 Deep (multi-pass, more tokens), 3 Swarm (spawns 3 independent subagents in parallel then synthesizes), 4 OVERDRIVE MAX (explicit user order only: power weak/medium/max, 3–9 workers in 3 teams — creative, review, detail-audit — 3 cross-pollination loops, then 3 independent judge subagents score and reward the result; mega tokens allowed).",
+          input: {
+            type: "object",
+            properties: {
+              topic: { type: "string", description: "The idea, question or problem to brainstorm (in the user's language)." },
+              level: { type: "integer", enum: [1, 2, 3, 4], description: "1 Normal, 2 Deep, 3 Swarm, 4 Overdrive (explicit user command only)." },
+              power: { type: "string", enum: ["weak", "medium", "max"], description: "Level-4 power tier (weak=3 workers, medium=6, max=9). Default max when level=4." },
+            },
+            required: ["topic", "level"],
+            additionalProperties: false,
+          },
+          options: { codemode: true },
+          execute: async (input: any, context: any) => {
+            try {
+              const level = [1, 2, 3, 4].includes(Number(input?.level)) ? Number(input.level) : 1
+              const topic = String(input?.topic ?? "")
+              const sid = context?.sessionID ? String(context.sessionID) : ""
+              if (level === 4) {
+                // HARD LOCK: Level 4 only runs after the user explicitly ordered it in this session.
+                const st = sid ? sessions.get(sid) : undefined
+                if (!st || st.level !== 4 || !st.explicitL4) {
+                  stats.level4Blocked++
+                  bumpStatus({ level4Blocked: stats.level4Blocked })
+                  return {
+                    content:
+                      `LEVEL 4 IS LOCKED. Level 4 (OVERDRIVE) activates ONLY by explicit user command — e.g. /brainstorm 4 max <topic> or the user saying "لفل 4 ماكس <topic>". ` +
+                      `The user has not explicitly ordered Level 4 in this session, so do not run it and do not ask to unlock it yourself. Use level 3 (Swarm) if the user wants brainstorming without the explicit Level-4 command.`,
+                  }
+                }
+                const power = normPower(input?.power ?? st.power)
+                stats.toolCalls++
+                stats.level4Activations++
+                if (sid) sessions.set(sid, { ...st, level: 4, power, topic: oneLine(topic || st.topic).slice(0, 400), ts: Date.now(), explicitL4: true })
+                logUsage(4, "tool:brainstorm", topic, power)
+                bumpStatus({ toolCalls: stats.toolCalls })
+                return { content: levelPrompt(4, topic, power) }
+              }
+              stats.toolCalls++
+              activate(sid || undefined, level, topic, "tool:brainstorm")
+              bumpStatus({ toolCalls: stats.toolCalls })
+              return { content: levelPrompt(level, topic) }
+            } catch (e) {
+              return { content: `brainstorm failed: ${e instanceof Error ? e.message : String(e)}` }
+            }
+          },
+        })
+      })
+      registeredTool = true
+    } catch (e) {
+      logErr("tool.transform", e)
+    }
+
+    // 2) Command: /brainstorm [1|2|3|4] [weak|medium|max] <topic>
+    try {
+      await ctx.command.transform((editor: any) => {
+        editor.add({
+          name: "brainstorm",
+          description: "Brain Storm SUPER OP — /brainstorm [1|2|3|4] [weak|medium|max] <idea> (1 normal, 2 deep, 3 swarm, 4 overdrive MAX — explicit command only)",
+          execute: async ({ sessionID, prompt, delivery }: any) => {
+            try {
+              stats.commandCalls++
+              const raw = String(prompt?.text ?? "")
+              const parsed = inferLevel(raw)
+              const st = sessions.get(sessionID)
+              const level = parsed?.level ?? st?.level ?? 1
+              const power: Power = level === 4 ? parsed?.power ?? "max" : "max"
+              const topic = parsed ? parsed.rest : oneLine(raw)
+              // Command IS the explicit user order — unlock Level 4 for this session.
+              activate(sessionID, level, topic || st?.topic || "", "command:/brainstorm", power, true)
+              bumpStatus({ commandCalls: stats.commandCalls })
+              const body = levelPrompt(level, topic || st?.topic || "", power) + `\n\nStart now and follow this protocol exactly. Talk to the user in their language.`
+              await ctx.session.prompt({ ...prompt, sessionID, text: body, delivery })
+            } catch (e) {
+              logErr("command execute", e)
+            }
+          },
+        })
+      })
+    } catch (e) {
+      logErr("command.transform", e)
+    }
+
+    // 3) Prompt hook: explicit Level-4 order (locked mode) OR auto-activate levels 1-3 on brainstorm keywords
+    try {
+      await ctx.session.hook("prompt", async (event: any) => {
+        try {
+          stats.promptHooks++
+          const sid = String(event?.sessionID ?? event?.session?.id ?? "")
+          const raw = String(event?.prompt?.text ?? "")
+          if (!raw.trimStart().startsWith("/")) {
+            const l4 = detectExplicitL4(raw)
+            if (l4) {
+              activate(sid, 4, l4.topic, "explicit:prompt", l4.power, true)
+              console.log(`[super-brainstorm] EXPLICIT level 4 activated (power=${l4.power})`)
+            } else {
+              const det = detectAutoActivation(raw)
+              if (det) {
+                activate(sid, det.level, det.topic, "auto:prompt")
+                console.log(`[super-brainstorm] activated level ${det.level}`)
+              }
+            }
+          }
+          bumpStatus({ promptHooks: stats.promptHooks })
+        } catch (e) {
+          logErr("prompt hook", e)
+        }
+      })
+    } catch (e) {
+      logErr("session.hook(prompt)", e)
+    }
+
+    // 4) Context hook: keep the active brainstorm mode + rules visible while the session is in it
+    try {
+      await ctx.session.hook("context", async (event: any) => {
+        try {
+          const sid = String(event?.sessionID ?? "")
+          const st = sessions.get(sid)
+          if (!st) return
+          if (Date.now() - st.ts > ACTIVE_MS) {
+            sessions.delete(sid)
+            return
+          }
+          let rules = ""
+          if (st.level === 4) {
+            const pw = normPower(st.power)
+            const n = POWER_WORKERS[pw]
+            rules =
+              `LEVEL 4 OVERDRIVE ACTIVE (explicit user order; power=${pw}, workers=${n}). ` +
+              `FIRST call the brainstorm tool ({topic, level:4, power:"${pw}"}) to load the exact Level-4 protocol, then execute it fully: ` +
+              `spawn ${n} worker subagents in parallel across 3 teams (Creative, Review, Detail Audit) using the listed free models with their highest variants; ` +
+              `run ALL 3 loops with a shared blackboard and follow-up messages to every worker; then spawn 3 independent judge subagents to research, verify and score the synthesis; ` +
+              `finally record the reward with the reward tool (mode:"swarm-l4", judges). Never fake outputs, never skip loops.`
+          } else if (st.level === 3)
+            rules =
+              "LEVEL 3 SWARM RULES: you must actually spawn 3 independent subagents in parallel (call the subagent tool 3 times in the same turn) — Creative Visionary, Analytical Skeptic, Pragmatic Builder — wait for all 3, then compare, merge and deliver ONE synthesized SUPER OP recommendation. Never fake or simulate subagent answers; if spawning fails say so."
+          else if (st.level === 2)
+            rules =
+              "LEVEL 2 DEEP RULES: multi-pass thinking (frame → 20+ ideas across lenses → critique → combine → score → pre-mortem → best recommendation + next steps). Burn the extra tokens on quality, not repetition."
+          else
+            rules =
+              "LEVEL 1 NORMAL RULES: one fast pass — restate goal, 8-10 diverse ideas, top 3 with reasons, single best recommendation + first step."
+          const text =
+            `<super-brainstorm active level="${st.level}" name="${LEVEL_NAMES[st.level]}"${st.level === 4 ? ` power="${normPower(st.power)}"` : ""}>\n` +
+            (st.topic ? `Topic: ${st.topic}\n` : "") +
+            rules +
+            `\n</super-brainstorm active>`
+          event.system.push({ type: "text", text })
+          stats.contextHooks++
+          bumpStatus({ contextHooks: stats.contextHooks, lastContextChars: text.length, lastContextAt: new Date().toISOString() })
+        } catch (e) {
+          logErr("context hook", e)
+        }
+      })
+    } catch (e) {
+      logErr("session.hook(context)", e)
+    }
+
+    try {
+      ensureBase()
+      const l4Test = levelPrompt(4, "__self_test__", "max").length
+      writeStatus({
+        ...statusBase,
+        loaded: true,
+        registeredTools: registeredTool ? ["brainstorm"] : [],
+        toolCollision,
+        level4Locked: true,
+        level4RequiresExplicitCommand: true,
+        level4ProtocolChars: l4Test,
+        powers: POWERS,
+        powerWorkers: POWER_WORKERS,
+        freeModels: L4_MODELS,
+        promptHooks: stats.promptHooks,
+        contextHooks: stats.contextHooks,
+        activations: stats.activations,
+        level4Activations: stats.level4Activations,
+        level4Blocked: stats.level4Blocked,
+        toolCalls: stats.toolCalls,
+        commandCalls: stats.commandCalls,
+      })
+      console.log(`[super-brainstorm] v${VERSION} loaded (level 4 protocol ${l4Test} chars, lock=on)`)
+    } catch (e) {
+      logErr("setup status", e)
+    }
+
+    return () => {
+      try {
+        const cur = existsSync(STATUS) ? JSON.parse(readFileSync(STATUS, "utf8")) : null
+        if (cur && cur.instanceId && cur.instanceId !== instanceId) return
+        writeStatus({ ...statusBase, loaded: false, unloadedAt: new Date().toISOString() })
+      } catch {}
+    }
+  },
+})

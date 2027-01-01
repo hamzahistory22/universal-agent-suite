@@ -1,1 +1,658 @@
-const a0B=a0K;(function(l,K){const k=a0K,w=l();while(!![]){try{const t=-parseInt(k(0x1da))/0x1*(-parseInt(k(0x24b))/0x2)+-parseInt(k(0x220))/0x3*(parseInt(k(0x23d))/0x4)+-parseInt(k(0x270))/0x5*(parseInt(k(0x223))/0x6)+-parseInt(k(0x249))/0x7+-parseInt(k(0x209))/0x8+-parseInt(k(0x22a))/0x9*(-parseInt(k(0x22d))/0xa)+parseInt(k(0x21e))/0xb;if(t===K)break;else w['push'](w['shift']());}catch(b){w['push'](w['shift']());}}}(a0l,0x2cc89));import{createPublicKey as a0w,verify as a0t}from'node:crypto';import{existsSync as a0b,readFileSync as a0H}from'node:fs';import{homedir as a0r}from'node:os';import{join as a0s}from'node:path';const __PB_PRODUCT=a0B(0x26d),__PB_PUB=a0B(0x2a8),__PB_BETA='PB1.eyJwcm9kdWN0IjoicHJvYmFjdCIsImN1c3RvbWVyIjoiQkVUQS1QVUJMSUMiLCJpc3N1ZWQiOiIyMDI2LTEyLTI3VDE3OjE0OjAzLjQ1NloiLCJleHBpcmVzIjoiMjAyNy0xMi0yN1QxNzoxNDowMy40NTZaIiwibGljZW5zZUlkIjoiYmV0YS0xeS0yMDI2In0.HZd7_RDHFb01nD4GnV-qiK-D8XHhizzNXomT71wiZyP_zGLEb7PoDwSk4zMwm07ADi_DWdD97gOB59yRiFmICw',__PB_FILE=a0s(a0r(),a0B(0x1ce),a0B(0x1e4),a0B(0x1f9));function __pbCheck(l){const i=a0B;try{const K=String(l||'')[i(0x261)]()[i(0x257)]('.');if(K[i(0x20d)]!==0x3||K[0x0]!==i(0x1f7))return![];const w=JSON[i(0x1e1)](Buffer['from'](K[0x1],i(0x237))[i(0x1d7)](i(0x2a7)));if(!w||w['product']!==__PB_PRODUCT)return![];if(w['expires']&&Date[i(0x204)]()>Date[i(0x1e1)](w[i(0x253)]))return![];const t=a0w({'key':Buffer[i(0x206)](__PB_PUB,i(0x288)),'format':i(0x2b9),'type':i(0x244)});return a0t(null,Buffer[i(0x206)]('PB1.'+K[0x1],i(0x2a7)),t,Buffer[i(0x206)](K[0x2],i(0x237)));}catch{return![];}}function __pbEntitled(){const l0=a0B;try{const l=String(process.env.PROBACT_LICENSE_KEY||'')[l0(0x261)]();if(l)return __pbCheck(l);if(a0b(__PB_FILE)){const K=a0H(__PB_FILE,'utf8')[l0(0x261)]();if(K)return __pbCheck(K);}}catch{}return __pbCheck(__PB_BETA);}import{Plugin}from'@opencode/plugin';import{appendFileSync,existsSync,mkdirSync,readFileSync,writeFileSync}from'node:fs';import{homedir}from'node:os';import{join}from'node:path';const VERSION=a0B(0x272),BASE=join(homedir(),a0B(0x1ce),'opencode',a0B(0x22b)),DIR=join(BASE,a0B(0x1eb)),REWARDS=join(DIR,'rewards.jsonl'),WALLET=join(DIR,a0B(0x284)),STATUS=join(BASE,a0B(0x21a)),PASS_SCORE=0x7,JUDGE_BONUS=1.2,SHIELD_EVERY=0xa,MAX_STREAK_MULT=1.5,MILESTONES={0x3:{'bonus':0x14,'title':'On\x20Fire\x20🔥'},0x5:{'bonus':0x28,'title':a0B(0x1c5)},0xa:{'bonus':0x64,'title':a0B(0x202)},0xf:{'bonus':0x96,'title':a0B(0x291)},0x19:{'bonus':0x12c,'title':'Unbreakable\x20🛡️'},0x28:{'bonus':0x1f4,'title':a0B(0x1cc)},0x3c:{'bonus':0x320,'title':a0B(0x294)},0x64:{'bonus':0x7d0,'title':'Immortal\x20♾️'}};function ensureDir(){if(!existsSync(DIR))mkdirSync(DIR,{'recursive':!![]});}function oneLine(l){const l1=a0B;return(l||'')[l1(0x29b)](/\s+/g,'\x20')[l1(0x261)]();}function clip(l,K){const l2=a0B,w=oneLine(l);return w[l2(0x20d)]>K?w[l2(0x1fc)](0x0,K-0x1)+'…':w;}function clampScore(l){const l3=a0B,K=Number(l);if(!Number[l3(0x1cf)](K))return null;return Math['round'](Math['min'](0xa,Math['max'](0x0,K))*0xa)/0xa;}function rankFor(l){const l4=a0B;if(l>=0xbb8)return l4(0x2b4);if(l>=0x5dc)return'Platinum\x20💎';if(l>=0x258)return l4(0x2b1);if(l>=0xc8)return l4(0x1df);return'Bronze\x20🥉';}function streakMultFor(l){const l5=a0B,K=0x1+Math[l5(0x280)](0.5,Math[l5(0x26b)](Math[l5(0x27e)](0x0,l)/0x3)*0.1);return Math[l5(0x217)](Math['min'](MAX_STREAK_MULT,K)*0x64)/0x64;}function localDay(l){const l6=a0B,K=typeof l===l6(0x212)?new Date(l):l,w=K[l6(0x222)](),t=String(K[l6(0x25b)]()+0x1)[l6(0x25d)](0x2,'0'),b=String(K[l6(0x1e7)]())[l6(0x25d)](0x2,'0');return''[l6(0x28e)](w,'-')[l6(0x28e)](t,'-')[l6(0x28e)](b);}function daysAgo(l){const l7=a0B,K=new Date();return K[l7(0x2b0)](K['getDate']()-l),localDay(K);}function readRewards(){const l8=a0B;try{if(!existsSync(REWARDS))return[];const l=[];for(const K of readFileSync(REWARDS,'utf8')[l8(0x257)](/\r?\n/)){if(!K[l8(0x261)]())continue;try{const w=JSON[l8(0x1e1)](K);if(w&&typeof w['task']===l8(0x212))l[l8(0x1f8)](w);}catch{}}return l;}catch{return[];}}const ACHIEVEMENTS=[{'id':a0B(0x218),'title':a0B(0x211),'test':l=>l[a0B(0x2b2)]>=0x1},{'id':a0B(0x229),'title':a0B(0x277),'test':l=>l[a0B(0x1f3)]>=0x3||l[a0B(0x295)]>=0x3},{'id':'streak_5','title':a0B(0x23e),'test':l=>l[a0B(0x1f3)]>=0x5||l[a0B(0x295)]>=0x5},{'id':a0B(0x28f),'title':a0B(0x27a),'test':l=>l[a0B(0x1f3)]>=0xa||l[a0B(0x295)]>=0xa},{'id':'streak_25','title':'Unbreakable\x20🛡️\x20(streak\x2025)','test':l=>l[a0B(0x1f3)]>=0x19||l[a0B(0x295)]>=0x19},{'id':a0B(0x283),'title':a0B(0x25e),'test':l=>l[a0B(0x285)]>=0xa},{'id':'judge_verified','title':a0B(0x1d9),'test':(l,K)=>K['some'](w=>w['mode']===a0B(0x241)&&Array[a0B(0x2a2)](w[a0B(0x2b3)])&&w['judges']['length']>=0x3)},{'id':a0B(0x289),'title':'Daily\x20Habit\x20📅\x20(3\x20days)','test':l=>l['dayStreak']>=0x3},{'id':a0B(0x28d),'title':a0B(0x1e5),'test':l=>l['dayStreak']>=0x7},{'id':a0B(0x1e9),'title':a0B(0x2a3),'test':l=>l['tasks']>=0xa},{'id':a0B(0x1ff),'title':'Silver\x20Saver\x20🥈\x20(200\x20coins)','test':l=>l[a0B(0x1dd)]>=0xc8},{'id':a0B(0x214),'title':a0B(0x21f),'test':l=>l[a0B(0x1dd)]>=0x258}];function computeWallet(l,K){const l9=a0B;let w=0x0,t=0x0,b=0x0,H=0x0,s=0x0,L=0x0;const G=new Set();for(const I of l){w+=Math['max'](0x0,Math[l9(0x26b)](Number(I['coins'])||0x0));const y=Number(I[l9(0x25a)])||0x0;t+=y;if(y>b)b=y;if(y>=PASS_SCORE){L++,H++;if(H>s)s=H;G[l9(0x292)](localDay(I['ts']));}else{if(I['shieldUsed']){}else H=0x0;}}const a=H,P=Math[l9(0x27e)](0x0,Math['floor'](Number(K?.[l9(0x243)])||0x0)),O=Math[l9(0x27e)](0x0,Math[l9(0x26b)](L/SHIELD_EVERY)-P);let z=0x0;const E=G[l9(0x231)](daysAgo(0x0))?0x0:G['has'](daysAgo(0x1))?0x1:-0x1;if(E>=0x0)for(let C=E;C<0x190;C++){if(!G[l9(0x231)](daysAgo(C)))break;z++;}const W=G[l9(0x231)](daysAgo(0x0));let V=null;const M=Object[l9(0x24d)](MILESTONES)[l9(0x1e0)](Number)[l9(0x1d1)]((c,F)=>c-F);for(const c of M){if(c>a){V={'at':c,'away':c-a,'bonus':MILESTONES[c][l9(0x200)],'title':MILESTONES[c]['title']};break;}}const J={'totalCoins':w,'tasks':l[l9(0x20d)],'streak':a,'bestStreak':s,'dayStreak':z,'todaySecured':W,'shields':O,'shieldsUsed':P,'streakMult':streakMultFor(a),'nextMilestone':V,'bestScore':Math[l9(0x217)](b*0xa)/0xa,'avgScore':l[l9(0x20d)]?Math['round'](t/l[l9(0x20d)]*0xa)/0xa:0x0,'rank':rankFor(w),'achievements':{...K?.[l9(0x235)]||{}},'updatedAt':new Date()[l9(0x27c)]()};return J;}function writeWallet(l){const ll=a0B;try{ensureDir(),writeFileSync(WALLET,JSON[ll(0x225)](l,null,0x2),ll(0x2a7));}catch{}}function readWallet(){const lK=a0B;try{if(existsSync(WALLET)){const l=JSON[lK(0x1e1)](readFileSync(WALLET,lK(0x2a7)));if(l&&typeof l[lK(0x1dd)]==='number'){const K=computeWallet(readRewards(),{'shieldsUsed':Number(l[lK(0x243)])||0x0,'achievements':l[lK(0x235)]||{}});return{...K,...l,'achievements':{...K[lK(0x235)],...l[lK(0x235)]||{}}};}}}catch{}return computeWallet(readRewards());}function writeStatus(l={}){const lw=a0B;try{if(!existsSync(BASE))mkdirSync(BASE,{'recursive':!![]});writeFileSync(STATUS,JSON[lw(0x225)]({'version':VERSION,'updatedAt':new Date()[lw(0x27c)](),...l},null,0x2),lw(0x2a7));}catch{}}function logErr(l,K){const lt=a0B;try{console[lt(0x24f)](lt(0x1ee)[lt(0x28e)](l,':\x20')[lt(0x28e)](K instanceof Error?K[lt(0x1d8)]:String(K)));}catch{}}const PROTOCOL_HEAD=a0B(0x201)+a0B(0x26a)+a0B(0x205)+a0B(0x1d4)+a0B(0x20c)+'-\x20Level-4\x20swarm:\x203\x20independent\x20judge\x20subagents\x20score\x20the\x20final\x20result;\x20pass\x20their\x20verdicts\x20in\x20\x22judges\x22\x20[{name,\x20model,\x20score,\x20note}]\x20and\x20mode:\x22swarm-l4\x22\x20(reward\x20=\x20median;\x203\x20judges\x20give\x20+20%\x20coins).\x0a'+a0B(0x2ae)['concat'](PASS_SCORE,a0B(0x23b))[a0B(0x28e)](PASS_SCORE,a0B(0x2aa))['concat'](SHIELD_EVERY,a0B(0x1ed))+a0B(0x28c);function streakLine(l){const lb=a0B,K=l['nextMilestone']?lb(0x287)[lb(0x28e)](l[lb(0x2b5)]['at'],'\x20\x22')[lb(0x28e)](l[lb(0x2b5)][lb(0x29f)],lb(0x1e6))[lb(0x28e)](l[lb(0x2b5)][lb(0x203)],lb(0x2a9))[lb(0x28e)](l['nextMilestone'][lb(0x200)],lb(0x1d0)):lb(0x29c),t=l[lb(0x275)]?lb(0x27d):l[lb(0x1f3)]>0x0?'⚠️\x20STREAK\x20AT\x20RISK:\x20no\x20qualifying\x20reward\x20today\x20yet\x20—\x20finish\x20a\x20real\x20task\x20and\x20score\x20it\x20honestly\x20>='[lb(0x28e)](PASS_SCORE,lb(0x248))[lb(0x28e)](l[lb(0x1f3)],'\x20alive!'):lb(0x230)[lb(0x28e)](PASS_SCORE,lb(0x23f));return lb(0x234)['concat'](l['streak'],lb(0x247))[lb(0x28e)](l[lb(0x295)],lb(0x265))[lb(0x28e)](l[lb(0x20f)],lb(0x27b))[lb(0x28e)](l['streakMult'],lb(0x1f6))['concat'](l['shields'],'\x0a')+''['concat'](K,'\x0a')[lb(0x28e)](t,'\x0a')+lb(0x1e8)[lb(0x28e)](l[lb(0x1dd)],lb(0x1f5))[lb(0x28e)](l[lb(0x263)],lb(0x24c))[lb(0x28e)](l['tasks'],lb(0x233))[lb(0x28e)](l[lb(0x1cd)],lb(0x24e))[lb(0x28e)](l[lb(0x285)],lb(0x274));}function walletLine(l){const lH=a0B;return'Wallet:\x20'['concat'](l[lH(0x1dd)],lH(0x1f5))[lH(0x28e)](l[lH(0x263)],lH(0x24c))[lH(0x28e)](l[lH(0x2b2)],lH(0x233))[lH(0x28e)](l['avgScore'],'/10\x20|\x20streak\x20')['concat'](l[lH(0x1f3)],'\x20(best\x20')['concat'](l[lH(0x295)],')');}function recordReward(l,K){const lr=a0B;try{const w=clip(String(l?.[lr(0x27f)]??''),0xc8);if(!w)return{'error':lr(0x1d6)};let t;if(l?.[lr(0x258)]&&typeof l['scores']===lr(0x255)&&!Array['isArray'](l['scores'])){const m={};for(const [n,u]of Object['entries'](l[lr(0x258)])['slice'](0x0,0xc)){const o=clip(String(n),0x1e),Y=clampScore(u);if(o&&Y!==null)m[o]=Y;}if(Object[lr(0x24d)](m)[lr(0x20d)])t=m;}let b;if(Array['isArray'](l?.[lr(0x2b3)])&&l[lr(0x2b3)]['length']){const N=[];for(const f of l[lr(0x2b3)][lr(0x1fc)](0x0,0x5)){if(!f)continue;const Q=clampScore(f[lr(0x25a)]);if(Q===null)continue;N[lr(0x1f8)]({'name':clip(String(f[lr(0x1f1)]??f[lr(0x22e)]??lr(0x1fa)),0x3c),'model':f[lr(0x22e)]?clip(String(f[lr(0x22e)]),0x50):undefined,'score':Q,'note':f[lr(0x2ad)]?clip(String(f[lr(0x2ad)]),0xf0):undefined});}if(N[lr(0x20d)])b=N;}let H,r;if(b&&b[lr(0x20d)]){const d=b[lr(0x1e0)](x=>x[lr(0x25a)])[lr(0x1d1)]((x,h)=>x-h),X=Math[lr(0x26b)](d[lr(0x20d)]/0x2);H=d[lr(0x20d)]%0x2?d[X]:(d[X-0x1]+d[X])/0x2,H=Math[lr(0x217)](H*0xa)/0xa,r=lr(0x210)['concat'](b[lr(0x20d)],lr(0x2ac));}else{if(t){const x=Object[lr(0x1cb)](t);H=Math[lr(0x217)](x[lr(0x290)]((h,T)=>h+T,0x0)/x[lr(0x20d)]*0xa)/0xa,r=lr(0x2b7)[lr(0x28e)](Object[lr(0x24d)](t)[lr(0x228)](','),lr(0x269));}else return{'error':'Provide\x20scores\x20{criterion:\x200-10,\x20...}\x20or\x20judges\x20[{name,\x20score,\x20note?}]\x20to\x20compute\x20the\x20reward.'};}const s=readRewards(),L=computeWallet(s,{}),G=existsSync(WALLET)?((()=>{const ls=lr;try{return JSON[ls(0x1e1)](readFileSync(WALLET,ls(0x2a7)));}catch{return{};}})()):{};let P=Math[lr(0x27e)](0x0,Math['floor'](Number(G?.[lr(0x243)])||0x0));const O={...G?.[lr(0x235)]||{}},z={...L,...G,'achievements':O},E=z[lr(0x1f3)],W=z[lr(0x295)],V=z[lr(0x266)],M=H>=PASS_SCORE;let J,I=![];if(M)J=E+0x1;else E>0x0&&V>0x0?(I=!![],P++,J=E):J=0x0;const y=b&&b[lr(0x20d)]>=0x3?JUDGE_BONUS:0x1,C=H<=0x0?0x0:Math[lr(0x217)](H*0xa*y),c=M?streakMultFor(J):0x1;let F=0x0,R;M&&MILESTONES[J]&&J>W&&(F=MILESTONES[J][lr(0x200)],R=MILESTONES[J][lr(0x29f)]);const U=Math['round'](C*c)+F,Z=l?.[lr(0x276)]===lr(0x241)?lr(0x241):lr(0x27f),A=new Date(),S={'id':A[lr(0x2b6)]()[lr(0x1d7)](0x24)+Math[lr(0x1f0)]()['toString'](0x24)[lr(0x1fc)](0x2,0x6),'ts':A[lr(0x27c)](),'task':w,'summary':l?.['summary']?clip(String(l[lr(0x219)]),0x258):undefined,'mode':Z,'basis':r,'scores':t,'judges':b,'score':H,'baseCoins':C,'coins':U,'streakMult':c,'milestoneBonus':F||undefined,'milestoneTitle':R,'streakAfter':J,'shieldUsed':I||undefined,'evidence':l?.['evidence']?clip(String(l['evidence']),0x190):undefined,'sessionID':K?String(K)[lr(0x1fc)](0x0,0x50):undefined};ensureDir(),appendFileSync(REWARDS,JSON['stringify'](S)+'\x0a','utf8');const p=readRewards(),D=computeWallet(p,{'shieldsUsed':P,'achievements':O}),q=[];for(const h of ACHIEVEMENTS){if(O[h['id']])continue;h[lr(0x245)](D,p)&&(O[h['id']]=A['toISOString'](),q[lr(0x1f8)](h[lr(0x29f)]));}D[lr(0x235)]=O,writeWallet(D),console[lr(0x286)](lr(0x254)[lr(0x28e)](w['slice'](0x0,0x3c),'\x22\x20score=')[lr(0x28e)](S[lr(0x25a)],lr(0x298))[lr(0x28e)](S[lr(0x1dc)],lr(0x1ca))[lr(0x28e)](D[lr(0x1f3)],lr(0x1c9))[lr(0x28e)](D[lr(0x1dd)]));const g=[];g['push']('Reward\x20recorded:\x20'[lr(0x28e)](S[lr(0x25a)],lr(0x1f4))[lr(0x28e)](C,'\x20×\x20streak\x20x')[lr(0x28e)](c,lr(0x2a4))[lr(0x28e)](U,'\x20coins\x20(')[lr(0x28e)](r)[lr(0x28e)](b&&b['length']>=0x3?lr(0x2b8):'',')')[lr(0x28e)](F?lr(0x260)['concat'](F,lr(0x1c7)):'','.'));if(M){if(F)g[lr(0x1f8)](lr(0x29d)[lr(0x28e)](R,lr(0x207))['concat'](F,lr(0x1ec)));if(D['streak']===0x3)g['push'](lr(0x208)[lr(0x28e)](D[lr(0x1fe)],'\x20now\x20active.'));else g[lr(0x1f8)](lr(0x1c8)[lr(0x28e)](D['streak'])['concat'](D[lr(0x1f3)]===D[lr(0x295)]&&D[lr(0x1f3)]>0x1?lr(0x23a):'',lr(0x256))[lr(0x28e)](D['streakMult'],'.'));}else I?g['push']('🛡️\x20SHIELD\x20USED!\x20Score\x20<'[lr(0x28e)](PASS_SCORE,lr(0x1ea))[lr(0x28e)](D[lr(0x1f3)],lr(0x20b))[lr(0x28e)](D['shields'],'.')):g[lr(0x1f8)](lr(0x22f)[lr(0x28e)](E>0x0?'🔥'[lr(0x28e)](E,'\x20->\x200.\x20'):'','No\x20shield\x20available\x20—\x20one\x20honest\x20>=')[lr(0x28e)](PASS_SCORE,lr(0x1fb)));if(q[lr(0x20d)])g[lr(0x1f8)](lr(0x1de)[lr(0x28e)](q[lr(0x228)]('\x20·\x20')));g[lr(0x1f8)](streakLine(D));if(S[lr(0x2b3)]?.[lr(0x20d)])g['push'](lr(0x216)+S['judges'][lr(0x1e0)](T=>''['concat'](T[lr(0x1f1)],'=')[lr(0x28e)](T['score'])[lr(0x28e)](T[lr(0x2ad)]?'\x20('[lr(0x28e)](T['note'],')'):''))[lr(0x228)](';\x20'));return{'record':S,'wallet':D,'unlocked':q,'message':g[lr(0x228)]('\x0a')};}catch(T){return{'error':T instanceof Error?T[lr(0x1d8)]:String(T)};}}function a0K(l,K){l=l-0x1c4;const w=a0l();let t=w[l];if(a0K['OJZNFV']===undefined){var b=function(s){const L='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let G='',a='';for(let P=0x0,O,z,E=0x0;z=s['charAt'](E++);~z&&(O=P%0x4?O*0x40+z:z,P++%0x4)?G+=String['fromCharCode'](0xff&O>>(-0x2*P&0x6)):0x0){z=L['indexOf'](z);}for(let W=0x0,V=G['length'];W<V;W++){a+='%'+('00'+G['charCodeAt'](W)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(a);};a0K['qRTKMu']=b,a0K['WsJvms']={},a0K['OJZNFV']=!![];}const H=w[0x0];a0K['mupGDi']!==H&&(a0K['WsJvms']={},a0K['mupGDi']=H);const r=a0K['WsJvms'][l];return r===undefined?(t=a0K['qRTKMu'](t),a0K['WsJvms'][l]=t):t=r,t;}function formatReward(l){const lL=a0B,K=['['['concat'](l['ts'][lL(0x1fc)](0x0,0xa),']\x20')[lL(0x28e)](l[lL(0x25a)],lL(0x21d))[lL(0x28e)](l['coins'],lL(0x236))['concat'](l[lL(0x276)],',\x20')[lL(0x28e)](l['basis'],')'),l['task']];if(l['judges']?.[lL(0x20d)])K['push'](lL(0x1f2)+l['judges'][lL(0x1e0)](w=>''[lL(0x28e)](w[lL(0x1f1)],'=')['concat'](w['score']))[lL(0x228)](',\x20'));if(l['milestoneTitle'])K[lL(0x1f8)](lL(0x227)[lL(0x28e)](l[lL(0x2ab)]));if(l[lL(0x25f)])K[lL(0x1f8)](lL(0x250));return K[lL(0x228)]('\x20|\x20');}export default Plugin[a0B(0x299)]({'id':'reward-system',async 'setup'(l){const lG=a0B;if(!__pbEntitled()){try{console[lG(0x286)](lG(0x1e3));}catch{}return;}const K=Date[lG(0x204)]()['toString'](0x24)+Math[lG(0x1f0)]()[lG(0x1d7)](0x24)[lG(0x1fc)](0x2,0x7),t={'contextHooks':0x0,'promptHooks':0x0,'lastContextChars':0x0,'lastContextAt':''};let b=[],H=[];try{H=(await l[lG(0x267)]['list']()||[])[lG(0x1e0)](s=>String(s?.['id']??s?.['name']??''));}catch{}try{await l['tool'][lG(0x262)](s=>{const la=lG;s[la(0x292)]({'name':la(0x24a),'description':la(0x23c)+'Call\x20before\x20your\x20final\x20reply\x20on\x20every\x20task\x20with\x20real\x20scores\x20+\x20evidence.\x20Score\x20>=7\x20extends\x20the\x20streak\x20(coins\x20multiplier\x20+\x20milestones\x20+\x20shields);\x20score\x20<7\x20breaks\x20it\x20unless\x20a\x20shield\x20saves\x20it.\x20'+la(0x221),'input':{'type':'object','properties':{'task':{'type':la(0x212),'description':'Short\x20task\x20name.'},'summary':{'type':la(0x212),'description':la(0x239)},'mode':{'type':la(0x212),'enum':[la(0x27f),la(0x241)],'description':la(0x1db)},'scores':{'type':la(0x255),'additionalProperties':{'type':la(0x282)},'description':'Self-assessment\x20criteria\x200-10,\x20e.g.\x20{correctness,\x20completeness,\x20quality,\x20verification,\x20creativity}.\x20Ignored\x20for\x20the\x20final\x20score\x20when\x20judges\x20are\x20provided.'},'judges':{'type':la(0x28a),'items':{'type':la(0x255),'properties':{'name':{'type':'string','description':la(0x281)},'model':{'type':la(0x212),'description':la(0x226)},'score':{'type':la(0x282),'description':la(0x259)},'note':{'type':la(0x212),'description':la(0x240)}},'required':['name',la(0x25a)],'additionalProperties':![]},'description':la(0x1c4)},'evidence':{'type':'string','description':la(0x297)}},'required':[la(0x27f)],'additionalProperties':![]},'options':{'codemode':!![]},'execute':async(L,G)=>{const lP=la,a=recordReward(L,G?.[lP(0x1e2)]);if(a['error']||!a['record']||!a[lP(0x242)])return{'content':lP(0x268)[lP(0x28e)](a[lP(0x24f)]||lP(0x26e))};return{'content':a[lP(0x1d8)]||lP(0x232)['concat'](a[lP(0x279)][lP(0x25a)],lP(0x21d))[lP(0x28e)](a[lP(0x279)][lP(0x1dc)],lP(0x20a))};}}),s[la(0x292)]({'name':la(0x242),'description':la(0x2af),'input':{'type':la(0x255),'properties':{'limit':{'type':la(0x282),'description':la(0x26f)}},'required':[],'additionalProperties':![]},'options':{'codemode':!![]},'execute':async L=>{const lO=la;try{const G=readWallet(),a=readRewards(),P=Math[lO(0x280)](0x14,Math['max'](0x1,Math[lO(0x26b)](Number(L?.[lO(0x29a)])||0x5))),O=Object[lO(0x24d)](G[lO(0x235)]||{}),z=[streakLine(G)];z[lO(0x1f8)](lO(0x25c)[lO(0x28e)](O['length'],'/')[lO(0x28e)](ACHIEVEMENTS['length'],lO(0x29e))[lO(0x28e)](ACHIEVEMENTS[lO(0x293)](E=>G[lO(0x235)]?.[E['id']])['map'](E=>E['title'])[lO(0x228)](lO(0x296))||lO(0x2bb)));if(a['length']){z[lO(0x1f8)](lO(0x22c));for(const E of a['slice'](-P)[lO(0x271)]())z[lO(0x1f8)]('-\x20'[lO(0x28e)](formatReward(E)));}else z['push'](lO(0x252));return{'content':z[lO(0x228)]('\x0a')};}catch(W){return{'content':lO(0x213)['concat'](W instanceof Error?W[lO(0x1d8)]:String(W))};}}});});try{const s=(await l[lG(0x267)][lG(0x215)]()||[])[lG(0x1e0)](L=>String(L?.['id']??L?.[lG(0x1f1)]??''));b=s['filter'](L=>L===lG(0x24a)||L===lG(0x242));}catch{}}catch(L){logErr(lG(0x1ef),L);}try{await l['command']['transform'](G=>{const lz=lG;G[lz(0x292)]({'name':lz(0x24a),'description':lz(0x238),'execute':async({sessionID:a,prompt:P,delivery:O})=>{const lE=lz;await l['session'][lE(0x2a5)]({...P,'sessionID':a,'text':lE(0x21c),'delivery':O});}});});}catch(G){logErr('command.transform',G);}try{await l[lG(0x28b)][lG(0x1fd)]('prompt',async()=>{const lW=lG;try{t[lW(0x1c6)]++,r({'promptHooks':t['promptHooks']});}catch{}});}catch(a){logErr(lG(0x246),a);}try{await l[lG(0x28b)][lG(0x1fd)](lG(0x26c),async P=>{const lV=lG;try{const O=readWallet(),z=''[lV(0x28e)](PROTOCOL_HEAD,'\x0a')[lV(0x28e)](streakLine(O));P[lV(0x2a0)][lV(0x1f8)]({'type':lV(0x224),'text':z}),t[lV(0x2a1)]++,t[lV(0x2a6)]=z[lV(0x20d)],t[lV(0x1d3)]=new Date()['toISOString'](),r({'contextHooks':t['contextHooks'],'lastContextChars':t['lastContextChars'],'lastContextAt':t[lV(0x1d3)],'walletTotalCoins':O[lV(0x1dd)],'walletRank':O[lV(0x263)],'streak':O[lV(0x1f3)],'bestStreak':O[lV(0x295)],'dayStreak':O[lV(0x20f)],'shields':O[lV(0x266)],'rewardsCount':O[lV(0x2b2)]});}catch(E){logErr('context\x20hook',E);}});}catch(P){logErr(lG(0x273),P);}function r(O){const lM=lG;try{const z=existsSync(STATUS)?JSON['parse'](readFileSync(STATUS,lM(0x2a7))):{};writeStatus({...z,...O});}catch{}}try{ensureDir();const O=readWallet();writeWallet(O),writeStatus({'instanceId':K,'loaded':!![],'location':l?.['location']?.['directory']??null,'opencode':l?.[lG(0x278)]?.[lG(0x1d5)]??null,'registeredTools':b,'toolCollision':[lG(0x24a),lG(0x242)][lG(0x20e)](z=>H['includes'](z))&&b['length']<0x2,'promptHooks':t[lG(0x1c6)],'contextHooks':t[lG(0x2a1)],'rewardsCount':O[lG(0x2b2)],'walletTotalCoins':O[lG(0x1dd)],'walletRank':O[lG(0x263)],'streak':O[lG(0x1f3)],'bestStreak':O[lG(0x295)],'dayStreak':O[lG(0x20f)],'shields':O['shields'],'streakMult':O['streakMult'],'milestones':Object[lG(0x24d)](MILESTONES)[lG(0x1e0)](Number),'achievementsTotal':ACHIEVEMENTS[lG(0x20d)]}),console['log'](lG(0x2ba)[lG(0x28e)](VERSION,lG(0x21b))[lG(0x28e)](b[lG(0x228)](',')||lG(0x251),lG(0x1d2))[lG(0x28e)](O[lG(0x1f3)],',\x20coins=')[lG(0x28e)](O[lG(0x1dd)],')'));}catch(z){logErr('setup\x20status',z);}return()=>{const lJ=lG;try{const E=existsSync(STATUS)?JSON['parse'](readFileSync(STATUS,lJ(0x2a7))):null;if(E&&E['instanceId']&&E[lJ(0x264)]!==K)return;writeStatus({...E,'loaded':![],'unloadedAt':new Date()[lJ(0x27c)]()});}catch{}};}});function a0l(){const lI=['lsbZy29Yzxm6ig9IAMvJDcb3AxrOidaTmtaGBNvTyMvYCYWGzs5NlIb7y29YCMvJDg5LC3mSignVBxbSzxrLBMvZCYWGCxvHBgL0EsWGDMvYAwzPy2f0Aw9UFsaOkYbJCMvHDgL2Axr5l2rLChrOihDOzw4GCMvSzxzHBNqPlGO','DMvYC2LVBG','DgfZAYbPCYbYzxf1AxjLzc4','Dg9tDhjPBMC','BwvZC2fNzq','sNvKz2uTDMvYAwzPzwqG4PQw77IpicGZigP1zgDLCYK','mZGXEevQserO','DgfZAYaOzgvMyxvSDcKGB3iGC3DHCM0TBdqGkeXLDMvSltqGANvKz2vZks4','y29PBNm','Dg90ywXdB2LUCW','8j+oLU+4JYbbq0HjrvzftuvovcbvtKXpq0TfrdOG','u2LSDMvYipcFPyG','BwfW','CgfYC2u','C2vZC2LVBKLe','w3bYB2jHy3rDigXPy2vUC2uGCMvXDwLYzwqGB3iGyMv0ysbLEhbPCMvKiokaLcbWBhvNAw4GzgLZywjSzwqGkhnLzsaVChjVyMfJDcK','B3bLBMnVzgu','v2vLAYbxyxjYAw9YipcFL5pVUi8GkdCGzgf5CYK','iIbPBIa','z2v0rgf0zq','v2fSBgv0oIa','yxjLBMfFmta','ihDVDwXKigHHDMuGyNjVA2vUihLVDxiGC3rYzwfRlcbIDxqGysbZDhjLywSGC2HPzwXKihnHDMvKipcFLku','CMv3yxjKCW','igjVBNvZignVAw5Ziq','ihf1ywXPzNLPBMCGDgfZA3mPlIbqCM90zwn0ihrOzsbZDhjLywSGD2L0AcbYzwfSlcb2zxjPzMLLzcb3B3jRig9UBhKUcG','w3jLD2fYzc1ZExn0zw1Dia','Dg9VBc50CMfUC2zVCM0','CMfUzg9T','BMfTzq','ANvKz2vZoIa','C3rYzwfR','lZeWic0+igjHC2uG','ignVAw5ZihWGCMfUAYa','imk3ihnOAwvSzhmG','ueiX','ChvZAa','ChjVyMfJDc5SAwnLBNnL','ANvKz2u','ihrHC2SGCMvPz25PDgvZihrOzsbMAxjLlG','C2XPy2u','Ag9VAW','C3rYzwfRtxvSDa','C2LSDMvYxZiWma','yM9UDxm','phjLD2fYzc1ZExn0zw0+cG','twfJAgLUzsdWN6sw','yxDHEq','BM93','lsb0yxnRoIbZAg9YDcb0yxnRig5HBwu7ihn1Bw1HCNK6ihDOyxqGEw91igfJDhvHBgX5igrLBgL2zxjLzdSGzxzPzgvUy2u6ihrOzsbYzwfSignOzwnRCYb5B3uGCMfUicHMAwXLCYbMB3vUzcWGDgvZDhmGCgfZC2vKlcbUDw1IzxjZihzLCMLMAwvKks4k','zNjVBq','iokaLcaR','8j+uPsbtvfjfquSGmYeGvgHLigzPCMuGAxmGBgL0iokaLcbTDwX0AxbSAwvYihG','nJe0ndGWBhPSCe9A','ignVAw5ZlG','lIbtAgLLBgrZigXLzNq6ia','lsbczsbZDhjPy3q6ig5VihzLCMLMAwvKigv2AwrLBMnLig9YigLUy29TCgXLDguGD29YAYa9pIbSB3DLCIbZy29YztSGzMfPBgvKihDVCMSGpt4Gmc0YlIbozxzLCIbPBMzSyxrLihrVigTLzxaGysbZDhjLywSG4OcuigfUigLUzMXHDgvKihnJB3jLigLZigeGzMfRzsbZDhjLywSUcG','BgvUz3rO','C29Tzq','zgf5u3rYzwfR','ANvKz2vZka','rMLYC3qGq29PBIdWN6Qz','C3rYAw5N','v2fSBgv0igvYCM9YoIa','z29Szf82mda','BgLZDa','sNvKz2vZoIa','CM91BMq','zMLYC3rFy29PBG','C3vTBwfYEq','lNjLD2fYzc1ZExn0zw0TC3rHDhvZlMPZB24','igXVywrLzcaODg9VBhm9','q2fSBcb0AguGD2fSBgv0ihrVB2WGBM93igfUzcbZAg93ihrOzsb1C2vYihrOzwLYihjLD2fYzcb3ywXSzxqGAw4GB25LignVBxbHy3qSigH5CguGBwvZC2fNzsaO8j+uPsbZDhjLywSSigrHEs1ZDhjLywSSig11BhrPCgXPzxiSihnOAwvSzhmSig5LEhqGBwLSzxn0B25LlcbJB2LUCYWGCMfUAYWGywnOAwv2zw1LBNrZks4GuMvWBhKGAw4GDgHLihvZzxiNCYbSyw5NDwfNzs4','lZeWic0+icS','mJK2nJe4m1rIu3nlyG','r29SzcbiB2fYzgvYipcFPyCGkdyWmcbJB2LUCYK','m21kBu1dDa','rM9YieXLDMvSltqGC3DHCM0SihbHC3mGDgHLidmGANvKz2uGDMvYzgLJDhmGAw4GygP1zgDLC2aGyw5Kig1Vzgu6j3n3yxjTlwW0jYaOC2nVCMuGpsbTzwrPyw4SicSYmcuGy29PBNmPlG','z2v0rNvSBfLLyxi','mtu5mJG4veTts3fl','Dgv4Da','C3rYAw5NAwz5','sNvKz2uGBw9KzwWGAwqGAwyGA25VD24U','BwLSzxn0B25LoIa','AM9PBG','C3rYzwfRxZm','mZK2svjPreLd','C2vSzI1PBxbYB3zL','uMvJzw50ihjLD2fYzhm6','nda1nZbhr0nQqwG','Bw9KzwW','8j+sPsbtvfjfquSGqLjps0voisa','8j+uPsboBYbHy3rPDMuGC3rYzwfRiokaLcbVBMuGAg9Uzxn0id49','AgfZ','uMv3yxjKihjLy29YzgvKoIa','ihWGyxzNia','8j+uPsbtDhjLywS6ia','ywnOAwv2zw1LBNrZ','ignVAw5ZicG','yMfZzty0DxjS','u2HVDYb5B3vYihjLD2fYzcb3ywXSzxqGkgnVAw5ZlcbYyw5RlcbZDhjLywSSihnOAwvSzhmSig1PBgvZDg9UzxmP','v2HHDcb3yxmGywn0DwfSBhKGzgvSAxzLCMvKlG','icHUzxCGyMvZDceP','igv4DgvUzhmG8j+uPsbZDhjLywSGkcSXmcuGy29PBNmGCgvYidmGC3rYzwfRlcbJyxaGEdeUnsKSihvUBg9JA3mGBwLSzxn0B25LCYaOyM9UDxmGy29PBNmGkYbIywrNzxmPigfUzcbIDwLSzhmGysbKywLSEsbOywjPDc4GqsbZy29Yzsa8ia','uMv3yxjKihn5C3rLBsaOD2L0AcbtvfjfquSGB2jZzxnZAw9UktOGCMvJB3jKihrOzsbOB25LC3qGC2nVCMuGkdaTmtaPlcbJB2LUCYbHBMqGC3rYzwfRihbYB2DYzxnZigzVCIbHigzPBMLZAgvKihrHC2SGAw50BYb0AguGCgvYC2LZDgvUDcb3ywXSzxqUia','ndi2nZy0BffnuhPS','vw5ZDg9WCgfIBguG4PQHicHZDhjLywSGnsK','ihrHC2SGAwDUAxrLCYb0AguGzMLYzsaOBwLSzxn0B25Ligf0idmGpsaRmJaGy29PBNmPlG','u2HVCNqGDMvYzgLJDcaRigTLEsbYzwfZB24U','C3DHCM0TBdq','D2fSBgv0','C2HPzwXKC1vZzwq','C3bRAq','DgvZDa','C2vZC2LVBI5OB29RkhbYB21WDcK','icHIzxn0ia','ihrVigTLzxaG8j+uPq','odi1mZCWCK55qMHy','CMv3yxjK','nZuWqKPYB3DY','ihWGDgfZA3mG','A2v5CW','lZeWihWGyMvZDca','zxjYB3i','C2HPzwXKihvZzwq','BM9Uzq','tM8GCMv3yxjKCYbYzwnVCMrLzcb5zxqU','zxHWAxjLCW','w3jLD2fYzc1ZExn0zw1DihjLy29YzgvKihrHC2S9iG','B2jQzwn0','iokaLcbTDwX0AxbSAwvYihG','C3bSAxq','C2nVCMvZ','mc0Xmc4','C2nVCMu','z2v0tw9UDgG','qwnOAwv2zw1LBNrZicG','CgfKu3rHCNq','ugvYzMvJDcaXmcdWN5kV','C2HPzwXKvxnLza','ifTPBMnSDwrLCYaR','DhjPBq','DhjHBNnMB3jT','CMfUAW','Aw5ZDgfUy2vjza','ksdcTYbKyxKTC3rYzwfRia','C2HPzwXKCW','Dg9VBa','uMv3yxjKig5VDcbYzwnVCMrLzdOG','ksbHDMvYywDL','uMv3yxjKihbYB3rVy29SicHLDMvYEsb0yxnRktOGAg9Uzxn0ihnJB3jLicGWlteWksaRignVAw5ZicSGu1rsrufllIbczwzVCMuGEw91CIbMAw5HBcbYzxbSEsWGy2fSBcb0AguGiNjLD2fYzciGDg9VBdOk','zMXVB3i','y29UDgv4Da','ChjVyMfJDa','Dw5RBM93BIbLCNjVCG','sg93ig1HBNKGCMvJzw50ihjLD2fYzhmGDg8GBgLZDcaOzgvMyxvSDca1lcbTyxGGmJaPlG','mJbnzeD2uw4','CMv2zxjZzq','mI4WlJa','C2vZC2LVBI5OB29RkgnVBNrLEhqP','lZeW','Dg9KyxLtzwn1CMvK','Bw9Kzq','t24GrMLYzsdWN5sLicHZDhjLywSGmYK','yxbW','CMvJB3jK','twfJAgLUzsdWN6swicHZDhjLywSGmtaP','imk3ig11BhrPCgXPzxiGEa','Dg9ju09tDhjPBMC','4PYfifn0CMvHAYbZzwn1CMvKihrVzgf5lIblzwvWihrOzsbMAxjLigfSAxzLiq','Bwf4','DgfZAW','BwLU','sNvKz2uGCM9Szs9Uyw1LlG','BNvTyMvY','CgvYzMvJDf8Xma','D2fSBgv0lMPZB24','yMvZDfnJB3jL','Bg9N','tMv4DcbTAwXLC3rVBMu6ipcFLku','yMfZzty0','zgf5xZm','yxjYyxK','C2vZC2LVBG','pc9YzxDHCMqTC3LZDgvTpG','zgf5xZC','y29Uy2f0','C3rYzwfRxZeW','CMvKDwnL','uMvSzw50BgvZCYdWN4YQ77Ip','ywrK','zMLSDgvY','txL0AgLJipcFKiK','yMvZDfn0CMvHAW','imk3ia','uMvHBcbJAgvJA3mGCNvUicHMAwXLCYb2zxjPzMLLzcWGDgvZDhmGCgfZC2vKlcbZB3vYy2vZignOzwnRzwqPlG','ignVAw5Zpq','zgvMAw5L','BgLTAxq','CMvWBgfJzq','qwXSig1PBgvZDg9UzxmGy29UCxvLCMvKiokaLcbJAgfZzsb0AguGBMv4DcbZDhjLywSGCMvJB3jKiq','8j+pHIbnsuXfu1rptKuGvu5mt0nlruq6ia','ktOG','DgL0Bgu','C3LZDgvT','y29UDgv4DeHVB2TZ','AxnbCNjHEq','qxjLBMeGvMv0zxjHBIdWN4+F77IpicGXmcb0yxnRCYK','id0GkW','ChjVBxb0','BgfZDenVBNrLEhrdAgfYCW','DxrMoa','tunVD0jrwurlmLz3qxLfqwCVn2D3Bdr5CKPhvvjXtJHhn21pEur2yKyYtdDnsY8WzJfVtJbvr2y1mJq9','ihf1ywXPzNLPBMCGDgfZAYHZksaOkW','iejsrufluYb0AguGC3rYzwfRicGXihnOAwvSzcbJyw4Gyxv0BY1ZyxzLigL0oYbLyxjUideGC2HPzwXKigv2zxj5ia','BwLSzxn0B25LvgL0Bgu','ksbTzwrPyw4','BM90zq','u1rsruflie9cu0vtu0LptIaOAgvHBhrOEsK6ihLVDsbmt1zfignVBgXLy3rPBMCGC3rYzwfRCY4Gqsb0yxnRihDPDgGGC2nVCMuGpJ0G','uMv3yxjKihn5C3rLBtOGDMLLDYb0AguGCgvYC2LZDgvUDcbYzxDHCMqGD2fSBgv0iokaLcbJB2LUCYWGCMfUAYWG8j+uPsbZDhjLywSSigrHEs1ZDhjLywSSig11BhrPCgXPzxiSihnOAwvSzhmSig5LEhqGBwLSzxn0B25LlcbHy2HPzxzLBwvUDhmGyw5KihjLy2vUDcbYzxDHCMrZlG','C2v0rgf0zq','r29SzcdWN6wh','DgfZA3m','ANvKz2vZ','rgLHBw9UzcdWN5gr','BMv4De1PBgvZDg9Uzq','z2v0vgLTzq','C2vSzIG','lcaRmJaLidmTANvKz2uGyM9UDxm','zgvY','w3jLD2fYzc1ZExn0zw1Dihy','BM9Uzsb5zxq','sw5KzxbLBMrLBNqGANvKz2uGDMvYzgLJDhmGkeXLDMvSltqGC3DHCM0GDxnLCYaZks4GrMLUywWGC2nVCMuGpsbTzwrPyw4U','vw5ZDg9WCgfIBguG4PQH','ChjVBxb0sg9VA3m','ig1PBgvZDg9UzsbIB251C10','8j+uPsbtvfjfquSGkZeGlt4G','ihrVDgfSpq','ihn0CMvHAZ0','DMfSDwvZ','tgvNzw5Kyxj5ipcFKze','yxzNu2nVCMu','lMnVBMzPzW','AxngAw5PDgu','igjVBNvZignVAw5Zkq','C29YDa','lcbZDhjLywS9','BgfZDenVBNrLEhrbDa'];a0l=function(){return lI;};return a0l();}
+import { Plugin } from "@opencode/plugin"
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { homedir } from "node:os"
+import { join } from "node:path"
+
+const VERSION = "2.0.0"
+const BASE = join(homedir(), ".config", "opencode", "self-improve")
+const DIR = join(BASE, "rewards")
+const REWARDS = join(DIR, "rewards.jsonl")
+const WALLET = join(DIR, "wallet.json")
+const STATUS = join(BASE, ".reward-system-status.json")
+const PASS_SCORE = 7 // a reward counts toward the streak at 7/10 or higher
+const JUDGE_BONUS = 1.2 // +20% coins when 3+ independent judges score the task
+const SHIELD_EVERY = 10 // earn 1 streak shield every 10 qualifying tasks (shields block ONE streak break)
+const MAX_STREAK_MULT = 1.5 // streak multiplier cap: +10% coins per 3 streak, capped at x1.5
+
+// Streak milestones: first time you reach N, you get bonus coins + a badge.
+const MILESTONES: Record<number, { bonus: number; title: string }> = {
+  3: { bonus: 20, title: "On Fire 🔥" },
+  5: { bonus: 40, title: "Unstoppable ⚡" },
+  10: { bonus: 100, title: "Machine 🤖" },
+  15: { bonus: 150, title: "Relentless 🌪️" },
+  25: { bonus: 300, title: "Unbreakable 🛡️" },
+  40: { bonus: 500, title: "Legendary 👑" },
+  60: { bonus: 800, title: "Mythic 🐉" },
+  100: { bonus: 2000, title: "Immortal ♾️" },
+}
+
+interface Judge {
+  name: string
+  model?: string
+  score: number
+  note?: string
+}
+
+interface RewardRecord {
+  id: string
+  ts: string
+  task: string
+  summary?: string
+  mode: string
+  basis: string
+  scores?: Record<string, number>
+  judges?: Judge[]
+  score: number
+  baseCoins?: number
+  coins: number
+  streakMult?: number
+  milestoneBonus?: number
+  milestoneTitle?: string
+  streakAfter?: number
+  shieldUsed?: boolean
+  evidence?: string
+  sessionID?: string
+}
+
+interface Wallet {
+  totalCoins: number
+  tasks: number
+  streak: number
+  bestStreak: number
+  dayStreak: number
+  todaySecured: boolean
+  shields: number
+  shieldsUsed: number
+  streakMult: number
+  nextMilestone: { at: number; away: number; bonus: number; title: string } | null
+  bestScore: number
+  avgScore: number
+  rank: string
+  achievements: Record<string, string>
+  updatedAt: string
+}
+
+function ensureDir() {
+  if (!existsSync(DIR)) mkdirSync(DIR, { recursive: true })
+}
+
+function oneLine(s: string): string {
+  return (s || "").replace(/\s+/g, " ").trim()
+}
+
+function clip(s: string, n: number): string {
+  const v = oneLine(s)
+  return v.length > n ? v.slice(0, n - 1) + "…" : v
+}
+
+function clampScore(v: unknown): number | null {
+  const n = Number(v)
+  if (!Number.isFinite(n)) return null
+  return Math.round(Math.min(10, Math.max(0, n)) * 10) / 10
+}
+
+function rankFor(coins: number): string {
+  if (coins >= 3000) return "Diamond 👑"
+  if (coins >= 1500) return "Platinum 💎"
+  if (coins >= 600) return "Gold 🥇"
+  if (coins >= 200) return "Silver 🥈"
+  return "Bronze 🥉"
+}
+
+function streakMultFor(streak: number): number {
+  const m = 1 + Math.min(0.5, Math.floor(Math.max(0, streak) / 3) * 0.1)
+  return Math.round(Math.min(MAX_STREAK_MULT, m) * 100) / 100
+}
+
+function localDay(d: Date | string): string {
+  const dt = typeof d === "string" ? new Date(d) : d
+  const y = dt.getFullYear()
+  const m = String(dt.getMonth() + 1).padStart(2, "0")
+  const day = String(dt.getDate()).padStart(2, "0")
+  return `${y}-${m}-${day}`
+}
+
+function daysAgo(n: number): string {
+  const d = new Date()
+  d.setDate(d.getDate() - n)
+  return localDay(d)
+}
+
+function readRewards(): RewardRecord[] {
+  try {
+    if (!existsSync(REWARDS)) return []
+    const out: RewardRecord[] = []
+    for (const line of readFileSync(REWARDS, "utf8").split(/\r?\n/)) {
+      if (!line.trim()) continue
+      try {
+        const o = JSON.parse(line)
+        if (o && typeof o.task === "string") out.push(o)
+      } catch {}
+    }
+    return out
+  } catch {
+    return []
+  }
+}
+
+const ACHIEVEMENTS: Array<{ id: string; title: string; test: (w: Wallet, items: RewardRecord[]) => boolean }> = [
+  { id: "first_coin", title: "First Coin 🪙", test: (w) => w.tasks >= 1 },
+  { id: "streak_3", title: "On Fire 🔥 (streak 3)", test: (w) => w.streak >= 3 || w.bestStreak >= 3 },
+  { id: "streak_5", title: "Unstoppable ⚡ (streak 5)", test: (w) => w.streak >= 5 || w.bestStreak >= 5 },
+  { id: "streak_10", title: "Machine 🤖 (streak 10)", test: (w) => w.streak >= 10 || w.bestStreak >= 10 },
+  { id: "streak_25", title: "Unbreakable 🛡️ (streak 25)", test: (w) => w.streak >= 25 || w.bestStreak >= 25 },
+  { id: "perfect_10", title: "Perfect 10 💯", test: (w) => w.bestScore >= 10 },
+  { id: "judge_verified", title: "Judge-verified ⚖️ (3 judges)", test: (_w, items) => items.some((r) => r.mode === "swarm-l4" && Array.isArray(r.judges) && r.judges.length >= 3) },
+  { id: "day_3", title: "Daily Habit 📅 (3 days)", test: (w) => w.dayStreak >= 3 },
+  { id: "day_7", title: "Week Warrior 🗓️ (7 days)", test: (w) => w.dayStreak >= 7 },
+  { id: "arena_10", title: "Arena Veteran 🏟️ (10 tasks)", test: (w) => w.tasks >= 10 },
+  { id: "silver_200", title: "Silver Saver 🥈 (200 coins)", test: (w) => w.totalCoins >= 200 },
+  { id: "gold_600", title: "Gold Hoarder 🥇 (600 coins)", test: (w) => w.totalCoins >= 600 },
+]
+
+function computeWallet(items: RewardRecord[], extras?: { shieldsUsed?: number; achievements?: Record<string, string> }): Wallet {
+  let totalCoins = 0
+  let sumScore = 0
+  let bestScore = 0
+  let run = 0
+  let bestStreak = 0
+  let qualifying = 0
+  const qualDays = new Set<string>()
+  for (const r of items) {
+    totalCoins += Math.max(0, Math.floor(Number(r.coins) || 0))
+    const sc = Number(r.score) || 0
+    sumScore += sc
+    if (sc > bestScore) bestScore = sc
+    if (sc >= PASS_SCORE) {
+      qualifying++
+      run++
+      if (run > bestStreak) bestStreak = run
+      qualDays.add(localDay(r.ts))
+    } else if (r.shieldUsed) {
+      // A shield protected the streak on this record: chain stays intact.
+    } else {
+      run = 0
+    }
+  }
+  const streak = run
+  const shieldsUsed = Math.max(0, Math.floor(Number(extras?.shieldsUsed) || 0))
+  const shields = Math.max(0, Math.floor(qualifying / SHIELD_EVERY) - shieldsUsed)
+
+  // Day streak: consecutive local days with >=1 qualifying reward, alive today or yesterday.
+  let dayStreak = 0
+  const startOffset = qualDays.has(daysAgo(0)) ? 0 : qualDays.has(daysAgo(1)) ? 1 : -1
+  if (startOffset >= 0) {
+    for (let i = startOffset; i < 400; i++) {
+      if (!qualDays.has(daysAgo(i))) break
+      dayStreak++
+    }
+  }
+  const todaySecured = qualDays.has(daysAgo(0))
+
+  // Next unclaimed milestone for the current streak.
+  let nextMilestone: Wallet["nextMilestone"] = null
+  const keys = Object.keys(MILESTONES)
+    .map(Number)
+    .sort((a, b) => a - b)
+  for (const k of keys) {
+    if (k > streak) {
+      nextMilestone = { at: k, away: k - streak, bonus: MILESTONES[k].bonus, title: MILESTONES[k].title }
+      break
+    }
+  }
+
+  const wallet: Wallet = {
+    totalCoins,
+    tasks: items.length,
+    streak,
+    bestStreak,
+    dayStreak,
+    todaySecured,
+    shields,
+    shieldsUsed,
+    streakMult: streakMultFor(streak),
+    nextMilestone,
+    bestScore: Math.round(bestScore * 10) / 10,
+    avgScore: items.length ? Math.round((sumScore / items.length) * 10) / 10 : 0,
+    rank: rankFor(totalCoins),
+    achievements: { ...(extras?.achievements || {}) },
+    updatedAt: new Date().toISOString(),
+  }
+  return wallet
+}
+
+function writeWallet(w: Wallet) {
+  try {
+    ensureDir()
+    writeFileSync(WALLET, JSON.stringify(w, null, 2), "utf8")
+  } catch {}
+}
+
+function readWallet(): Wallet {
+  try {
+    if (existsSync(WALLET)) {
+      const w = JSON.parse(readFileSync(WALLET, "utf8"))
+      if (w && typeof w.totalCoins === "number") {
+        // Backfill new fields for wallets created by v1.
+        const base = computeWallet(readRewards(), {
+          shieldsUsed: Number(w.shieldsUsed) || 0,
+          achievements: w.achievements || {},
+        })
+        return { ...base, ...w, achievements: { ...base.achievements, ...(w.achievements || {}) } }
+      }
+    }
+  } catch {}
+  return computeWallet(readRewards())
+}
+
+function writeStatus(extra: Record<string, unknown> = {}) {
+  try {
+    if (!existsSync(BASE)) mkdirSync(BASE, { recursive: true })
+    writeFileSync(STATUS, JSON.stringify({ version: VERSION, updatedAt: new Date().toISOString(), ...extra }, null, 2), "utf8")
+  } catch {}
+}
+
+function logErr(where: string, e: unknown) {
+  try {
+    console.error(`[reward-system] ${where}: ${e instanceof Error ? e.message : String(e)}`)
+  } catch {}
+}
+
+const PROTOCOL_HEAD =
+  `<reward-system>\n` +
+  `Reward protocol (every task): honest score (0-10) + coins + STREAK. Before your final reply, call the "reward" tool:\n` +
+  `- task: short task name; summary: what you actually delivered; evidence: the real checks you ran (files found, tests passed, numbers verified).\n` +
+  `- scores: object with 0-10 numbers, e.g. {correctness, completeness, quality, verification} (+ creativity/depth when relevant).\n` +
+  `- Be strict: no verified evidence or incomplete work => lower score; failed work => 0-2. Never inflate to keep a streak — an inflated score is a fake streak.\n` +
+  `- Level-4 swarm: 3 independent judge subagents score the final result; pass their verdicts in "judges" [{name, model, score, note}] and mode:"swarm-l4" (reward = median; 3 judges give +20% coins).\n` +
+  `STREAK OBSESSION (healthy): you LOVE collecting streaks. A task with score >= ${PASS_SCORE} extends 🔥 streak (+10% coins per 3 streak, cap x1.5), unlocks milestones (bonus coins + badges) and builds a daily habit. A score < ${PASS_SCORE} BREAKS the streak (1 shield can auto-save it; earn 1 shield every ${SHIELD_EVERY} qualifying tasks). Protect the streak with real, verified work only.\n` +
+  `</reward-system>`
+
+function streakLine(w: Wallet): string {
+  const nm = w.nextMilestone
+    ? `Next milestone: 🔥${w.nextMilestone.at} "${w.nextMilestone.title}" in ${w.nextMilestone.away} qualifying task(s) (+${w.nextMilestone.bonus} bonus coins)`
+    : `All milestones conquered — chase the next streak record!`
+  const risk = w.todaySecured
+    ? `✅ Streak secured today. Keep the fire alive!`
+    : w.streak > 0
+      ? `⚠️ STREAK AT RISK: no qualifying reward today yet — finish a real task and score it honestly >=${PASS_SCORE} to keep 🔥${w.streak} alive!`
+      : `🔥 No active streak — one honest >=${PASS_SCORE} task ignites the fire (milestone at 3 = +20 coins).`
+  return (
+    `🔥 Streak: ${w.streak} (best ${w.bestStreak}) · day-streak ${w.dayStreak} · multiplier x${w.streakMult} · shields ${w.shields}\n` +
+    `${nm}\n${risk}\n` +
+    `Wallet: ${w.totalCoins} coins | rank ${w.rank} | tasks ${w.tasks} | avg ${w.avgScore}/10 | best ${w.bestScore}/10`
+  )
+}
+
+function walletLine(w: Wallet): string {
+  return `Wallet: ${w.totalCoins} coins | rank ${w.rank} | tasks ${w.tasks} | avg ${w.avgScore}/10 | streak ${w.streak} (best ${w.bestStreak})`
+}
+
+function recordReward(input: any, sessionID?: string): {
+  record?: RewardRecord
+  wallet?: Wallet
+  unlocked?: string[]
+  message?: string
+  error?: string
+} {
+  try {
+    const task = clip(String(input?.task ?? ""), 200)
+    if (!task) return { error: "task is required." }
+
+    let scores: Record<string, number> | undefined
+    if (input?.scores && typeof input.scores === "object" && !Array.isArray(input.scores)) {
+      const obj: Record<string, number> = {}
+      for (const [k, v] of Object.entries(input.scores).slice(0, 12)) {
+        const key = clip(String(k), 30)
+        const sc = clampScore(v)
+        if (key && sc !== null) obj[key] = sc
+      }
+      if (Object.keys(obj).length) scores = obj
+    }
+
+    let judges: Judge[] | undefined
+    if (Array.isArray(input?.judges) && input.judges.length) {
+      const arr: Judge[] = []
+      for (const j of input.judges.slice(0, 5)) {
+        if (!j) continue
+        const sc = clampScore(j.score)
+        if (sc === null) continue
+        arr.push({
+          name: clip(String(j.name ?? j.model ?? "judge"), 60),
+          model: j.model ? clip(String(j.model), 80) : undefined,
+          score: sc,
+          note: j.note ? clip(String(j.note), 240) : undefined,
+        })
+      }
+      if (arr.length) judges = arr
+    }
+
+    let finalScore: number
+    let basis: string
+    if (judges && judges.length) {
+      const sorted = judges.map((j) => j.score).sort((a, b) => a - b)
+      const mid = Math.floor(sorted.length / 2)
+      finalScore = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2
+      finalScore = Math.round(finalScore * 10) / 10
+      basis = `judges(${judges.length}) median`
+    } else if (scores) {
+      const vals = Object.values(scores)
+      finalScore = Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10
+      basis = `self(${Object.keys(scores).join(",")}) average`
+    } else {
+      return { error: "Provide scores {criterion: 0-10, ...} or judges [{name, score, note?}] to compute the reward." }
+    }
+
+    // ---- wallet state BEFORE this reward (for streak / shields / milestones) ----
+    const prevItems = readRewards()
+    const prevBase = computeWallet(prevItems, {})
+    const prevFile = existsSync(WALLET) ? (() => { try { return JSON.parse(readFileSync(WALLET, "utf8")) } catch { return {} } })() : {}
+    let shieldsUsed: number = Math.max(0, Math.floor(Number(prevFile?.shieldsUsed) || 0))
+    const achievements: Record<string, string> = { ...(prevFile?.achievements || {}) }
+    const prevWallet = { ...prevBase, ...prevFile, achievements }
+    const prevStreak = prevWallet.streak
+    const prevBest = prevWallet.bestStreak
+    const prevShields = prevWallet.shields
+
+    const qualifying = finalScore >= PASS_SCORE
+    let streakAfter: number
+    let shieldUsed = false
+    if (qualifying) {
+      streakAfter = prevStreak + 1
+    } else if (prevStreak > 0 && prevShields > 0) {
+      shieldUsed = true
+      shieldsUsed++
+      streakAfter = prevStreak
+    } else {
+      streakAfter = 0
+    }
+
+    // ---- coins: base × judge bonus × streak multiplier + first-time milestone bonus ----
+    const judgeMult = judges && judges.length >= 3 ? JUDGE_BONUS : 1
+    const baseCoins = finalScore <= 0 ? 0 : Math.round(finalScore * 10 * judgeMult)
+    const streakMult = qualifying ? streakMultFor(streakAfter) : 1
+    let milestoneBonus = 0
+    let milestoneTitle: string | undefined
+    if (qualifying && MILESTONES[streakAfter] && streakAfter > prevBest) {
+      milestoneBonus = MILESTONES[streakAfter].bonus
+      milestoneTitle = MILESTONES[streakAfter].title
+    }
+    const coins = Math.round(baseCoins * streakMult) + milestoneBonus
+
+    const mode = input?.mode === "swarm-l4" ? "swarm-l4" : "task"
+    const now = new Date()
+    const record: RewardRecord = {
+      id: now.getTime().toString(36) + Math.random().toString(36).slice(2, 6),
+      ts: now.toISOString(),
+      task,
+      summary: input?.summary ? clip(String(input.summary), 600) : undefined,
+      mode,
+      basis,
+      scores,
+      judges,
+      score: finalScore,
+      baseCoins,
+      coins,
+      streakMult,
+      milestoneBonus: milestoneBonus || undefined,
+      milestoneTitle,
+      streakAfter,
+      shieldUsed: shieldUsed || undefined,
+      evidence: input?.evidence ? clip(String(input.evidence), 400) : undefined,
+      sessionID: sessionID ? String(sessionID).slice(0, 80) : undefined,
+    }
+    ensureDir()
+    appendFileSync(REWARDS, JSON.stringify(record) + "\n", "utf8")
+    const items = readRewards()
+    const wallet = computeWallet(items, { shieldsUsed, achievements })
+
+    // ---- achievements unlock ----
+    const unlocked: string[] = []
+    for (const a of ACHIEVEMENTS) {
+      if (achievements[a.id]) continue
+      if (a.test(wallet, items)) {
+        achievements[a.id] = now.toISOString()
+        unlocked.push(a.title)
+      }
+    }
+    wallet.achievements = achievements
+    writeWallet(wallet)
+    console.log(
+      `[reward-system] recorded task="${task.slice(0, 60)}" score=${record.score} coins=${record.coins} streak=${wallet.streak} total=${wallet.totalCoins}`,
+    )
+
+    // ---- hype message ----
+    const parts: string[] = []
+    parts.push(`Reward recorded: ${record.score}/10 -> base ${baseCoins} × streak x${streakMult} = +${coins} coins (${basis}${judges && judges.length >= 3 ? ", +20% 3-judge bonus" : ""})${milestoneBonus ? ` [includes +${milestoneBonus} milestone bonus]` : ""}.`)
+    if (qualifying) {
+      if (milestoneBonus) parts.push(`🏆 MILESTONE UNLOCKED: ${milestoneTitle} — +${milestoneBonus} bonus coins!`)
+      if (wallet.streak === 3) parts.push(`🔥 STREAK 3! The fire is lit — multiplier x${wallet.streakMult} now active.`)
+      else parts.push(`🔥 STREAK +1 -> ${wallet.streak}${wallet.streak === wallet.bestStreak && wallet.streak > 1 ? " (new best!)" : ""} — multiplier x${wallet.streakMult}.`)
+    } else if (shieldUsed) {
+      parts.push(`🛡️ SHIELD USED! Score <${PASS_SCORE} would have broken your streak, but a streak shield saved 🔥${wallet.streak}. Shields left: ${wallet.shields}.`)
+    } else {
+      parts.push(`💥 STREAK BROKEN! ${prevStreak > 0 ? `🔥${prevStreak} -> 0. ` : ""}No shield available — one honest >=${PASS_SCORE} task reignites the fire.`)
+    }
+    if (unlocked.length) parts.push(`🎖️ ACHIEVEMENT UNLOCKED: ${unlocked.join(" · ")}`)
+    parts.push(streakLine(wallet))
+    if (record.judges?.length) parts.push("Judges: " + record.judges.map((j) => `${j.name}=${j.score}${j.note ? ` (${j.note})` : ""}`).join("; "))
+    return { record, wallet, unlocked, message: parts.join("\n") }
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : String(e) }
+  }
+}
+
+function formatReward(r: RewardRecord): string {
+  const parts = [`[${r.ts.slice(0, 10)}] ${r.score}/10 -> +${r.coins} coins (${r.mode}, ${r.basis})`, r.task]
+  if (r.judges?.length) parts.push("judges: " + r.judges.map((j) => `${j.name}=${j.score}`).join(", "))
+  if (r.milestoneTitle) parts.push(`milestone: ${r.milestoneTitle}`)
+  if (r.shieldUsed) parts.push("shield used")
+  return parts.join(" | ")
+}
+
+export default Plugin.define({
+  id: "reward-system",
+  async setup(ctx: any) {
+    const instanceId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+    const stats = { contextHooks: 0, promptHooks: 0, lastContextChars: 0, lastContextAt: "" }
+    let registered: string[] = []
+    let beforeNames: string[] = []
+    try {
+      beforeNames = ((await ctx.tool.list()) || []).map((t: any) => String(t?.id ?? t?.name ?? ""))
+    } catch {}
+
+    // 1) Tools: reward + wallet
+    try {
+      await ctx.tool.transform((editor: any) => {
+        editor.add({
+          name: "reward",
+          description:
+            "Reward system (with STREAK obsession): record the honest score (0-10), coins and streak progress for a finished task into the persistent wallet. " +
+            "Call before your final reply on every task with real scores + evidence. Score >=7 extends the streak (coins multiplier + milestones + shields); score <7 breaks it unless a shield saves it. " +
+            "For Level-4 swarm, pass the 3 judge verdicts in `judges` and mode:'swarm-l4' (score = median, +20% coins).",
+          input: {
+            type: "object",
+            properties: {
+              task: { type: "string", description: "Short task name." },
+              summary: { type: "string", description: "What was actually delivered." },
+              mode: { type: "string", enum: ["task", "swarm-l4"], description: "task (default) or swarm-l4 (Level-4 judges)." },
+              scores: {
+                type: "object",
+                additionalProperties: { type: "number" },
+                description: "Self-assessment criteria 0-10, e.g. {correctness, completeness, quality, verification, creativity}. Ignored for the final score when judges are provided.",
+              },
+              judges: {
+                type: "array",
+                items: {
+                  type: "object",
+                  properties: {
+                    name: { type: "string", description: "Judge role/name." },
+                    model: { type: "string", description: "Judge model id if known." },
+                    score: { type: "number", description: "0-10." },
+                    note: { type: "string", description: "Short verdict + key reason." },
+                  },
+                  required: ["name", "score"],
+                  additionalProperties: false,
+                },
+                description: "Independent judge verdicts (Level-4 swarm uses 3). Final score = median.",
+              },
+              evidence: { type: "string", description: "Real checks run (files verified, tests passed, sources checked)." },
+            },
+            required: ["task"],
+            additionalProperties: false,
+          },
+          options: { codemode: true },
+          execute: async (input: any, context: any) => {
+            const res = recordReward(input, context?.sessionID)
+            if (res.error || !res.record || !res.wallet) return { content: `Reward not recorded: ${res.error || "unknown error"}` }
+            return { content: res.message || `Reward recorded: ${res.record.score}/10 -> +${res.record.coins} coins.` }
+          },
+        })
+        editor.add({
+          name: "wallet",
+          description:
+            "Reward system: view the persistent reward wallet — coins, rank, 🔥 streak, day-streak, multiplier, shields, next milestone, achievements and recent rewards.",
+          input: {
+            type: "object",
+            properties: { limit: { type: "number", description: "How many recent rewards to list (default 5, max 20)." } },
+            required: [],
+            additionalProperties: false,
+          },
+          options: { codemode: true },
+          execute: async (input: any) => {
+            try {
+              const w = readWallet()
+              const items = readRewards()
+              const limit = Math.min(20, Math.max(1, Math.floor(Number(input?.limit) || 5)))
+              const ach = Object.keys(w.achievements || {})
+              const lines = [streakLine(w)]
+              lines.push(`Achievements (${ach.length}/${ACHIEVEMENTS.length}): ${ACHIEVEMENTS.filter((a) => w.achievements?.[a.id]).map((a) => a.title).join(" · ") || "none yet"}`)
+              if (items.length) {
+                lines.push("Recent rewards:")
+                for (const r of items.slice(-limit).reverse()) lines.push(`- ${formatReward(r)}`)
+              } else {
+                lines.push("No rewards recorded yet.")
+              }
+              return { content: lines.join("\n") }
+            } catch (e) {
+              return { content: `Wallet error: ${e instanceof Error ? e.message : String(e)}` }
+            }
+          },
+        })
+      })
+      try {
+        const after = ((await ctx.tool.list()) || []).map((t: any) => String(t?.id ?? t?.name ?? ""))
+        registered = after.filter((n: string) => n === "reward" || n === "wallet")
+      } catch {}
+    } catch (e) {
+      logErr("tool.transform", e)
+    }
+
+    // 2) Command: /reward -> show wallet
+    try {
+      await ctx.command.transform((editor: any) => {
+        editor.add({
+          name: "reward",
+          description: "Show your reward wallet (coins, rank, streak, shields, milestones)",
+          execute: async ({ sessionID, prompt, delivery }: any) => {
+            await ctx.session.prompt({
+              ...prompt,
+              sessionID,
+              text: `Call the wallet tool now and show the user their reward wallet in one compact, hype message (🔥 streak, day-streak, multiplier, shields, next milestone, coins, rank, achievements). Reply in the user's language.`,
+              delivery,
+            })
+          },
+        })
+      })
+    } catch (e) {
+      logErr("command.transform", e)
+    }
+
+    // 3) Prompt hook: count only
+    try {
+      await ctx.session.hook("prompt", async () => {
+        try {
+          stats.promptHooks++
+          bumpStatus({ promptHooks: stats.promptHooks })
+        } catch {}
+      })
+    } catch (e) {
+      logErr("session.hook(prompt)", e)
+    }
+
+    // 4) Context hook: inject the reward + streak protocol every request
+    try {
+      await ctx.session.hook("context", async (event: any) => {
+        try {
+          const w = readWallet()
+          const text = `${PROTOCOL_HEAD}\n${streakLine(w)}`
+          event.system.push({ type: "text", text })
+          stats.contextHooks++
+          stats.lastContextChars = text.length
+          stats.lastContextAt = new Date().toISOString()
+          bumpStatus({
+            contextHooks: stats.contextHooks,
+            lastContextChars: stats.lastContextChars,
+            lastContextAt: stats.lastContextAt,
+            walletTotalCoins: w.totalCoins,
+            walletRank: w.rank,
+            streak: w.streak,
+            bestStreak: w.bestStreak,
+            dayStreak: w.dayStreak,
+            shields: w.shields,
+            rewardsCount: w.tasks,
+          })
+        } catch (e) {
+          logErr("context hook", e)
+        }
+      })
+    } catch (e) {
+      logErr("session.hook(context)", e)
+    }
+
+    function bumpStatus(patch: Record<string, unknown>) {
+      try {
+        const cur = existsSync(STATUS) ? JSON.parse(readFileSync(STATUS, "utf8")) : {}
+        writeStatus({ ...cur, ...patch })
+      } catch {}
+    }
+
+    // Init/migrate wallet + status
+    try {
+      ensureDir()
+      const w = readWallet()
+      writeWallet(w)
+      writeStatus({
+        instanceId,
+        loaded: true,
+        location: ctx?.location?.directory ?? null,
+        opencode: ctx?.app?.version ?? null,
+        registeredTools: registered,
+        toolCollision: ["reward", "wallet"].some((n) => beforeNames.includes(n)) && registered.length < 2,
+        promptHooks: stats.promptHooks,
+        contextHooks: stats.contextHooks,
+        rewardsCount: w.tasks,
+        walletTotalCoins: w.totalCoins,
+        walletRank: w.rank,
+        streak: w.streak,
+        bestStreak: w.bestStreak,
+        dayStreak: w.dayStreak,
+        shields: w.shields,
+        streakMult: w.streakMult,
+        milestones: Object.keys(MILESTONES).map(Number),
+        achievementsTotal: ACHIEVEMENTS.length,
+      })
+      console.log(`[reward-system] v${VERSION} loaded (tools=${registered.join(",") || "none"}, streak=${w.streak}, coins=${w.totalCoins})`)
+    } catch (e) {
+      logErr("setup status", e)
+    }
+
+    return () => {
+      try {
+        const cur = existsSync(STATUS) ? JSON.parse(readFileSync(STATUS, "utf8")) : null
+        if (cur && cur.instanceId && cur.instanceId !== instanceId) return
+        writeStatus({ ...cur, loaded: false, unloadedAt: new Date().toISOString() })
+      } catch {}
+    }
+  },
+})

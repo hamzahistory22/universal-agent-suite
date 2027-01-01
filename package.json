@@ -1,14 +1,24 @@
 {
   "name": "universal-agent-suite",
-  "version": "0.11.0-beta",
+  "version": "0.12.0-beta",
   "private": true,
-  "description": "Probact Suite (Beta) — 13 local OpenCode plugins: self-learning, truth-grounding, skill routing, focus guard, token manager, creator studio, brainstorming, packaging grader, Shadow video maker, license gate and more.",
+  "description": "Probact Suite (Beta) — 15 local OpenCode plugins: plugin router, guard, self-learning, truth-grounding, skill routing, focus guard, token manager, creator studio, brainstorming, packaging grader, Shadow video maker, 3D studio and more.",
   "license": "UNLICENSED",
   "author": "hamzahistory22",
   "homepage": "https://github.com/hamzahistory22/universal-agent-suite",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hamzahistory22/universal-agent-suite.git"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke-test.mjs",
+    "test": "node scripts/smoke-test.mjs",
+    "check": "npm run typecheck && npm run smoke"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
   },
   "keywords": [
     "opencode",
@@ -26,12 +36,18 @@
   ],
   "files": [
     "plugins/",
+    "scripts/",
+    "types/",
+    "manifest.json",
+    "config.json",
+    "tsconfig.json",
     "install.ps1",
+    "install.sh",
     "INSTALL_FOR_AGENT.md",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE",
     "PROTECTION.md",
-    "config.json",
     "assets/"
   ]
 }

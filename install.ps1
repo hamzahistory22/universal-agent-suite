@@ -34,6 +34,7 @@ foreach ($dir in (Get-ChildItem $src -Directory)) {
     if (-not $didBackup) { New-Item -ItemType Directory -Force -Path $backup | Out-Null; $didBackup = $true }
     Copy-Item -Recurse -Force $target $backup
     Write-Host "backup: $name -> $backup"
+    Remove-Item -Recurse -Force $target
   }
   Copy-Item -Recurse -Force $dir.FullName $target
   $installed += $name
@@ -45,8 +46,12 @@ $receipt = Join-Path $receiptDir '.probact-install-receipt.json'
 # Stamp the effective config next to the receipt so smart-orchestrator can read it after restart.
 $cfgDest = $null
 if ($cfgFound) { $cfgDest = Join-Path $receiptDir 'probact-suite-config.json'; Copy-Item -Force $cfgPath $cfgDest }
+# Copy the manifest so plugin-router can classify tasks after restart.
+$manifestSrc = Join-Path $PSScriptRoot 'manifest.json'
+$manifestDest = $null
+if (Test-Path $manifestSrc) { $manifestDest = Join-Path $receiptDir 'probact-manifest.json'; Copy-Item -Force $manifestSrc $manifestDest }
 $receiptObj = [ordered]@{
-  version = '0.11.0-beta'
+  version = '0.12.0-beta'
   ts = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
   plugins = @($installed)
   pluginCount = $installed.Count
@@ -56,9 +61,10 @@ $receiptObj = [ordered]@{
   pluginsDir = $dst
   configFound = $cfgFound
   configDest = $cfgDest
+  manifestDest = $manifestDest
   enabled = @($installed)
   disabled = @($disabled)
 }
 $receiptObj | ConvertTo-Json -Depth 4 | Set-Content -Path $receipt -Encoding UTF8
-Write-Host 'Done. Restart OpenCode. Beta license is built-in (free 1 year). Check status with /probact'
+Write-Host 'Done. Restart OpenCode. Beta license is built-in (free 1 year). Check status with /probact or /router'
 Write-Host "PROBACT_INSTALL_OK plugins=$($installed.Count) receipt=$receipt"
